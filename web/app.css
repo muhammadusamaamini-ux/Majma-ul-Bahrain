@@ -8,9 +8,8 @@
 :root{
   --page:#f1f6f5; --card:#fff; --ink:#12272d; --soft:#516a70; --line:#cfdddc;
   --deep:#0b3c4b; --deep-ink:#f3fbfa; --deep-soft:#a9ced2; --light:#cfe8e4; --light-ink:#0d3138;
-  --act:#0b6273; --mark:#f6cf63; --ar:#0a4f60; --fs:1; --ps:Naskh,Quran,"Segoe UI",sans-serif; --lh:2;
+  --act:#0b6273; --mark:#f6cf63; --ar:#0a4f60; --fs:1; --ps:Naskh,Quran,"Segoe UI",sans-serif; --lh:2; --ur:Nastaliq,Naskh,sans-serif; --ulh:2.4; --arf:Quran,Naskh,serif; --pz:1; --uz:1; --az:1;
 }
-html[data-font=nastaliq]{--ps:Nastaliq,Naskh,Quran,sans-serif;--lh:2.5}
 html[data-theme=dark]{
   --page:#07191f; --card:#0c252d; --ink:#dfecec; --soft:#8fabb0; --line:#1d3e48;
   --deep:#0f4b5d; --deep-ink:#f3fbfa; --deep-soft:#a9ced2; --light:#153843; --light-ink:#d9eeec;
@@ -31,7 +30,7 @@ main{touch-action:pan-y;max-width:860px;margin:0 auto;padding:12px 16px 72px;out
 .ic:hover{background:var(--light)}
 .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ic.on svg{fill:currentColor}
-.ar{font-family:Quran,Naskh,serif;direction:rtl;unicode-bidi:isolate}
+.ar{font-family:var(--arf);direction:rtl;unicode-bidi:isolate}
 .ps{font-family:var(--ps);direction:rtl;line-height:var(--lh);unicode-bidi:isolate}
 
 /* home */
@@ -67,7 +66,7 @@ html[data-theme=dark] .btn.q{color:var(--act)}
 .ay .ar{display:block;font-size:calc(1.6rem*var(--fs));line-height:2.05}
 .ay .ps{display:block;color:var(--soft);font-size:calc(1rem*var(--fs))}
 .ay .k{float:left;font-size:.85rem;color:var(--act);font-weight:600;direction:ltr}
-.num{font-size:.8em;color:inherit;opacity:.8;white-space:nowrap}
+.num{unicode-bidi:isolate;direction:rtl;display:inline-block;font-size:.8em;color:inherit;opacity:.8;white-space:nowrap}
 
 /* ayah */
 .deep{background:var(--deep);color:var(--deep-ink);margin:-12px -16px 0;padding:20px 20px 22px}
@@ -89,10 +88,10 @@ html[data-theme=dark] .src button[aria-selected=true]{color:#06262c}
 .grp button{color:var(--act);font-weight:600;min-height:40px;text-decoration:underline;text-underline-offset:3px}
 .body{font-size:calc(1.12rem*var(--fs));margin-top:10px;direction:rtl}
 .body>*{content-visibility:auto;contain-intrinsic-size:auto 90px;margin:0 0 14px;white-space:pre-line;overflow-wrap:anywhere}
-.body p.ps{text-align:justify}
+.body p.ps{text-align:start}
 .body h3,.body h4,.body h5{font-family:var(--ps);line-height:1.9;color:var(--act);margin:26px 0 8px}
 .body h3{font-size:1.3em}.body h4{font-size:1.18em}.body h5{font-size:1.06em}
-.body .a{font-family:Quran,Naskh,serif;font-size:1.16em;line-height:1.95;color:var(--ar)}
+.body .a{font-family:var(--arf);font-size:calc(1.16em*var(--az));line-height:1.95;color:var(--ar)}
 .pair{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .pair>div{padding:8px 14px}
 .pair>div+div{border-top:1px solid var(--line)}
@@ -101,7 +100,7 @@ html[data-big=true] .ph tr,html[data-big=true] .ph td{display:block;width:100%}h
 .ar,.ps,.body .a{overflow-wrap:anywhere}
 @media(min-width:700px){.pair .rw{display:grid;grid-template-columns:1fr 1fr}.pair .rw>div{padding:8px 14px}.pair .rw>div+div{border-right:1px dashed var(--line)}.pair>.rw{padding:0}}
 @media(max-width:699px){.pair>.rw{padding:0}.pair .rw>div{padding:6px 14px}.pair .rw>div+div{border-top:1px dashed var(--line)}}
-.qq{font-family:Quran,serif;color:var(--ar);font-size:1.12em}
+.qq{font-family:var(--arf);color:var(--ar);font-size:1.12em}
 sup.fn{color:var(--act);font-weight:700;font-size:.7em}
 .notes{border-top:2px solid var(--line);padding-top:10px;color:var(--soft)}
 mark{background:var(--mark);color:inherit;border-radius:3px}
@@ -153,3 +152,11 @@ html[data-theme=dark] .seg button[aria-pressed=true]{color:#06262c}
 #sheet.clear{background:none}
 #sheet.clear>div{box-shadow:0 -6px 28px #0005;border-top:3px solid var(--act)}
 @media(min-width:600px){#sheet.clear{place-items:end center}#sheet.clear>div{border-radius:14px 14px 0 0}}
+
+/* one font for each language */
+.body p.ps,.body .pair .ps{font-size:calc(1em*var(--pz))}
+.light .ps{font-size:calc(1.16rem*var(--fs)*var(--pz))}
+.ps.ur,.body p.ps.ur,.body .pair .ps.ur,.body .ur{font-family:var(--ur);line-height:var(--ulh)}
+.body p.ps.ur,.body .pair .ps.ur,p.ps.ur{font-size:calc(1em*var(--uz))}
+.body .hq{font-family:var(--arf);font-size:1.4em;line-height:1.9}
+.set.fo{flex-wrap:wrap}.set.fo>span:first-child{flex:1 1 150px}

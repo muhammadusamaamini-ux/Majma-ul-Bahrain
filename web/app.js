@@ -17,10 +17,33 @@ const sName=s=>N.s[s-1], valid=(s,a)=>s>=1&&s<=114&&a>=1&&a<=QR[s-1].length;
 const para=(s,a)=>{let p=1;N.j.forEach((j,i)=>{if(s>j[0]||(s===j[0]&&a>=j[1]))p=i+1});return p};
 
 /* ---------- settings ---------- */
-const set=Object.assign({theme:'auto',font:'naskh',fs:1},store.get('set',{}));
+const set=Object.assign({theme:'auto',fs:1,fp:'word',fu:'word',fa:'word'},store.get('set',{}));
+if(set.font){if(set.font==='nastaliq')set.fp='nastaliq';delete set.font}
+/* Fonts: Pashto, Urdu and Arabic each have their own. Calibri, Jameel Noori Nastaleeq and Al Majeed cannot be shipped with
+   the app (licences), so it uses the copy on this computer, or the font file the reader adds on this device. */
+const ROLE={fp:{l:'Pashto',w:'Calibri',loc:['Calibri'],re:/calibri/i,o:[['naskh','Naskh'],['nastaliq','Nastaliq']]},
+  fu:{l:'Urdu',w:'Jameel Noori Nastaleeq',loc:['Jameel Noori Nastaleeq','Jameel Noori Nastaleeq Kasheeda'],re:/jameel|nastal|nastaʿl/i,o:[['nastaliq','Noto Nastaliq']]},
+  fa:{l:'Arabic',w:'Al Majeed Quranic Font',loc:['Al Majeed Quranic Font','Al Majeed Quranic Font Regular'],re:/majeed|majid|saleem|quran|qalam/i,o:[['naskh','Scheherazade']]}};
+const FAM={naskh:'Naskh,Quran,"Segoe UI",sans-serif',nastaliq:'Nastaliq,Naskh,Quran,sans-serif'}, have={};
+const db=()=>new Promise((ok,no)=>{const q=indexedDB.open('majma',1);q.onupgradeneeded=()=>q.result.createObjectStore('fonts');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const dbDo=async(m,f)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('fonts',m),q=f(t.objectStore('fonts'));t.oncomplete=()=>{d.close();ok(q&&q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}})};
+async function useFont(k,buf){const f=new FontFace('My-'+k,buf);await f.load();[...document.fonts].filter(x=>x.family.replace(/"/g,'')==='My-'+k).forEach(x=>document.fonts.delete(x));document.fonts.add(f);have[k]='file'}
+async function findFonts(){for(const k in ROLE){
+  try{const x=await dbDo('readonly',s=>s.get(k));if(x){await useFont(k,x.buf);have[k+'n']=x.name;continue}}catch(e){}
+  for(const n of ROLE[k].loc){try{const f=new FontFace('My-'+k,`local("${n}")`);await f.load();document.fonts.add(f);have[k]='pc';break}catch(e){}}
+}applySet()}
+function fontName(b){ // family name written inside a font file; null if it is not a font
+  const d=new DataView(b);if(b.byteLength<100)return null;const t=d.getUint32(0);if(t!==0x00010000&&t!==0x4F54544F&&t!==0x74727565)return null;
+  for(let i=0,n=d.getUint16(4);i<n;i++){const o=12+i*16;if(d.getUint32(o)===0x6E616D65){const p=d.getUint32(o+8),c=d.getUint16(p+2),so=p+d.getUint16(p+4);let best='';
+    for(let j=0;j<c;j++){const r=p+6+j*12,id=d.getUint16(r+6);if(id!==1&&id!==4)continue;const l=d.getUint16(r+8),q=so+d.getUint16(r+10),w=d.getUint16(r)!==1;let x='';for(let z=0;z<l;z+=w?2:1)x+=String.fromCharCode(w?d.getUint16(q+z):d.getUint8(q+z));if(x.length>best.length)best=x}return best||'Font'}}
+  return 'Font'}
+let majeed=false;
 const FMIN=.8,FMAX=2.5, uiScale=()=>Math.min(1.35,Math.max(1,1+(set.fs-1)*.45)); // menus and buttons grow too, but less
 const mq=matchMedia('(prefers-color-scheme:dark)');
-function applySet(){const h=document.documentElement;h.dataset.theme=set.theme==='auto'?(mq.matches?'dark':'light'):set.theme;h.dataset.font=set.font;const u=uiScale();h.style.fontSize=16*u+'px';h.style.setProperty('--fs',set.fs/u);h.dataset.big=set.fs>=1.45;
+function applySet(){const h=document.documentElement;h.dataset.theme=set.theme==='auto'?(mq.matches?'dark':'light'):set.theme;const on=k=>set[k]==='word'&&have[k];
+  h.style.setProperty('--ps',(on('fp')?'"My-fp",':'')+FAM[set.fp==='word'?'naskh':set.fp]);h.style.setProperty('--lh',set.fp==='nastaliq'?2.5:on('fp')?1.85:2);h.style.setProperty('--pz',on('fp')?1.1:1);
+  h.style.setProperty('--ur',(on('fu')?'"My-fu",':'')+FAM.nastaliq);h.style.setProperty('--uz',on('fu')?1.22:1);h.style.setProperty('--ulh',on('fu')?1.95:2.4);
+  h.style.setProperty('--arf',(on('fa')?'"My-fa",':'')+'Quran,Naskh,serif');majeed=!!on('fa')&&/majeed|majid/i.test(have.fan||ROLE.fa.w);h.style.setProperty('--az',on('fa')?1.06:1);const u=uiScale();h.style.fontSize=16*u+'px';h.style.setProperty('--fs',set.fs/u);h.dataset.big=set.fs>=1.45;
   if(A&&A.setDark)try{A.setDark(h.dataset.theme==='dark')}catch(e){} store.set('set',set)}
 mq.addEventListener&&mq.addEventListener('change',applySet);
 const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
@@ -65,11 +88,18 @@ const head=(t,btns='',back=true,sub='')=>{bar.innerHTML=`<div>${back?ic('back','
 const toTop=()=>scrollTo(0,0);
 
 /* ---------- text ---------- */
+// the small pause signs sit at other places in the Al Majeed font
+const MJ={'\u0617':'\ue01a','\u08d5':'\ue01b','\u08d7':'\ue01c','\u08de':'\ue01e','\u08df':'\ue01f','\u08d6':'\ue022'};
+const qs=t=>majeed?t.replace(/(\S)([\u0615\u06d6-\u06db]+)(?=\s)/g,'$1 $2').replace(/[\u0617\u08d5\u08d7\u08de\u08df\u08d6]/g,c=>MJ[c]+'\u200f'):t;
+const URW=/(?:^|[\s(،۔"])(?:ہے|ہیں|کے|کی|کا|میں|سے|کو|نے|اور|تھے|تھا|تھی|گیا|گئی|کیا|جو|اس|یہ|ان|ہو|نہیں)(?=$|[\s)،۔"])/g, PSW=/[ټډړږښګڼځڅېۍ]|(?:^|[\s(،۔"])(?:دے|دی|چہ|چه|پہ|په|او|د|دا|شو|نو|وی|ئی|باندے|سره|سرہ)(?=$|[\s)،۔"])/g;
+const urdu=t=>{const u=(t.match(URW)||[]).length;return u>=2&&u/t.split(/\s+/).length>.08&&u>(t.match(PSW)||[]).length};
+const arHead=t=>(t.match(/[\u064b-\u0652\u06e1]/g)||[]).length>4&&!/[ټډړږښګڼځڅېۍ]/.test(t)&&!/(?:^|\s)(?:د|پہ|په|چہ|چه|دی|دے|کښی)(?=\s|$)/.test(t);
+const pc=t=>urdu(t)?'ps ur':'ps';
 function rich(t,re){ // ayah quotes in Quran script, note numbers, search marks
   let h=esc(t); if(re)h=h.replace(re,m=>m?'<mark>'+m+'</mark>':m);
-  return h.replace(/﴿[^﴾]*﴾/g,m=>'<span class="qq">'+m+'</span>').replace(/\[\[(\d+)\]\]/g,(m,n)=>`<sup class="fn">${n}</sup>`);
+  return h.replace(/﴿[^﴾]*﴾/g,m=>'<span class="qq">'+qs(m)+'</span>').replace(/\[\[(\d+)\]\]/g,(m,n)=>`<sup class="fn">${n}</sup>`);
 }
-const ayText=(s,a)=>esc(QR[s-1][a-1])+` <span class="num">﴿${FA(a)}﴾</span>`;
+const ayText=(s,a)=>esc(qs(QR[s-1][a-1]))+` <span class="num">﴿${FA(a)}﴾</span>`;
 const trOf=(s,a,src)=>{const l=IX.tr[s+':'+a];return l?(l.find(x=>x[0]===src)||l[0])[1]:null};
 const strip=t=>t.replace(/\[\[\d+\]\]/g,'');
 const trPlain=t=>t==null?'':strip(Array.isArray(t)?t.map(r=>r[1].replace(/۔$/,'')).join(' '):t);
@@ -131,7 +161,7 @@ async function ayah(s,a,sec,blk){
   const re=blk!=null&&lastQ?lastQ.hl:null, t=isIntro?null:trOf(s,a,x&&x.src), rows=Array.isArray(t);
   let h='';
   if(!isIntro){
-    h=`<section class="deep"><p class="ar" lang="ar">${ayText(s,a)}</p></section><section class="light">${t?`<p class="ps" id="tr" lang="ps">${esc(trPlain(t))}</p>${rows?`<table class="ph" id="ph" hidden>${t.map(r=>`<tr><td class="ar">${esc(strip(r[0]))}</td><td class="ps">${esc(strip(r[1]))}</td></tr>`).join('')}</table><button class="more" id="ph-b">Show phrase by phrase</button>`:''}`:`<p class="none">${x?'The translation of this ayah is inside the tafsir below.':'No translation in this tafsir yet.'}</p>`}</section>`;
+    h=`<section class="deep"><p class="ar" lang="ar">${ayText(s,a)}</p></section><section class="light">${t?`<p class="ps" id="tr" lang="ps">${esc(trPlain(t))}</p>${rows?`<table class="ph" id="ph" hidden>${t.map(r=>`<tr><td class="ar">${esc(qs(strip(r[0])))}</td><td class="ps">${esc(strip(r[1]))}</td></tr>`).join('')}</table><button class="more" id="ph-b">Show phrase by phrase</button>`:''}`:`<p class="none">${x?'The translation of this ayah is inside the tafsir below.':'No translation in this tafsir yet.'}</p>`}</section>`;
   }
   if(secs.length>1)h+=`<div class="src" role="tablist" aria-label="Choose the tafsir">${secs.map(z=>`<button role="tab" data-s="${z.id}" aria-selected="${z===x}">${esc(z.src)}</button>`).join('')}</div>`;
   if(d){
@@ -155,9 +185,9 @@ async function ayah(s,a,sec,blk){
 }
 function block(b,i,re,hit){
   const c=hit?' hit':'',r=hit?re:null;
-  if(b[0]==='t')return `<div class="pair${c}" id="k${i}">${b.slice(1).map(w=>`<div class="rw"><div class="a" lang="ar">${rich(w[0]||'',r)}</div>${w.slice(1).filter(Boolean).map(y=>`<div class="ps">${rich(y,r)}</div>`).join('')}</div>`).join('')}</div>`;
-  if(b[0][0]==='h'){const n=Math.min(5,2+ +b[0][1]);return `<h${n} id="k${i}" class="${c}">${rich(b[1],r)}</h${n}>`}
-  return `<p class="${b[0]==='a'?'a':'ps'}${c}" id="k${i}">${rich(b[1],r)}</p>`;
+  if(b[0]==='t')return `<div class="pair${c}" id="k${i}">${b.slice(1).map(w=>`<div class="rw"><div class="${urdu(w[0]||'')?'ps ur':'a'}">${rich(qs(w[0]||''),r)}</div>${w.slice(1).filter(Boolean).map(y=>`<div class="${pc(y)}">${rich(y,r)}</div>`).join('')}</div>`).join('')}</div>`;
+  if(b[0][0]==='h'){const n=Math.min(5,2+ +b[0][1]);return `<h${n} id="k${i}" class="${arHead(b[1])?'hq':urdu(b[1])?'ur':''}${c}">${rich(arHead(b[1])?qs(b[1]):b[1],r)}</h${n}>`}
+  return `<p class="${b[0]==='a'?'a':pc(b[1])}${c}" id="k${i}">${rich(b[0]==='a'?qs(b[1]):b[1],r)}</p>`;
 }
 function step(d){if(!here)return;let[s,a]=here;a+=d;if(a<1){if(s===1)return;s--;a=QR[s-1].length}else if(a>QR[s-1].length){if(s===114)return;s++;a=1}
   delete scrolls[`#/a/${s}/${a}`];location.replace(`#/a/${s}/${a}`);depth--}
@@ -227,25 +257,34 @@ function report(s,a,d){
 }
 
 /* ---------- settings ---------- */
+const askRole=n=>new Promise(ok=>{sheet(`<h2>Use “${esc(n)}” for</h2><div class="acts" style="justify-content:flex-start;margin-top:12px">${Object.entries(ROLE).map(([k,x])=>`<button class="btn" data-r="${k}">${x.l}</button>`).join('')}<button class="btn q" data-r="">Cancel</button></div>`);$('#sheet').onclick=null;$('#sheet').querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{closeSheet();ok(b.dataset.r)})});
 async function settings(){
   head('Settings'); let v='this copy'; try{v=A?A.version():W?'build '+String(await W.version()).split('.').pop():v}catch(e){}
   const seg=(k,o)=>`<span class="seg">${o.map(([x,l])=>`<button data-k="${k}" data-v="${x}" aria-pressed="${String(set[k])===String(x)}">${l}</button>`).join('')}</span>`, r=store.get('rep',[]);
   main.innerHTML=`<div class="set" style="display:block"><span>Text size</span>${sizer()}</div>
-  <div class="set"><span>Pashto writing style</span>${seg('font',[['naskh','Naskh'],['nastaliq','Nastaliq']])}</div>
+  ${Object.entries(ROLE).map(([k,x])=>`<div class="set fo"><span>${x.l} font<small id="h-${k}"></small></span>${seg(k,[['word',k==='fp'?'Calibri':k==='fu'?'Jameel Noori':'Al Majeed'],...x.o])}</div>`).join('')}
+  <div class="set" style="display:block"><p class="ps ur" style="margin:0">یہ اردو عبارت کا نمونہ ہے</p><button class="btn q" id="af" style="margin:10px 0 2px">Add my font files</button><input type="file" id="ff2" multiple hidden accept=".ttf,.otf,font/ttf,font/otf,application/x-font-ttf,application/octet-stream,*/*"><small>Pick calibri.ttf, Jameel Noori Nastaleeq.ttf and Al Majeed Quranic Font.ttf. You can pick them all together. They stay on this device only.</small></div>
   <div class="set"><span>Colours</span>${seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']])}</div>
   <div class="set" style="display:block"><p class="ar" style="font-size:calc(1.6rem*var(--fs));line-height:2;margin:0">${esc(QR[0][1])}</p><p class="ps" style="font-size:calc(1.1rem*var(--fs));margin:0">${esc(trPlain(trOf(1,2,'جلد ۱')))}</p></div>
   <button class="set" id="up"><span>Check for updates<small>You have ${esc(v)}</small></span></button>
   <button class="set" id="rl"><span>Mistakes you reported (${r.length})<small>Copy the list to send it to Claude</small></span></button>
   <p class="about">التفسیر السیفی الضیائی المسمیٰ مجمع البحرین. The text is copied exactly from the typed volumes. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi. Everything works without internet; only the update check needs it.</p>`;
   wireSizer(main);
-  main.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{set[b.dataset.k]=b.dataset.v;applySet();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  const notes=()=>Object.keys(ROLE).forEach(k=>{$('#h-'+k).textContent=have[k]==='file'?'Added: '+(have[k+'n']||ROLE[k].w):have[k]==='pc'?'Found on this computer':ROLE[k].w+' is not on this device yet'});notes();
+  $('#af').onclick=()=>$('#ff2').click();
+  $('#ff2').onchange=async e=>{const L=[...e.target.files];e.target.value='';let ok=[];for(const f of L){let b,n=null;try{b=await f.arrayBuffer();n=fontName(b)}catch(x){}
+      if(!n){toast(`“${f.name}” is not a font file. Pick a .ttf or .otf file.`);continue}
+      const all=n+' '+f.name; let k=Object.keys(ROLE).find(z=>ROLE[z].re.test(all)); if(!k)k=await askRole(n); if(!k)continue;
+      try{await useFont(k,b.slice(0));have[k+'n']=n;set[k]='word';await dbDo('readwrite',s=>s.put({buf:b,name:n},k));ok.push(ROLE[k].l)}catch(x){toast(`“${f.name}” could not be added.`)}}
+    if(ok.length){applySet();await settings();toast(ok.join(', ')+(ok.length>1?' fonts added':' font added'))}};
+  main.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{set[b.dataset.k]=b.dataset.v;applySet();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset.v==='word'&&!have[b.dataset.k])toast(ROLE[b.dataset.k].w+' is not on this device yet. Tap “Add my font files”.')});
   $('#up').onclick=()=>A?A.checkUpdates():W?W.checkUpdates():toast('Updates work in the installed app.');
   $('#rl').onclick=()=>{if(!r.length)return toast('You have not reported any mistake yet.');sheet(`<h2>Mistakes you reported</h2>${r.map(x=>`<p><strong>${esc(x.k)}</strong> <span class="ps">${esc(x.src)}</span><br>${esc(x.t)}</p>`).join('')}<div class="acts"><button class="btn q" id="rx">Clear list</button><button class="btn" id="ry">Copy list</button></div>`);$('#ry').onclick=()=>copy(r.map(x=>`${x.k} (${x.src}): ${x.t}`).join('\n'),'List copied');$('#rx').onclick=()=>{store.set('rep',[]);closeSheet();settings()}};
   toTop();
 }
 
 applySet();
-Promise.all(['names.js','quran.js','index.js'].map(load)).then(()=>{
+Promise.all([findFonts().catch(()=>{}),...['names.js','quran.js','index.js'].map(load)]).then(()=>{
   IX.secs.forEach(s=>{if(s.k.length)s.k.forEach(k=>(byKey[k]=byKey[k]||[]).push(s));else(intro[s.su]=intro[s.su]||[]).push(s)});
   route();
 }).catch(e=>{main.innerHTML='<p class="empty">The tafsir files are missing. Install the app again.</p>'});

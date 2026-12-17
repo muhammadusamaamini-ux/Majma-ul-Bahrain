@@ -13,4 +13,4 @@ Offline Quran + Pashto tafsir app (التفسیر السیفی الضیائی ا
 - Every version must keep "Check for updates" and the update notification with what's new.
 - Do not send the user download links for updates; they update from inside the app.
 - Bookmarks and settings live in localStorage (`mb.*`); updates must never erase them.
-- Fonts: Scheherazade New, Noto Naskh Arabic, Noto Nastaliq Urdu (all OFL). Do not ship the fonts embedded in the Word files.
+- Fonts: Scheherazade New, Noto Naskh Arabic, Noto Nastaliq Urdu (all OFL). Do not ship Calibri, Al Majeed Quranic Font or Jameel Noori Nastaleeq (licences): the app uses the copy installed on the PC (`local()`), or the file the reader adds in Settings (IndexedDB `majma/fonts`). Pashto, Urdu and Arabic each have their own font role (`ROLE` in app.js).

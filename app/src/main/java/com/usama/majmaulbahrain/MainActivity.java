@@ -8,9 +8,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -27,8 +30,10 @@ public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final String HOME = "https://" + HOST + "/assets/index.html";
     private static final int REQ_NOTIFY = 5;
+    private static final int REQ_FONTS = 6;
 
     private WebView web;
+    private ValueCallback<Uri[]> picked;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +63,25 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 if (HOST.equals(request.getUrl().getHost())) return false;
+                return true;
+            }
+        });
+        // "Add my font files" in Settings
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback, FileChooserParams params) {
+                if (picked != null) picked.onReceiveValue(null);
+                picked = callback;
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT)
+                        .addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("*/*")
+                        .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+                try {
+                    startActivityForResult(i, REQ_FONTS);
+                } catch (Exception e) {
+                    picked = null;
+                    return false;
+                }
                 return true;
             }
         });
@@ -95,6 +119,23 @@ public class MainActivity extends Activity {
                 try { Updater.checkAndNotify(app); } catch (Exception ignored) { }
             }).start();
         }
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != REQ_FONTS || picked == null) return;
+        Uri[] files = null;
+        if (result == RESULT_OK && data != null) {
+            if (data.getClipData() != null) {
+                files = new Uri[data.getClipData().getItemCount()];
+                for (int i = 0; i < files.length; i++) files[i] = data.getClipData().getItemAt(i).getUri();
+            } else if (data.getData() != null) {
+                files = new Uri[]{data.getData()};
+            }
+        }
+        picked.onReceiveValue(files);
+        picked = null;
     }
 
     @Override
