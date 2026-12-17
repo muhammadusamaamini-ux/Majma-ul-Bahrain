@@ -18,12 +18,36 @@ const para=(s,a)=>{let p=1;N.j.forEach((j,i)=>{if(s>j[0]||(s===j[0]&&a>=j[1]))p=
 
 /* ---------- settings ---------- */
 const set=Object.assign({theme:'auto',font:'naskh',fs:1},store.get('set',{}));
+const FMIN=.8,FMAX=2.5, uiScale=()=>Math.min(1.35,Math.max(1,1+(set.fs-1)*.45)); // menus and buttons grow too, but less
 const mq=matchMedia('(prefers-color-scheme:dark)');
-function applySet(){const h=document.documentElement;h.dataset.theme=set.theme==='auto'?(mq.matches?'dark':'light'):set.theme;h.dataset.font=set.font;h.style.setProperty('--fs',set.fs);
+function applySet(){const h=document.documentElement;h.dataset.theme=set.theme==='auto'?(mq.matches?'dark':'light'):set.theme;h.dataset.font=set.font;const u=uiScale();h.style.fontSize=16*u+'px';h.style.setProperty('--fs',set.fs/u);h.dataset.big=set.fs>=1.45;
   if(A&&A.setDark)try{A.setDark(h.dataset.theme==='dark')}catch(e){} store.set('set',set)}
 mq.addEventListener&&mq.addEventListener('change',applySet);
 const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
 async function copy(t,msg){if(A&&A.copy){A.copy(t);return toast(msg||'Copied')}try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}toast(msg||'Copied')}
+
+/* ---------- text size: Aa button, pinch, Ctrl + and Ctrl - ---------- */
+function size(v){
+  v=Math.round(Math.min(FMAX,Math.max(FMIN,v))*20)/20; const was=set.fs;
+  if(v!==was){ // keep the same line in front of the reader
+    const e=[...main.querySelectorAll('.deep,.light,.body>*,.ay,.res')].find(x=>x.getBoundingClientRect().bottom>70), q=e&&e.getBoundingClientRect(), k=q?(70-q.top)/q.height:0, y=scrollY;
+    set.fs=v;applySet();
+    if(e&&y>0){const f=()=>{const z=e.getBoundingClientRect();scrollBy(0,z.top+k*z.height-70)};f();requestAnimationFrame(f)}
+  }
+  document.querySelectorAll('[data-pc]').forEach(x=>x.textContent=Math.round(set.fs*100)+'%');
+  document.querySelectorAll('[data-sl]').forEach(x=>x.value=Math.round(set.fs*100));
+  document.querySelectorAll('[data-z="-1"]').forEach(x=>x.disabled=set.fs<=FMIN); document.querySelectorAll('[data-z="1"]').forEach(x=>x.disabled=set.fs>=FMAX);
+}
+const sizer=()=>`<div class="sizer"><button data-z="-1" aria-label="Smaller text"><span style="font-size:20px">A</span><b>−</b></button><input type="range" data-sl min="${FMIN*100}" max="${FMAX*100}" step="5" aria-label="Text size"><button data-z="1" aria-label="Bigger text"><span style="font-size:32px">A</span><b>+</b></button></div><p class="pc"><span data-pc></span> <button data-z0>Normal size</button></p>`;
+function wireSizer(root){root.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>size(set.fs+.1*b.dataset.z));root.querySelector('[data-sl]').oninput=e=>size(e.target.value/100);root.querySelector('[data-z0]').onclick=()=>size(1);size(set.fs)}
+const aa=`<button class="ic aa" id="b-aa" aria-label="Text size" title="Text size">Aa</button>`;
+function sizeSheet(){sheet(`<h2>Text size</h2>${sizer()}<p class="tip">You can also pinch the page with two fingers.</p><div class="acts"><button class="btn" id="zk">Done</button></div>`);$('#sheet').classList.add('clear');wireSizer($('#sheet'));$('#zk').onclick=closeSheet}
+let p0=0,pf=1; const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+addEventListener('touchstart',e=>{if(e.touches.length===2){p0=dist(e.touches);pf=set.fs}},{passive:true});
+addEventListener('touchmove',e=>{if(p0&&e.touches.length===2){if(e.cancelable)e.preventDefault();const v=pf*dist(e.touches)/p0;if(Math.abs(v-set.fs)>=.08){size(v);toast('Text size '+Math.round(set.fs*100)+'%')}}},{passive:false});
+addEventListener('touchend',e=>{if(e.touches.length<2)p0=0},{passive:true});
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey))return;const z={'+':.1,'=':.1,'-':-.1}[e.key];if(z){e.preventDefault();size(set.fs+z)}else if(e.key==='0'){e.preventDefault();size(1)}});
+addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();size(set.fs+(e.deltaY<0?.1:-.1))}},{passive:false});
 
 /* ---------- routes ---------- */
 const go=h=>{location.hash=h};
@@ -37,7 +61,7 @@ function route(){
   const f={'':home,s:surah,a:ayah,find:search,set:settings}[p[0]]||home;
   Promise.resolve(f(...p.slice(1))).catch(e=>{console.error(e);main.innerHTML='<p class="empty">This page could not be opened. Go back and try again.</p>'});
 }
-const head=(t,btns='',back=true)=>{bar.innerHTML=`<div>${back?ic('back','Back','b-back'):''}<h1>${esc(t)}</h1>${btns}</div>`;const b=$('#b-back');if(b)b.onclick=()=>goBack()};
+const head=(t,btns='',back=true,sub='')=>{bar.innerHTML=`<div>${back?ic('back','Back','b-back'):''}<h1>${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</h1>${btns}</div>`;const b=$('#b-back');if(b)b.onclick=()=>goBack();const z=$('#b-aa');if(z)z.onclick=sizeSheet};
 const toTop=()=>scrollTo(0,0);
 
 /* ---------- text ---------- */
@@ -53,7 +77,7 @@ const trPlain=t=>t==null?'':strip(Array.isArray(t)?t.map(r=>r[1].replace(/۔$/,'
 /* ---------- home ---------- */
 let homeTab=store.get('tab','s');
 function home(){
-  head('Majma ul Bahrain',ic('gear','Settings','b-set'),false); $('#b-set').onclick=()=>go('#/set');
+  head('Majma ul Bahrain',aa+ic('gear','Settings','b-set'),false); $('#b-set').onclick=()=>go('#/set');
   const last=store.get('last');
   main.innerHTML=`<div class="title"><b>مجمع البحرین</b><span>Tafsir Saifi Ziyai, Pashto</span></div>
   <div class="find"><form id="ff"><input id="fq" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search" placeholder="2:120, para 2 or a word"><button class="btn">Search</button></form></div>
@@ -80,7 +104,7 @@ function list(){
 /* ---------- surah ---------- */
 function surah(s,at){
   s=+s; at=+at||0; if(!valid(s,1))return home();
-  head(`${s}. ${sName(s)[1]}`,ic('find','Search','b-find')); $('#b-find').onclick=()=>go('#/find');
+  head(`${s}. ${sName(s)[1]}`,aa+ic('find','Search','b-find')); $('#b-find').onclick=()=>go('#/find');
   const n=QR[s-1].length;
   main.innerHTML=`<form class="jump" id="jf"><input class="box" id="jn" inputmode="numeric" aria-label="Ayah number" placeholder="Ayah 1 to ${n}"><button class="btn">Open ayah</button></form>
    ${(intro[s]||[]).map(x=>`<button class="set" data-i="${x.id}"><span class="ps">${esc(x.t)}</span><small>${esc(x.src)}</small></button>`).join('')}
@@ -102,7 +126,7 @@ async function ayah(s,a,sec,blk){
   const d=x?await doc(x.id):null; if(location.hash!==me)return;
   here=isIntro?null:[s,a]; if(!isIntro)store.set('last',[s,a]);
   const marks=store.get('marks',[]), on=marks.some(m=>m[0]===s&&m[1]===a);
-  head(isIntro?`${sName(s)[1]}: introduction`:`${sName(s)[1]} ${s}:${a}`,isIntro?ic('find','Search','b-find'):ic('copy','Copy ayah and translation','b-copy')+ic('mark',on?'Remove bookmark':'Bookmark','b-mark',on)+ic('find','Search','b-find'));
+  head(isIntro?`${sName(s)[1]}: introduction`:`${s}:${a}`,aa+(isIntro?ic('find','Search','b-find'):ic('copy','Copy ayah and translation','b-copy')+ic('mark',on?'Remove bookmark':'Bookmark','b-mark',on)+ic('find','Search','b-find')),true,isIntro?'':sName(s)[1]);
   $('#b-find').onclick=()=>go('#/find');
   const re=blk!=null&&lastQ?lastQ.hl:null, t=isIntro?null:trOf(s,a,x&&x.src), rows=Array.isArray(t);
   let h='';
@@ -166,7 +190,7 @@ function rx(q){ // matches every spelling: ی/ي, ک/ك, ہ/ه, with or without 
 }
 let lastQ=null;
 async function search(q){
-  head('Search');
+  head('Search',aa);
   main.innerHTML=`<div class="find" style="margin-top:-12px"><form id="ff"><input id="fq" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search" placeholder="2:120, para 2 or a word" value="${esc(q||'')}"><button class="btn">Search</button></form><p class="hint">Words can be Arabic or Pashto, with or without zabar and zer.</p></div><div class="sr" id="sr"></div>`;
   $('#ff').onsubmit=e=>{e.preventDefault();ask($('#fq').value)}; const R=$('#sr');
   if(!q){$('#fq').focus();return}
@@ -195,7 +219,7 @@ async function search(q){
 }
 
 /* ---------- mistakes you marked ---------- */
-function closeSheet(){$('#sheet').hidden=true;$('#sheet').innerHTML=''}
+function closeSheet(){$('#sheet').hidden=true;$('#sheet').className='';$('#sheet').innerHTML=''}
 function sheet(h){const s=$('#sheet');s.innerHTML=`<div role="dialog" aria-modal="true">${h}</div>`;s.hidden=false;s.onclick=e=>{if(e.target===s)closeSheet()}}
 function report(s,a,d){
   sheet(`<h2>Mistake at ${sName(s)[1]} ${s}:${a}</h2><p style="margin:0">Write what is wrong, such as “this part belongs to ayah ${a+1}”. It is saved on this device. Copy the list from Settings and send it to Claude to fix.</p><textarea id="rp" aria-label="What is wrong"></textarea><div class="acts"><button class="btn q" id="rc">Cancel</button><button class="btn" id="rs">Save</button></div>`);
@@ -206,14 +230,15 @@ function report(s,a,d){
 async function settings(){
   head('Settings'); let v='this copy'; try{v=A?A.version():W?'build '+String(await W.version()).split('.').pop():v}catch(e){}
   const seg=(k,o)=>`<span class="seg">${o.map(([x,l])=>`<button data-k="${k}" data-v="${x}" aria-pressed="${String(set[k])===String(x)}">${l}</button>`).join('')}</span>`, r=store.get('rep',[]);
-  main.innerHTML=`<div class="set"><span>Text size</span>${seg('fs',[[.88,'S'],[1,'M'],[1.18,'L'],[1.4,'XL']])}</div>
+  main.innerHTML=`<div class="set" style="display:block"><span>Text size</span>${sizer()}</div>
   <div class="set"><span>Pashto writing style</span>${seg('font',[['naskh','Naskh'],['nastaliq','Nastaliq']])}</div>
   <div class="set"><span>Colours</span>${seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']])}</div>
   <div class="set" style="display:block"><p class="ar" style="font-size:calc(1.6rem*var(--fs));line-height:2;margin:0">${esc(QR[0][1])}</p><p class="ps" style="font-size:calc(1.1rem*var(--fs));margin:0">${esc(trPlain(trOf(1,2,'جلد ۱')))}</p></div>
   <button class="set" id="up"><span>Check for updates<small>You have ${esc(v)}</small></span></button>
   <button class="set" id="rl"><span>Mistakes you reported (${r.length})<small>Copy the list to send it to Claude</small></span></button>
   <p class="about">التفسیر السیفی الضیائی المسمیٰ مجمع البحرین. The text is copied exactly from the typed volumes. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi. Everything works without internet; only the update check needs it.</p>`;
-  main.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{set[b.dataset.k]=b.dataset.k==='fs'?+b.dataset.v:b.dataset.v;applySet();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  wireSizer(main);
+  main.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{set[b.dataset.k]=b.dataset.v;applySet();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   $('#up').onclick=()=>A?A.checkUpdates():W?W.checkUpdates():toast('Updates work in the installed app.');
   $('#rl').onclick=()=>{if(!r.length)return toast('You have not reported any mistake yet.');sheet(`<h2>Mistakes you reported</h2>${r.map(x=>`<p><strong>${esc(x.k)}</strong> <span class="ps">${esc(x.src)}</span><br>${esc(x.t)}</p>`).join('')}<div class="acts"><button class="btn q" id="rx">Clear list</button><button class="btn" id="ry">Copy list</button></div>`);$('#ry').onclick=()=>copy(r.map(x=>`${x.k} (${x.src}): ${x.t}`).join('\n'),'List copied');$('#rx').onclick=()=>{store.set('rep',[]);closeSheet();settings()}};
   toTop();

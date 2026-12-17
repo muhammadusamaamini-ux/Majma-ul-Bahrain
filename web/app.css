@@ -19,11 +19,11 @@ html[data-theme=dark]{
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--page);-webkit-text-size-adjust:100%}
-body{margin:0;color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+body{margin:0;color:var(--ink);font:1rem/1.5 system-ui,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 :focus-visible{outline:3px solid var(--mark);outline-offset:2px}
-main{max-width:860px;margin:0 auto;padding:12px 16px 72px;outline:0}
+main{touch-action:pan-y;max-width:860px;margin:0 auto;padding:12px 16px 72px;outline:0}
 #bar{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 #bar>div{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:4px;min-height:56px;padding:4px 8px}
 #bar h1{flex:1;font-size:1.06rem;font-weight:650;margin:0 6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -56,7 +56,7 @@ html[data-theme=dark] .btn.q{color:var(--act)}
 .row .n{width:34px;text-align:center;color:var(--soft);font-variant-numeric:tabular-nums}
 .row .m{flex:1;min-width:0}
 .row small{display:block;color:var(--soft)}
-.row .ar{font-size:1.5rem;line-height:1.6}
+.row .ar{font-size:min(calc(1.5rem*var(--fs)),2.1rem);line-height:1.6}
 .has{color:var(--act)!important;font-weight:600}
 
 /* surah */
@@ -97,6 +97,8 @@ html[data-theme=dark] .src button[aria-selected=true]{color:#06262c}
 .pair>div{padding:8px 14px}
 .pair>div+div{border-top:1px solid var(--line)}
 .pair .r2{border-top-style:dashed}
+html[data-big=true] .ph tr,html[data-big=true] .ph td{display:block;width:100%}html[data-big=true] .ph td:first-child{border:0;padding-bottom:0}
+.ar,.ps,.body .a{overflow-wrap:anywhere}
 @media(min-width:700px){.pair .rw{display:grid;grid-template-columns:1fr 1fr}.pair .rw>div{padding:8px 14px}.pair .rw>div+div{border-right:1px dashed var(--line)}.pair>.rw{padding:0}}
 @media(max-width:699px){.pair>.rw{padding:0}.pair .rw>div{padding:6px 14px}.pair .rw>div+div{border-top:1px dashed var(--line)}}
 .qq{font-family:Quran,serif;color:var(--ar);font-size:1.12em}
@@ -115,7 +117,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px}
 .res{display:block;width:100%;padding:12px 4px;border-bottom:1px solid var(--line)}
 .res b{color:var(--act);font-size:.9rem;display:block}
 .res .ps,.res .ar{display:block;text-align:right}
-.res .ar{font-size:1.35rem;line-height:1.9}
+.res .ps{font-size:calc(1rem*var(--fs))}
+.res .ar{font-size:calc(1.35rem*var(--fs));line-height:1.9}
 
 /* settings + dialogs */
 .set{display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;padding:14px 4px;border-bottom:1px solid var(--line);min-height:62px}
@@ -133,3 +136,20 @@ html[data-theme=dark] .seg button[aria-pressed=true]{color:#06262c}
 #sheet .acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--deep);color:var(--deep-ink);padding:11px 18px;border-radius:8px;z-index:30;max-width:90vw}
 @media(prefers-reduced-motion:reduce){.hit{animation:none;background:var(--mark)}}
+
+/* text size */
+.aa{font:700 1.25rem/1 Georgia,serif;font-size:21px}
+#bar h1{font-size:min(1.06rem,20px)}
+#bar h1 small{display:block;font-size:13px;font-weight:500;color:var(--soft);line-height:1.2;overflow:hidden;text-overflow:ellipsis}
+#toast{width:max-content;border:1.5px solid var(--deep-soft);text-align:center}
+.sizer{display:flex;align-items:center;gap:12px;margin-top:10px}
+.sizer>button{width:68px;height:58px;flex:none;border:2px solid var(--act);border-radius:10px;color:var(--act);display:flex;align-items:center;justify-content:center;gap:3px;font-weight:700;line-height:1}
+.sizer>button b{font-size:22px}
+.sizer>button:disabled{opacity:.35}
+.sizer input{flex:1;min-width:0;height:44px;accent-color:var(--act)}
+.pc{margin:8px 0 0;text-align:center;font-weight:600}
+.pc button{color:var(--act);min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:3px}
+.tip{margin:0 0 12px;text-align:center;color:var(--soft)}
+#sheet.clear{background:none}
+#sheet.clear>div{box-shadow:0 -6px 28px #0005;border-top:3px solid var(--act)}
+@media(min-width:600px){#sheet.clear{place-items:end center}#sheet.clear>div{border-radius:14px 14px 0 0}}
