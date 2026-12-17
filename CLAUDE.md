@@ -1,0 +1,16 @@
+# Majma ul Bahrain
+
+Offline Quran + Pashto tafsir app (التفسیر السیفی الضیائی المسمیٰ مجمع البحرین) for Android (WebView) and Windows (Electron).
+
+- `web/` is the whole app. Both shells load it. No internet is used except for the update check.
+- `web/data/`: `quran.js` (Arabic, 6236 ayahs), `names.js` (surahs, paras), `index.js` (sections + translations), `sNNN.js` (one tafsir section each).
+  They are made by `tools/build.py`; see `tools/README.md`. **Never edit, correct or normalise the words of the tafsir.**
+- Covered now: Al-Fatihah, Al-Baqarah 1-154, Ayat al-Kursi. When coverage grows, update the two sentences in `app.js` that name it.
+- "Report a mistake" saves a list on the device; the user sends that list to Claude to fix boundaries.
+- `app/` = Android shell, `pc/` = Windows shell. `app/majma.keystore` and the app ID `com.usama.majmaulbahrain` must never change.
+- Pushes to `main` build both apps and publish release `build-N`.
+- **The commit message becomes the "What's new" text** in the update notification: a short title line, then `- ` bullets.
+- Every version must keep "Check for updates" and the update notification with what's new.
+- Do not send the user download links for updates; they update from inside the app.
+- Bookmarks and settings live in localStorage (`mb.*`); updates must never erase them.
+- Fonts: Scheherazade New, Noto Naskh Arabic, Noto Nastaliq Urdu (all OFL). Do not ship the fonts embedded in the Word files.

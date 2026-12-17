@@ -1,0 +1,226 @@
+'use strict';
+const A=window.TafsirAndroid, W=window.tafsirPC;
+const $=(s,r=document)=>r.querySelector(s), main=$('#main'), bar=$('#bar');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('mb.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mb.'+k,JSON.stringify(v))}catch(e){}}};
+const FA=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const I={back:'<path d="M15 5l-7 7 7 7"/>',find:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',gear:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',mark:'<path d="M6 4h12v16l-6-4.5L6 20z"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',flag:'<path d="M5 21V4h12l-2.5 4L17 12H5"/>'};
+const ic=(n,l,id,on)=>`<button class="ic${on?' on':''}" id="${id}" aria-label="${l}" title="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg></button>`;
+
+/* ---------- data (plain script files, so it works offline on the phone and the PC) ---------- */
+let N,QR,IX; const DOC={};
+window.NAMES=d=>N=d; window.QURAN=d=>QR=d; window.IDX=d=>IX=d; window.T=d=>DOC[d.id]=d;
+const load=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='data/'+f;s.onload=()=>{s.remove();ok()};s.onerror=()=>no(new Error(f));document.head.append(s)});
+const doc=async id=>{if(!DOC[id])await load(id+'.js');return DOC[id]};
+let byKey={}, intro={};
+const sName=s=>N.s[s-1], valid=(s,a)=>s>=1&&s<=114&&a>=1&&a<=QR[s-1].length;
+const para=(s,a)=>{let p=1;N.j.forEach((j,i)=>{if(s>j[0]||(s===j[0]&&a>=j[1]))p=i+1});return p};
+
+/* ---------- settings ---------- */
+const set=Object.assign({theme:'auto',font:'naskh',fs:1},store.get('set',{}));
+const mq=matchMedia('(prefers-color-scheme:dark)');
+function applySet(){const h=document.documentElement;h.dataset.theme=set.theme==='auto'?(mq.matches?'dark':'light'):set.theme;h.dataset.font=set.font;h.style.setProperty('--fs',set.fs);
+  if(A&&A.setDark)try{A.setDark(h.dataset.theme==='dark')}catch(e){} store.set('set',set)}
+mq.addEventListener&&mq.addEventListener('change',applySet);
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
+async function copy(t,msg){if(A&&A.copy){A.copy(t);return toast(msg||'Copied')}try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();document.execCommand('copy');x.remove()}toast(msg||'Copied')}
+
+/* ---------- routes ---------- */
+const go=h=>{location.hash=h};
+let depth=0;
+window.goBack=()=>{if(!$('#sheet').hidden){closeSheet();return true}if(location.hash&&location.hash!=='#/'){if(depth>0){depth-=2;history.back()}else location.replace('#/');return true}return false};
+addEventListener('hashchange',()=>{depth++;route()});
+const scrolls={};let cur='';
+function route(){
+  const h=location.hash||'#/', p=h.slice(2).split('?')[0].split('/').map(decodeURIComponent); closeSheet();
+  if(cur)scrolls[cur]=scrollY; cur=h;
+  const f={'':home,s:surah,a:ayah,find:search,set:settings}[p[0]]||home;
+  Promise.resolve(f(...p.slice(1))).catch(e=>{console.error(e);main.innerHTML='<p class="empty">This page could not be opened. Go back and try again.</p>'});
+}
+const head=(t,btns='',back=true)=>{bar.innerHTML=`<div>${back?ic('back','Back','b-back'):''}<h1>${esc(t)}</h1>${btns}</div>`;const b=$('#b-back');if(b)b.onclick=()=>goBack()};
+const toTop=()=>scrollTo(0,0);
+
+/* ---------- text ---------- */
+function rich(t,re){ // ayah quotes in Quran script, note numbers, search marks
+  let h=esc(t); if(re)h=h.replace(re,m=>m?'<mark>'+m+'</mark>':m);
+  return h.replace(/﴿[^﴾]*﴾/g,m=>'<span class="qq">'+m+'</span>').replace(/\[\[(\d+)\]\]/g,(m,n)=>`<sup class="fn">${n}</sup>`);
+}
+const ayText=(s,a)=>esc(QR[s-1][a-1])+` <span class="num">﴿${FA(a)}﴾</span>`;
+const trOf=(s,a,src)=>{const l=IX.tr[s+':'+a];return l?(l.find(x=>x[0]===src)||l[0])[1]:null};
+const strip=t=>t.replace(/\[\[\d+\]\]/g,'');
+const trPlain=t=>t==null?'':strip(Array.isArray(t)?t.map(r=>r[1].replace(/۔$/,'')).join(' '):t);
+
+/* ---------- home ---------- */
+let homeTab=store.get('tab','s');
+function home(){
+  head('Majma ul Bahrain',ic('gear','Settings','b-set'),false); $('#b-set').onclick=()=>go('#/set');
+  const last=store.get('last');
+  main.innerHTML=`<div class="title"><b>مجمع البحرین</b><span>Tafsir Saifi Ziyai, Pashto</span></div>
+  <div class="find"><form id="ff"><input id="fq" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search" placeholder="2:120, para 2 or a word"><button class="btn">Search</button></form></div>
+  ${last?`<button class="cont" id="cont"><span><strong>Continue reading</strong><small>${sName(last[0])[1]}, ayah ${last[1]}</small></span><span class="ar" style="font-size:1.4rem">${sName(last[0])[0]}</span></button>`:''}
+  <div class="tabs" role="tablist">${[['s','Surah'],['j','Para'],['b','Bookmarks']].map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${homeTab===k}">${l}</button>`).join('')}</div><div id="list"></div>`;
+  $('#ff').onsubmit=e=>{e.preventDefault();ask($('#fq').value)};
+  if(last)$('#cont').onclick=()=>go(`#/a/${last[0]}/${last[1]}`);
+  main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{homeTab=b.dataset.t;store.set('tab',homeTab);main.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));list()});
+  list(); scrollTo(0,scrolls['#/']||0);
+}
+function cover(s){ // "Tafsir for ayahs 1 to 154"
+  const a=Object.keys(byKey).filter(k=>k.startsWith(s+':')).map(k=>+k.split(':')[1]).sort((x,y)=>x-y); if(!a.length)return'';
+  const r=[];a.forEach(x=>{const l=r[r.length-1];l&&x===l[1]+1?l[1]=x:r.push([x,x])});
+  return 'Tafsir: '+(r.length===1&&r[0][1]===QR[s-1].length&&r[0][0]===1?'complete':'ayah '+r.map(x=>x[0]===x[1]?x[0]:x[0]+' to '+x[1]).join(' and '));
+}
+function list(){
+  const L=$('#list');
+  if(homeTab==='s')L.innerHTML=N.s.map((x,i)=>{const c=cover(i+1);return `<button class="row" data-h="#/s/${i+1}"><span class="n">${i+1}</span><span class="m">${x[1]}<small>${QR[i].length} ayahs</small>${c?`<small class="has">${c}</small>`:''}</span><span class="ar">${x[0]}</span></button>`}).join('');
+  else if(homeTab==='j')L.innerHTML=N.j.map((x,i)=>`<button class="row" data-h="#/s/${x[0]}/${x[1]}"><span class="n">${i+1}</span><span class="m">Para ${i+1}<small>Starts at ${sName(x[0])[1]} ${x[0]}:${x[1]}</small></span><span class="ar">${x[2]}</span></button>`).join('');
+  else{const b=store.get('marks',[]);L.innerHTML=b.length?b.map(([s,a])=>`<button class="row" data-h="#/a/${s}/${a}"><span class="n">${s}:${a}</span><span class="m">${sName(s)[1]}</span><span class="ar" style="max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(QR[s-1][a-1])}</span></button>`).join(''):'<p class="empty">Tap the bookmark sign on an ayah to keep it here.</p>'}
+  L.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>go(b.dataset.h));
+}
+
+/* ---------- surah ---------- */
+function surah(s,at){
+  s=+s; at=+at||0; if(!valid(s,1))return home();
+  head(`${s}. ${sName(s)[1]}`,ic('find','Search','b-find')); $('#b-find').onclick=()=>go('#/find');
+  const n=QR[s-1].length;
+  main.innerHTML=`<form class="jump" id="jf"><input class="box" id="jn" inputmode="numeric" aria-label="Ayah number" placeholder="Ayah 1 to ${n}"><button class="btn">Open ayah</button></form>
+   ${(intro[s]||[]).map(x=>`<button class="set" data-i="${x.id}"><span class="ps">${esc(x.t)}</span><small>${esc(x.src)}</small></button>`).join('')}
+   ${s!==1&&s!==9?`<p class="ar" style="text-align:center;font-size:1.6rem;margin:14px 0 0">${esc(QR[0][0])}</p>`:''}
+   ${QR[s-1].map((t,i)=>`<button class="ay" data-a="${i+1}" id="y${i+1}"><span class="k">${byKey[s+':'+(i+1)]?'Tafsir':''}</span><span class="ar">${ayText(s,i+1)}</span><span class="ps">${esc(trPlain(trOf(s,i+1)))}</span></button>`).join('')}`;
+  main.querySelectorAll('.ay').forEach(b=>b.onclick=()=>go(`#/a/${s}/${b.dataset.a}`));
+  main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go('#/a/'+s+'/0/'+b.dataset.i));
+  $('#jf').onsubmit=e=>{e.preventDefault();const a=num($('#jn').value);valid(s,a)?go(`#/a/${s}/${a}`):toast(`This surah has ayahs 1 to ${n}.`)};
+  const y=scrolls[location.hash]; if(y!=null)scrollTo(0,y); else if(at>1){const e=$('#y'+at);e.scrollIntoView({block:'start'});scrollBy(0,-64);requestAnimationFrame(()=>{e.scrollIntoView({block:'start'});scrollBy(0,-64)})} else toTop();
+}
+const num=v=>parseInt(String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D+/g,''),10)||0;
+
+/* ---------- ayah + tafsir ---------- */
+let here=null;
+async function ayah(s,a,sec,blk){
+  s=+s;a=+a; const isIntro=a===0; if(!isIntro&&!valid(s,a))return home();
+  const me=location.hash; const secs=isIntro?(intro[s]||[]):(byKey[s+':'+a]||[]);
+  let x=secs.find(z=>z.id===sec)||secs.find(z=>z.src===store.get('src'))||secs[0];
+  const d=x?await doc(x.id):null; if(location.hash!==me)return;
+  here=isIntro?null:[s,a]; if(!isIntro)store.set('last',[s,a]);
+  const marks=store.get('marks',[]), on=marks.some(m=>m[0]===s&&m[1]===a);
+  head(isIntro?`${sName(s)[1]}: introduction`:`${sName(s)[1]} ${s}:${a}`,isIntro?ic('find','Search','b-find'):ic('copy','Copy ayah and translation','b-copy')+ic('mark',on?'Remove bookmark':'Bookmark','b-mark',on)+ic('find','Search','b-find'));
+  $('#b-find').onclick=()=>go('#/find');
+  const re=blk!=null&&lastQ?lastQ.hl:null, t=isIntro?null:trOf(s,a,x&&x.src), rows=Array.isArray(t);
+  let h='';
+  if(!isIntro){
+    h=`<section class="deep"><p class="ar" lang="ar">${ayText(s,a)}</p></section><section class="light">${t?`<p class="ps" id="tr" lang="ps">${esc(trPlain(t))}</p>${rows?`<table class="ph" id="ph" hidden>${t.map(r=>`<tr><td class="ar">${esc(strip(r[0]))}</td><td class="ps">${esc(strip(r[1]))}</td></tr>`).join('')}</table><button class="more" id="ph-b">Show phrase by phrase</button>`:''}`:`<p class="none">${x?'The translation of this ayah is inside the tafsir below.':'No translation in this tafsir yet.'}</p>`}</section>`;
+  }
+  if(secs.length>1)h+=`<div class="src" role="tablist" aria-label="Choose the tafsir">${secs.map(z=>`<button role="tab" data-s="${z.id}" aria-selected="${z===x}">${esc(z.src)}</button>`).join('')}</div>`;
+  if(d){
+    const k=d.k.map(q=>+q.split(':')[1]);
+    if(k.length>1&&!isIntro)h+=`<div class="grp">Ayahs ${k[0]} ${k.length>2?'to':'and'} ${k[k.length-1]} are explained together here. ${d.m&&d.m[s+':'+a]!=null?`<button id="mk">Go to ayah ${a}</button>`:''}</div>`;
+    h+=`<article class="body" id="body" lang="ps">${secs.length===1&&!isIntro?`<h3>${esc(d.src)}</h3>`:isIntro?`<h3>${esc(d.t)}</h3>`:''}${d.b.map((b,i)=>block(b,i,re,+blk===i)).join('')}${d.n?`<div class="notes">${d.n.map((n,i)=>`<p class="ps"><sup class="fn">${i+1}</sup> ${rich(n)}</p>`).join('')}</div>`:''}</article>`;
+  }else h+=`<p class="empty">The tafsir of this ayah is not written yet. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi (2:255).</p>`;
+  if(!isIntro)h+=`<div class="nav"><button class="btn q" id="pv" ${a===1&&s===1?'disabled':''}>Previous ayah</button><button class="btn" id="nx" ${s===114&&a===6?'disabled':''}>Next ayah</button></div>${d?`<p style="text-align:center;margin-top:18px"><button class="btn q" id="flag">Report a mistake here</button></p>`:''}`;
+  main.innerHTML=h;
+  main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{store.set('src',secs.find(z=>z.id===b.dataset.s).src);location.replace(`#/a/${s}/${a}/${b.dataset.s}`);depth--});
+  if($('#ph-b'))$('#ph-b').onclick=e=>{const p=$('#ph');p.hidden=!p.hidden;$('#tr').hidden=!p.hidden;e.target.textContent=p.hidden?'Show phrase by phrase':'Show as one sentence'};
+  const goB=i=>{const e=$('#k'+i);if(!e)return;const f=()=>{e.scrollIntoView({block:'start'});scrollBy(0,-72)};f();requestAnimationFrame(f);setTimeout(f,120);e.classList.add('hit')};
+  if($('#mk'))$('#mk').onclick=()=>goB(d.m[s+':'+a]);
+  if(!isIntro){
+    $('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
+    $('#b-copy').onclick=()=>copy(`${QR[s-1][a-1]}\n\n${trPlain(t)}\n\n(${sName(s)[1]} ${s}:${a})`,'Ayah copied');
+    $('#b-mark').onclick=()=>{let m=store.get('marks',[]);const i=m.findIndex(z=>z[0]===s&&z[1]===a);i<0?m.unshift([s,a]):m.splice(i,1);store.set('marks',m);toast(i<0?'Bookmarked':'Bookmark removed');const b=$('#b-mark');b.classList.toggle('on',i<0)};
+    if($('#flag'))$('#flag').onclick=()=>report(s,a,d);
+  }
+  if(blk!=null)goB(blk); else scrollTo(0,scrolls[location.hash]||0);
+}
+function block(b,i,re,hit){
+  const c=hit?' hit':'',r=hit?re:null;
+  if(b[0]==='t')return `<div class="pair${c}" id="k${i}">${b.slice(1).map(w=>`<div class="rw"><div class="a" lang="ar">${rich(w[0]||'',r)}</div>${w.slice(1).filter(Boolean).map(y=>`<div class="ps">${rich(y,r)}</div>`).join('')}</div>`).join('')}</div>`;
+  if(b[0][0]==='h'){const n=Math.min(5,2+ +b[0][1]);return `<h${n} id="k${i}" class="${c}">${rich(b[1],r)}</h${n}>`}
+  return `<p class="${b[0]==='a'?'a':'ps'}${c}" id="k${i}">${rich(b[1],r)}</p>`;
+}
+function step(d){if(!here)return;let[s,a]=here;a+=d;if(a<1){if(s===1)return;s--;a=QR[s-1].length}else if(a>QR[s-1].length){if(s===114)return;s++;a=1}
+  delete scrolls[`#/a/${s}/${a}`];location.replace(`#/a/${s}/${a}`);depth--}
+// swipe like turning a page of the Quran: left-to-right opens the next ayah
+let tx=0,ty=0,tt=0;
+addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;tt=e.touches.length===1?Date.now():0},{passive:true});
+addEventListener('touchend',e=>{if(!tt||!location.hash.startsWith('#/a/')||!here||!$('#sheet').hidden||String(getSelection()))return;const x=e.changedTouches[0].clientX-tx,y=e.changedTouches[0].clientY-ty;if(Math.abs(x)>90&&Math.abs(x)>3*Math.abs(y)&&Date.now()-tt<600)step(x>0?1:-1)},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape')goBack();if(/INPUT|TEXTAREA/.test(e.target.tagName)||!location.hash.startsWith('#/a/'))return;if(e.key==='ArrowLeft')step(1);if(e.key==='ArrowRight')step(-1)});
+
+/* ---------- search ---------- */
+const latin=t=>t.toLowerCase().replace(/[^a-z]/g,'').replace(/^(al|an|as|ash|at|ad|adh|ar|az|aal)(?=[a-z]{3})/,'').replace(/ee/g,'i').replace(/(.)\1+/g,'$1').replace(/h$/,'');
+const bare=t=>t.replace(/[\u064b-\u065f\u0670\u0640\s]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[یىې]/g,'ي').replace(/ک/g,'ك').replace(/[ةۃہه]/g,'ه').replace(/^(سوره|سورت)/,'').replace(/^ال/,'');
+function ask(v){ // goes straight to an ayah, surah or para when that is what was typed
+  v=v.trim(); if(!v)return; const d=v.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
+  let m=d.match(/^(\d{1,3})\s*[:\/.,\- ]\s*(\d{1,3})$/); if(m){if(valid(+m[1],+m[2]))return go(`#/a/${+m[1]}/${+m[2]}`);return toast(+m[1]>=1&&+m[1]<=114?`${sName(+m[1])[1]} has ${QR[m[1]-1].length} ayahs.`:'Surah numbers go from 1 to 114.')}
+  m=d.match(/^(?:para|parah|juz|sipara|پاره|پارہ|سپاره|سپارہ|جزء)\s*(\d{1,2})$/i); if(m){const j=N.j[m[1]-1];return j?go(`#/s/${j[0]}/${j[1]}`):toast('Para numbers go from 1 to 30.')}
+  m=d.match(/^(?:(?:surah|surat|sura|سورة|سورۃ|سورت)\s+)?(.*?)\s*(?:ayah|ayat|آیت|آية|:)?\s*(\d{1,3})?$/i);
+  if(m){const nm=m[1].trim(),a=+m[2]||0;
+    if(!nm&&a){return a<=114?go(`#/s/${a}`):toast('Surah numbers go from 1 to 114.')}
+    if(nm){const l=latin(nm),b=bare(nm),i=N.s.findIndex(x=>(l&&latin(x[1])===l)||(b&&!l&&bare(x[0])===b)),i2=i<0&&l.length>3?N.s.findIndex(x=>latin(x[1]).startsWith(l)):i;
+      if(i2>=0)return a?valid(i2+1,a)?go(`#/a/${i2+1}/${a}`):toast(`${sName(i2+1)[1]} has ${QR[i2].length} ayahs.`):go(`#/s/${i2+1}`)}
+  }
+  go('#/find/'+encodeURIComponent(v));
+}
+const C={'ا':'اأإآٱ','ي':'يیىئېۍےٮ','ك':'كکګگڪ','ه':'هہھۂۃةۀە','و':'وؤ','ګ':'ګگ'};
+const CL={};Object.values(C).forEach(v=>[...v].forEach(c=>{if(!CL[c])CL[c]='['+v+']'}));
+const M='[\\u0610-\\u061a\\u0640\\u064b-\\u065f\\u0670\\u06d6-\\u06ed\\u08d3-\\u08ff]*';
+function rx(q){ // matches every spelling: ی/ي, ک/ك, ہ/ه, with or without zabar, zer, pesh
+  return q.trim().replace(/[\u0610-\u061a\u0640\u064b-\u065f\u0670\u06d6-\u06ed]/g,'').split(/\s+/).map(w=>[...w].map((c,i)=>(CL[c]||c.replace(/[.*+?^${}()|[\]\\&<>"]/g,'\\$&'))+(i&&CL[c]===CL['ا']?'?':'')+M).join('')).join('[\\s\\u00a0]+');
+}
+let lastQ=null;
+async function search(q){
+  head('Search');
+  main.innerHTML=`<div class="find" style="margin-top:-12px"><form id="ff"><input id="fq" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search" placeholder="2:120, para 2 or a word" value="${esc(q||'')}"><button class="btn">Search</button></form><p class="hint">Words can be Arabic or Pashto, with or without zabar and zer.</p></div><div class="sr" id="sr"></div>`;
+  $('#ff').onsubmit=e=>{e.preventDefault();ask($('#fq').value)}; const R=$('#sr');
+  if(!q){$('#fq').focus();return}
+  if(q.replace(/\s/g,'').length<2){R.innerHTML='<p class="empty">Type at least two letters.</p>';return}
+  let src;try{src=rx(q);new RegExp(src)}catch(e){src=null} if(!src)return;
+  const hl=new RegExp(src,'g'); lastQ={q,hl}; const me=location.hash;
+  if(!lastQ.r||search.q!==q){
+    R.innerHTML='<p class="empty">Searching the whole tafsir…</p>';
+    await Promise.all(IX.secs.map(s=>doc(s.id))); if(location.hash!==me)return;
+    const one=new RegExp(src), qa=[],tr=[],tf=[];
+    QR.forEach((L,i)=>L.forEach((t,j)=>{if(one.test(t))qa.push([i+1,j+1,t])}));
+    Object.entries(IX.tr).forEach(([k,l])=>{for(const x of l){const t=trPlain(x[1]);if(one.test(t)){tr.push([...k.split(':').map(Number),t]);break}}});
+    IX.secs.forEach(s=>{const d=DOC[s.id];d.b.forEach((b,i)=>{const t=b[0]==='t'?b.slice(1).map(r=>r.join(' ')).join(' '):b[1];if(one.test(t))tf.push([s,i,strip(t)])})});
+    search.q=q; search.r={qa,tr,tf,n:{qa:20,tr:10,tf:30}};
+  }
+  const {qa,tr,tf,n}=search.r;
+  const snip=t=>{const m=t.match(new RegExp(src)),a=Math.max(0,m.index-70),b=Math.min(t.length,m.index+m[0].length+110);let s=a?t.indexOf(' ',a)+1:0;if(s>m.index)s=a;return (a?'… ':'')+rich(t.slice(s,b),hl)+(b<t.length?' …':'')};
+
+  const more=(k,l)=>l.length>n[k]?`<p style="text-align:center"><button class="btn q" data-m="${k}">Show more (${l.length-n[k]} left)</button></p>`:'';
+  const draw=()=>{R.innerHTML=!qa.length&&!tr.length&&!tf.length?`<p class="empty">No result for “${esc(q)}”. Try fewer letters or one word only.</p>`:
+    (qa.length?`<h2>Ayahs (${qa.length})</h2>`+qa.slice(0,n.qa).map(x=>`<button class="res" data-h="#/a/${x[0]}/${x[1]}"><b>${sName(x[0])[1]} ${x[0]}:${x[1]}</b><span class="ar">${rich(x[2],hl)}</span></button>`).join('')+more('qa',qa):'')+
+    (tr.length?`<h2>Translation (${tr.length})</h2>`+tr.slice(0,n.tr).map(x=>`<button class="res" data-h="#/a/${x[0]}/${x[1]}"><b>${sName(x[0])[1]} ${x[0]}:${x[1]}</b><span class="ps">${snip(x[2])}</span></button>`).join('')+more('tr',tr):'')+
+    (tf.length?`<h2>Tafsir (${tf.length})</h2>`+tf.slice(0,n.tf).map(x=>{const s=x[0],k=s.k[0]?s.k[0].split(':'):[s.su,0];return `<button class="res" data-h="#/a/${k[0]}/${k[1]}/${s.id}/${x[1]}"><b>${s.k[0]?`${sName(+k[0])[1]} ${k[0]}:${s.k.map(z=>z.split(':')[1]).filter((z,i,l)=>!i||i===l.length-1).join('-')}`:sName(s.su)[1]+', introduction'} <span class="ps" style="display:inline;color:var(--soft)">${esc(s.src)}</span></b><span class="ps">${snip(x[2])}</span></button>`}).join('')+more('tf',tf):'');
+    R.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>go(b.dataset.h)); R.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{n[b.dataset.m]+=40;draw()})};
+  draw(); scrollTo(0,scrolls[me]||0);
+}
+
+/* ---------- mistakes you marked ---------- */
+function closeSheet(){$('#sheet').hidden=true;$('#sheet').innerHTML=''}
+function sheet(h){const s=$('#sheet');s.innerHTML=`<div role="dialog" aria-modal="true">${h}</div>`;s.hidden=false;s.onclick=e=>{if(e.target===s)closeSheet()}}
+function report(s,a,d){
+  sheet(`<h2>Mistake at ${sName(s)[1]} ${s}:${a}</h2><p style="margin:0">Write what is wrong, such as “this part belongs to ayah ${a+1}”. It is saved on this device. Copy the list from Settings and send it to Claude to fix.</p><textarea id="rp" aria-label="What is wrong"></textarea><div class="acts"><button class="btn q" id="rc">Cancel</button><button class="btn" id="rs">Save</button></div>`);
+  $('#rp').focus();$('#rc').onclick=closeSheet;$('#rs').onclick=()=>{const t=$('#rp').value.trim();if(!t)return toast('Write what is wrong first.');const r=store.get('rep',[]);r.push({k:s+':'+a,src:d.src,t});store.set('rep',r);closeSheet();toast('Saved')};
+}
+
+/* ---------- settings ---------- */
+async function settings(){
+  head('Settings'); let v='this copy'; try{v=A?A.version():W?'build '+String(await W.version()).split('.').pop():v}catch(e){}
+  const seg=(k,o)=>`<span class="seg">${o.map(([x,l])=>`<button data-k="${k}" data-v="${x}" aria-pressed="${String(set[k])===String(x)}">${l}</button>`).join('')}</span>`, r=store.get('rep',[]);
+  main.innerHTML=`<div class="set"><span>Text size</span>${seg('fs',[[.88,'S'],[1,'M'],[1.18,'L'],[1.4,'XL']])}</div>
+  <div class="set"><span>Pashto writing style</span>${seg('font',[['naskh','Naskh'],['nastaliq','Nastaliq']])}</div>
+  <div class="set"><span>Colours</span>${seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']])}</div>
+  <div class="set" style="display:block"><p class="ar" style="font-size:calc(1.6rem*var(--fs));line-height:2;margin:0">${esc(QR[0][1])}</p><p class="ps" style="font-size:calc(1.1rem*var(--fs));margin:0">${esc(trPlain(trOf(1,2,'جلد ۱')))}</p></div>
+  <button class="set" id="up"><span>Check for updates<small>You have ${esc(v)}</small></span></button>
+  <button class="set" id="rl"><span>Mistakes you reported (${r.length})<small>Copy the list to send it to Claude</small></span></button>
+  <p class="about">التفسیر السیفی الضیائی المسمیٰ مجمع البحرین. The text is copied exactly from the typed volumes. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi. Everything works without internet; only the update check needs it.</p>`;
+  main.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{set[b.dataset.k]=b.dataset.k==='fs'?+b.dataset.v:b.dataset.v;applySet();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  $('#up').onclick=()=>A?A.checkUpdates():W?W.checkUpdates():toast('Updates work in the installed app.');
+  $('#rl').onclick=()=>{if(!r.length)return toast('You have not reported any mistake yet.');sheet(`<h2>Mistakes you reported</h2>${r.map(x=>`<p><strong>${esc(x.k)}</strong> <span class="ps">${esc(x.src)}</span><br>${esc(x.t)}</p>`).join('')}<div class="acts"><button class="btn q" id="rx">Clear list</button><button class="btn" id="ry">Copy list</button></div>`);$('#ry').onclick=()=>copy(r.map(x=>`${x.k} (${x.src}): ${x.t}`).join('\n'),'List copied');$('#rx').onclick=()=>{store.set('rep',[]);closeSheet();settings()}};
+  toTop();
+}
+
+applySet();
+Promise.all(['names.js','quran.js','index.js'].map(load)).then(()=>{
+  IX.secs.forEach(s=>{if(s.k.length)s.k.forEach(k=>(byKey[k]=byKey[k]||[]).push(s));else(intro[s.su]=intro[s.su]||[]).push(s)});
+  route();
+}).catch(e=>{main.innerHTML='<p class="empty">The tafsir files are missing. Install the app again.</p>'});
