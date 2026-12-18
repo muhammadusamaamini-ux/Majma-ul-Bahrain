@@ -9,7 +9,7 @@ Offline Quran + Pashto tafsir app (التفسیر السیفی الضیائی ا
 - Second tafsir, Rooh ul Bayan (Arabic, Ismail Haqqi), as the tab "روح البیان": `tools/rooh-ul-bayan/` (see `build.py`) makes `web/data/rb.js` and `rbS_A.js`.
   Arabic from github.com/qortoba/tafsirs (MIT), never change its words. The Urdu under each paragraph is Claude's translation
   (`NNN-urdu.json`), shown with an "AI translation, not checked by a scholar" note. Ayah translation for this tab: Kanzul Iman (`ayah-urdu.json`).
-  Covered: Al-Fatihah. The user adds more one part at a time.
+  `build.py` shows an ayah only when all its paragraphs have Urdu, and prints where to continue. The app works out the coverage sentence itself (`rbCover`).
 - "Report a mistake" saves a list on the device; the user sends that list to Claude to fix boundaries.
 - `app/` = Android shell, `pc/` = Windows shell. `app/majma.keystore` and the app ID `com.usama.majmaulbahrain` must never change.
 - Pushes to `main` build both apps and publish release `build-N`.

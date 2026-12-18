@@ -14,8 +14,8 @@ def hon(t):
         pre=t[max(0,m.start()-25):m.start()].strip(); post=t[m.end():m.end()+3].lstrip()
         w=pre.split()[-1] if pre.split() else ''
         if re.search(r'(رحمه الله|رضى الله)$',pre): return ' '
-        if re.search(r'(للنبى|النبى|النبي|رسول الله|الرسول|المصطفى|محمد)$',pre): return ' '+S+' '
-        if w in('آدم','جبريل','ميكائيل','اسرافيل','الخليل','يوسف'): return ' '+A+' '
+        if re.search(r'(نبينا|نبيه|حبيبه|للنبى|النبى|النبي|رسول الله|الرسول|المصطفى|محمد)$',pre): return ' '+S+' '
+        if w in('آدم','جبريل','ميكائيل','اسرافيل','الخليل','يوسف','موسى','عيسى','داود','ابراهيم','نوح','سليمان','يعقوب','اسحاق','اسماعيل','هارون','زكريا','يحيى','يونس','لوط','هود','صالح','شعيب','ادريس','شيث','الخضر','الياس','ايوب','مريم','عزرائيل','آدم'): return ' '+A+' '
         if w=='عمر' or re.search(r'حذيفة رضى الله عنه انه$',pre): return ' رضي الله عنه ' if w=='عمر' else ' '+S+' '
         if re.search(r'(الله|لله|الحق|ربه|ذاته|كماله|خطا به)$',pre): return ' '+T+' '
         if post.startswith('﴿') or post.startswith('فى') or post.startswith('في'): return ' '+T+' '
@@ -38,9 +38,10 @@ for v in s.select('div.verse-tafsir'):
             line=re.sub(r'[\ue000-\uf8ff]','',line)  # icon-font ayah markers of the source site, not text
             line=re.sub(r'[\s\u00a0]+',' ',line).strip()
             if not line: continue
+            line=re.sub(r'\s*رحمه الله\s*',' رحمه الله ',line)
             line=hon(line); line=re.sub(r' +',' ',line).replace(' .','.').strip()
             line=line.replace('واول ما جرى به القلم في اللوح المحفوظ واول ما نزل على آدم '+A+' وحكمة تأخرها ','')
-            line=line.replace('ما روى انه تعالى قال','ما روى انه ﷺ قال')
+            line=line.replace('ما روى انه تعالى قال','ما روى انه ﷺ قال').replace('رسول الله الله تعالى','رسول الله ﷺ')
             if poem: out.append([k,'v',line])
             else:
                 for c in chunks(line): out.append([k,'p',c])
