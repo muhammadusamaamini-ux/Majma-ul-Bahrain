@@ -9,7 +9,7 @@ const ic=(n,l,id,on)=>`<button class="ic${on?' on':''}" id="${id}" aria-label="$
 
 /* ---------- data (plain script files, so it works offline on the phone and the PC) ---------- */
 let N,QR,IX; const DOC={};
-window.NAMES=d=>N=d; window.QURAN=d=>QR=d; window.IDX=d=>IX=d; window.T=d=>DOC[d.id]=d;
+let RBD=null; window.NAMES=d=>N=d; window.QURAN=d=>QR=d; window.IDX=d=>IX=d; window.T=d=>DOC[d.id]=d; window.RB=d=>RBD=d;
 const load=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='data/'+f;s.onload=()=>{s.remove();ok()};s.onerror=()=>no(new Error(f));document.head.append(s)});
 const doc=async id=>{if(!DOC[id])await load(id+'.js');return DOC[id]};
 let byKey={}, intro={};
@@ -17,7 +17,7 @@ const sName=s=>N.s[s-1], valid=(s,a)=>s>=1&&s<=114&&a>=1&&a<=QR[s-1].length;
 const para=(s,a)=>{let p=1;N.j.forEach((j,i)=>{if(s>j[0]||(s===j[0]&&a>=j[1]))p=i+1});return p};
 
 /* ---------- settings ---------- */
-const set=Object.assign({theme:'auto',fs:1,fp:'word',fu:'word',fa:'word'},store.get('set',{}));
+const set=Object.assign({theme:'auto',fs:1,fp:'word',fu:'word',fa:'word',rbv:'both'},store.get('set',{}));
 if(set.font){if(set.font==='nastaliq')set.fp='nastaliq';delete set.font}
 /* Fonts: Pashto, Urdu and Arabic each have their own. Calibri, Jameel Noori Nastaleeq and Al Majeed cannot be shipped with
    the app (licences), so it uses the copy on this computer, or the font file the reader adds on this device. */
@@ -161,17 +161,19 @@ async function ayah(s,a,sec,blk){
   const re=blk!=null&&lastQ?lastQ.hl:null, t=isIntro?null:trOf(s,a,x&&x.src), rows=Array.isArray(t);
   let h='';
   if(!isIntro){
-    h=`<section class="deep"><p class="ar" lang="ar">${ayText(s,a)}</p></section><section class="light">${t?`<p class="ps" id="tr" lang="ps">${esc(trPlain(t))}</p>${rows?`<table class="ph" id="ph" hidden>${t.map(r=>`<tr><td class="ar">${esc(qs(strip(r[0])))}</td><td class="ps">${esc(strip(r[1]))}</td></tr>`).join('')}</table><button class="more" id="ph-b">Show phrase by phrase</button>`:''}`:`<p class="none">${x?'The translation of this ayah is inside the tafsir below.':'No translation in this tafsir yet.'}</p>`}</section>`;
+    h=`<section class="deep"><p class="ar" lang="ar">${ayText(s,a)}</p></section><section class="light">${t?`<p class="${x&&x.ur?'ps ur':'ps'}" id="tr" lang="${x&&x.ur?'ur':'ps'}">${esc(trPlain(t))}</p>${x&&x.ur?'<p class="trby">ترجمہ: کنز الایمان</p>':''}${rows?`<table class="ph" id="ph" hidden>${t.map(r=>`<tr><td class="ar">${esc(qs(strip(r[0])))}</td><td class="ps">${esc(strip(r[1]))}</td></tr>`).join('')}</table><button class="more" id="ph-b">Show phrase by phrase</button>`:''}`:`<p class="none">${x?'The translation of this ayah is inside the tafsir below.':'No translation in this tafsir yet.'}</p>`}</section>`;
   }
   if(secs.length>1)h+=`<div class="src" role="tablist" aria-label="Choose the tafsir">${secs.map(z=>`<button role="tab" data-s="${z.id}" aria-selected="${z===x}">${esc(z.src)}</button>`).join('')}</div>`;
   if(d){
     const k=d.k.map(q=>+q.split(':')[1]);
     if(k.length>1&&!isIntro)h+=`<div class="grp">Ayahs ${k[0]} ${k.length>2?'to':'and'} ${k[k.length-1]} are explained together here. ${d.m&&d.m[s+':'+a]!=null?`<button id="mk">Go to ayah ${a}</button>`:''}</div>`;
-    h+=`<article class="body" id="body" lang="ps">${secs.length===1&&!isIntro?`<h3>${esc(d.src)}</h3>`:isIntro?`<h3>${esc(d.t)}</h3>`:''}${d.b.map((b,i)=>block(b,i,re,+blk===i)).join('')}${d.n?`<div class="notes">${d.n.map((n,i)=>`<p class="ps"><sup class="fn">${i+1}</sup> ${rich(n)}</p>`).join('')}</div>`:''}</article>`;
-  }else h+=`<p class="empty">The tafsir of this ayah is not written yet. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi (2:255).</p>`;
+    if(d.ai)h+=`<p class="ai">The Arabic is the original text of Rooh ul Bayan. The Urdu under each paragraph is Claude's AI translation; no scholar has checked it yet.</p><div class="src rbv" role="group" aria-label="What to show">${[['both','عربی اور اردو'],['ur','صرف اردو'],['ar','صرف عربی']].map(([k,l])=>`<button data-v="${k}" aria-pressed="${set.rbv===k}">${l}</button>`).join('')}</div>`;
+    h+=`<article class="body${d.ai?' rbv-'+set.rbv:''}" id="body" lang="${d.ai?'ur':'ps'}">${secs.length===1&&!isIntro?`<h3>${esc(d.src)}</h3>`:isIntro?`<h3>${esc(d.t)}</h3>`:''}${d.b.map((b,i)=>block(b,i,re,+blk===i)).join('')}${d.n?`<div class="notes">${d.n.map((n,i)=>`<p class="ps"><sup class="fn">${i+1}</sup> ${rich(n)}</p>`).join('')}</div>`:''}</article>`;
+  }else h+=`<p class="empty">The tafsir of this ayah is not written yet. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi (2:255). Rooh ul Bayan, with Urdu, covers Al-Fatihah.</p>`;
   if(!isIntro)h+=`<div class="nav"><button class="btn q" id="pv" ${a===1&&s===1?'disabled':''}>Previous ayah</button><button class="btn" id="nx" ${s===114&&a===6?'disabled':''}>Next ayah</button></div>${d?`<p style="text-align:center;margin-top:18px"><button class="btn q" id="flag">Report a mistake here</button></p>`:''}`;
   main.innerHTML=h;
   main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{store.set('src',secs.find(z=>z.id===b.dataset.s).src);location.replace(`#/a/${s}/${a}/${b.dataset.s}`);depth--});
+  main.querySelectorAll('.rbv [data-v]').forEach(b=>b.onclick=()=>{set.rbv=b.dataset.v;applySet();main.querySelectorAll('.rbv [data-v]').forEach(z=>z.setAttribute('aria-pressed',z===b));$('#body').className='body rbv-'+set.rbv});
   if($('#ph-b'))$('#ph-b').onclick=e=>{const p=$('#ph');p.hidden=!p.hidden;$('#tr').hidden=!p.hidden;e.target.textContent=p.hidden?'Show phrase by phrase':'Show as one sentence'};
   const goB=i=>{const e=$('#k'+i);if(!e)return;const f=()=>{e.scrollIntoView({block:'start'});scrollBy(0,-72)};f();requestAnimationFrame(f);setTimeout(f,120);e.classList.add('hit')};
   if($('#mk'))$('#mk').onclick=()=>goB(d.m[s+':'+a]);
@@ -185,6 +187,7 @@ async function ayah(s,a,sec,blk){
 }
 function block(b,i,re,hit){
   const c=hit?' hit':'',r=hit?re:null;
+  if(b[0]==='r')return `<div class="pair rb${b[3]?' verse':''}${c}" id="k${i}"><div class="a" lang="ar">${rich(qs(b[1]),r)}</div><div class="ps ur" lang="ur">${rich(b[2],r)}</div></div>`;
   if(b[0]==='t')return `<div class="pair${c}" id="k${i}">${b.slice(1).map(w=>`<div class="rw"><div class="${urdu(w[0]||'')?'ps ur':'a'}">${rich(qs(w[0]||''),r)}</div>${w.slice(1).filter(Boolean).map(y=>`<div class="${pc(y)}">${rich(y,r)}</div>`).join('')}</div>`).join('')}</div>`;
   if(b[0][0]==='h'){const n=Math.min(5,2+ +b[0][1]);return `<h${n} id="k${i}" class="${arHead(b[1])?'hq':urdu(b[1])?'ur':''}${c}">${rich(arHead(b[1])?qs(b[1]):b[1],r)}</h${n}>`}
   return `<p class="${b[0]==='a'?'a':pc(b[1])}${c}" id="k${i}">${rich(b[0]==='a'?qs(b[1]):b[1],r)}</p>`;
@@ -221,7 +224,7 @@ function rx(q){ // matches every spelling: ی/ي, ک/ك, ہ/ه, with or without 
 let lastQ=null;
 async function search(q){
   head('Search',aa);
-  main.innerHTML=`<div class="find" style="margin-top:-12px"><form id="ff"><input id="fq" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search" placeholder="2:120, para 2 or a word" value="${esc(q||'')}"><button class="btn">Search</button></form><p class="hint">Words can be Arabic or Pashto, with or without zabar and zer.</p></div><div class="sr" id="sr"></div>`;
+  main.innerHTML=`<div class="find" style="margin-top:-12px"><form id="ff"><input id="fq" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search" placeholder="2:120, para 2 or a word" value="${esc(q||'')}"><button class="btn">Search</button></form><p class="hint">Words can be Arabic, Pashto or Urdu, with or without zabar and zer.</p></div><div class="sr" id="sr"></div>`;
   $('#ff').onsubmit=e=>{e.preventDefault();ask($('#fq').value)}; const R=$('#sr');
   if(!q){$('#fq').focus();return}
   if(q.replace(/\s/g,'').length<2){R.innerHTML='<p class="empty">Type at least two letters.</p>';return}
@@ -233,7 +236,7 @@ async function search(q){
     const one=new RegExp(src), qa=[],tr=[],tf=[];
     QR.forEach((L,i)=>L.forEach((t,j)=>{if(one.test(t))qa.push([i+1,j+1,t])}));
     Object.entries(IX.tr).forEach(([k,l])=>{for(const x of l){const t=trPlain(x[1]);if(one.test(t)){tr.push([...k.split(':').map(Number),t]);break}}});
-    IX.secs.forEach(s=>{const d=DOC[s.id];d.b.forEach((b,i)=>{const t=b[0]==='t'?b.slice(1).map(r=>r.join(' ')).join(' '):b[1];if(one.test(t))tf.push([s,i,strip(t)])})});
+    IX.secs.forEach(s=>{const d=DOC[s.id];d.b.forEach((b,i)=>{const t=b[0]==='t'?b.slice(1).map(r=>r.join(' ')).join(' '):b[0]==='r'?b[1]+' '+b[2]:b[1];if(one.test(t))tf.push([s,i,strip(t)])})});
     search.q=q; search.r={qa,tr,tf,n:{qa:20,tr:10,tf:30}};
   }
   const {qa,tr,tf,n}=search.r;
@@ -268,7 +271,7 @@ async function settings(){
   <div class="set" style="display:block"><p class="ar" style="font-size:calc(1.6rem*var(--fs));line-height:2;margin:0">${esc(QR[0][1])}</p><p class="ps" style="font-size:calc(1.1rem*var(--fs));margin:0">${esc(trPlain(trOf(1,2,'جلد ۱')))}</p></div>
   <button class="set" id="up"><span>Check for updates<small>You have ${esc(v)}</small></span></button>
   <button class="set" id="rl"><span>Mistakes you reported (${r.length})<small>Copy the list to send it to Claude</small></span></button>
-  <p class="about">التفسیر السیفی الضیائی المسمیٰ مجمع البحرین. The text is copied exactly from the typed volumes. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi. Everything works without internet; only the update check needs it.</p>`;
+  <p class="about">التفسیر السیفی الضیائی المسمیٰ مجمع البحرین. The text is copied exactly from the typed volumes. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi. Rooh ul Bayan (Arabic, Ismail Haqqi) is also added for Al-Fatihah, with Claude's Urdu translation, which no scholar has checked yet; the ayahs' Urdu translation is Kanzul Iman. Everything works without internet; only the update check needs it.</p>`;
   wireSizer(main);
   const notes=()=>Object.keys(ROLE).forEach(k=>{$('#h-'+k).textContent=have[k]==='file'?'Added: '+(have[k+'n']||ROLE[k].w):have[k]==='pc'?'Found on this computer':ROLE[k].w+' is not on this device yet'});notes();
   $('#af').onclick=()=>$('#ff2').click();
@@ -284,7 +287,8 @@ async function settings(){
 }
 
 applySet();
-Promise.all([findFonts().catch(()=>{}),...['names.js','quran.js','index.js'].map(load)]).then(()=>{
+Promise.all([findFonts().catch(()=>{}),...['names.js','quran.js','index.js'].map(load),load('rb.js').catch(()=>{})]).then(()=>{
+  if(RBD){IX.secs.push(...RBD.secs);Object.entries(RBD.tr).forEach(([k,l])=>(IX.tr[k]=IX.tr[k]||[]).push(...l))}
   IX.secs.forEach(s=>{if(s.k.length)s.k.forEach(k=>(byKey[k]=byKey[k]||[]).push(s));else(intro[s.su]=intro[s.su]||[]).push(s)});
   route();
 }).catch(e=>{main.innerHTML='<p class="empty">The tafsir files are missing. Install the app again.</p>'});

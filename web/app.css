@@ -160,3 +160,14 @@ html[data-theme=dark] .seg button[aria-pressed=true]{color:#06262c}
 .body p.ps.ur,.body .pair .ps.ur,p.ps.ur{font-size:calc(1em*var(--uz))}
 .body .hq{font-family:var(--arf);font-size:1.4em;line-height:1.9}
 .set.fo{flex-wrap:wrap}.set.fo>span:first-child{flex:1 1 150px}
+/* Rooh ul Bayan: Arabic paragraph with Claude's Urdu under it */
+.ai{margin:14px 0 4px;padding:8px 12px;border-radius:6px;background:var(--card);border:1px dashed var(--line);color:var(--soft);font-size:.9rem}
+.trby{margin:4px 0 0;text-align:center;color:var(--soft);font-family:var(--ur);font-size:.85rem}
+.rbv button{font-family:var(--ur)}
+.rbv button[aria-pressed=true]{background:var(--act);border-color:var(--act);color:var(--card)}
+html[data-theme=dark] .rbv button[aria-pressed=true]{color:#06262c}
+.pair.rb{margin:10px 0}
+.pair.rb .a{direction:rtl}
+.pair.verse .a,.pair.verse .ur{text-align:center}
+.rbv-ur .pair.rb .a,.rbv-ar .pair.rb .ur{display:none}
+.rbv-ur .pair.rb>div+div,.rbv-ar .pair.rb>div+div{border-top:0}
