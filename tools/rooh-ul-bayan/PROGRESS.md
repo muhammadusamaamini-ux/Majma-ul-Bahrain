@@ -9,3 +9,4 @@ writes them into `002-urdu.json`, runs `build.py`, and adds a line below.
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
 | 2026-12-19 01:15 (chat) | 2:1 to 2:3 | 2,132 | 2,132 of 127,614 |
+| 2026-12-19 05:39 | 2:4 to 2:6 | 1,519 | 3,651 of 127,614 |
