@@ -1,0 +1,27 @@
+# Rooh ul Bayan: Al-Baqarah progress
+
+Work happens on branch `rooh-ul-bayan-baqarah`. Pushes there do not build the app.
+When all of Al-Baqarah has Urdu, the user asks Claude to merge this branch into `main`: that makes one app update.
+
+Each scheduled run translates about 10,000 Arabic words of `002-arabic.json`, ending at the end of an ayah,
+writes them into `002-urdu.json`, runs `build.py`, and adds a line below.
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-19 01:15 (chat) | 2:1 to 2:3 | 2,132 | 2,132 of 127,614 |
+| 2026-12-19 05:39 | 2:4 to 2:6 | 1,519 | 3,651 of 127,614 |
+| 2026-12-19 10:37 | 2:7 to 2:9 | 1,541 | 5,192 of 127,614 |
+| 2026-12-19 15:43 | 2:10 to 2:15 | 3,434 | 8,626 of 127,614 |
+| 2026-12-19 23:43 | 2:16 to 2:24 | 3,271 | 11,897 of 127,614 |
+| 2026-12-20 05:46 | 2:25 to 2:33 | 3,847 | 15,744 of 127,614 |
+| 2026-12-20 10:48 | 2:34 to 2:42 | 4,379 | 20,123 of 127,614 |
+| 2026-12-20 15:44 | 2:43 to 2:52 | 4,200 | 24,323 of 127,614 |
+| 2026-12-20 23:45 | 2:53 to 2:60 | 4,662 | 28,985 of 127,614 |
+| 2026-12-21 05:44 | 2:61 to 2:73 | 5,069 | 34,054 of 127,614 |
+| 2026-12-21 10:44 | 2:74 to 2:87 | 4,808 | 38,862 of 127,614 |
+| 2026-12-21 15:44 | 2:88 to 2:102 | 5,014 | 43,876 of 127,614 |
+| 2026-12-21 23:45 | 2:103 to 2:113 | 4,979 | 48,855 of 127,614 |
+| 2026-12-22 05:43 | 2:114 to 2:124 | 4,794 | 53,649 of 127,614 |
+| 2026-12-22 10:44 | 2:125 to 2:130 | 5,018 | 58,667 of 127,614 |
+| 2026-12-22 12:37 | 2:131 to 2:157 | 9,810 | 68,477 of 127,614 |
+| 2026-12-22 15:51 | 2:158 to 2:181 | 9,800 | 78,277 of 127,614 |

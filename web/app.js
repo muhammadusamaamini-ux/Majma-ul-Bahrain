@@ -19,12 +19,12 @@ const para=(s,a)=>{let p=1;N.j.forEach((j,i)=>{if(s>j[0]||(s===j[0]&&a>=j[1]))p=
 /* ---------- settings ---------- */
 const set=Object.assign({theme:'auto',fs:1,fp:'word',fu:'word',fa:'word',rbv:'both'},store.get('set',{}));
 if(set.font){if(set.font==='nastaliq')set.fp='nastaliq';delete set.font}
-/* Fonts: Pashto, Urdu and Arabic each have their own. Calibri, Jameel Noori Nastaleeq and Al Majeed cannot be shipped with
+/* Fonts: Pashto (also used for Arabic and Persian that is not Quran), Urdu and Quran each have their own. Calibri, Jameel Noori Nastaleeq and Al Majeed cannot be shipped with
    the app (licences), so it uses the copy on this computer, or the font file the reader adds on this device. */
-const ROLE={fp:{l:'Pashto',w:'Calibri',loc:['Calibri'],re:/calibri/i,o:[['naskh','Naskh'],['nastaliq','Nastaliq']]},
-  fu:{l:'Urdu',w:'Jameel Noori Nastaleeq',loc:['Jameel Noori Nastaleeq','Jameel Noori Nastaleeq Kasheeda'],re:/jameel|nastal|nastaʿl/i,o:[['nastaliq','Noto Nastaliq']]},
-  fa:{l:'Arabic',w:'Al Majeed Quranic Font',loc:['Al Majeed Quranic Font','Al Majeed Quranic Font Regular'],re:/majeed|majid|saleem|quran|qalam/i,o:[['naskh','Scheherazade']]}};
-const FAM={naskh:'Naskh,Quran,"Segoe UI",sans-serif',nastaliq:'Nastaliq,Naskh,Quran,sans-serif'}, have={};
+const ROLE={fp:{l:'Pashto & Arabic',w:'Calibri',loc:['Calibri'],re:/calibri/i,o:[['sans','Noto Sans'],['naskh','Naskh'],['nastaliq','Nastaliq']]},
+  fu:{l:'Urdu',w:'Jameel Noori Nastaleeq',loc:['Jameel Noori Nastaleeq','Jameel Noori Nastaleeq Kasheeda'],re:/jameel|nastal|nastaʿl/i,o:[['nastaliq','Gulzar']]},
+  fa:{l:'Quran',w:'Al Majeed Quranic Font',loc:['Al Majeed Quranic Font','Al Majeed Quranic Font Regular'],re:/majeed|majid|saleem|quran|qalam/i,o:[['naskh','Lateef']]}};
+const FAM={sans:'Sans,Naskh,Quran,"Segoe UI",sans-serif',naskh:'Naskh,Quran,"Segoe UI",sans-serif',nastaliq:'Nastaliq,Naskh,Quran,sans-serif'}, have={};
 const db=()=>new Promise((ok,no)=>{const q=indexedDB.open('majma',1);q.onupgradeneeded=()=>q.result.createObjectStore('fonts');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const dbDo=async(m,f)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('fonts',m),q=f(t.objectStore('fonts'));t.oncomplete=()=>{d.close();ok(q&&q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}})};
 async function useFont(k,buf){const f=new FontFace('My-'+k,buf);await f.load();[...document.fonts].filter(x=>x.family.replace(/"/g,'')==='My-'+k).forEach(x=>document.fonts.delete(x));document.fonts.add(f);have[k]='file'}
@@ -41,7 +41,7 @@ let majeed=false;
 const FMIN=.8,FMAX=2.5, uiScale=()=>Math.min(1.35,Math.max(1,1+(set.fs-1)*.45)); // menus and buttons grow too, but less
 const mq=matchMedia('(prefers-color-scheme:dark)');
 function applySet(){const h=document.documentElement;h.dataset.theme=set.theme==='auto'?(mq.matches?'dark':'light'):set.theme;const on=k=>set[k]==='word'&&have[k];
-  h.style.setProperty('--ps',(on('fp')?'"My-fp",':'')+FAM[set.fp==='word'?'naskh':set.fp]);h.style.setProperty('--lh',set.fp==='nastaliq'?2.5:on('fp')?1.85:2);h.style.setProperty('--pz',on('fp')?1.1:1);
+  h.style.setProperty('--ps',(on('fp')?'"My-fp",':'')+FAM[set.fp==='word'?'sans':set.fp]);h.style.setProperty('--lh',set.fp==='nastaliq'?2.5:on('fp')?1.85:2);h.style.setProperty('--pz',on('fp')?1.1:1);
   h.style.setProperty('--ur',(on('fu')?'"My-fu",':'')+FAM.nastaliq);h.style.setProperty('--uz',on('fu')?1.22:1);h.style.setProperty('--ulh',on('fu')?1.95:2.4);
   h.style.setProperty('--arf',(on('fa')?'"My-fa",':'')+'Quran,Naskh,serif');majeed=!!on('fa')&&/majeed|majid/i.test(have.fan||ROLE.fa.w);h.style.setProperty('--az',on('fa')?1.06:1);const u=uiScale();h.style.fontSize=16*u+'px';h.style.setProperty('--fs',set.fs/u);h.dataset.big=set.fs>=1.45;
   if(A&&A.setDark)try{A.setDark(h.dataset.theme==='dark')}catch(e){} store.set('set',set)}
@@ -275,14 +275,14 @@ async function settings(){
   <button class="set" id="rl"><span>Mistakes you reported (${r.length})<small>Copy the list to send it to Claude</small></span></button>
   <p class="about">التفسیر السیفی الضیائی المسمیٰ مجمع البحرین. The text is copied exactly from the typed volumes. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi. Rooh ul Bayan (Arabic, Ismail Haqqi) is also added for ${rbCover()}, with Claude's Urdu translation, which no scholar has checked yet; the ayahs' Urdu translation is Kanzul Iman. Everything works without internet; only the update check needs it.</p>`;
   wireSizer(main);
-  const notes=()=>Object.keys(ROLE).forEach(k=>{$('#h-'+k).textContent=have[k]==='file'?'Added: '+(have[k+'n']||ROLE[k].w):have[k]==='pc'?'Found on this computer':ROLE[k].w+' is not on this device yet'});notes();
+  const notes=()=>Object.keys(ROLE).forEach(k=>{$('#h-'+k).textContent=have[k]==='file'?'Added: '+(have[k+'n']||ROLE[k].w):have[k]==='pc'?'Found on this computer':'Using the built-in font. '+ROLE[k].w+' is not on this device'});notes();
   $('#af').onclick=()=>$('#ff2').click();
   $('#ff2').onchange=async e=>{const L=[...e.target.files];e.target.value='';let ok=[];for(const f of L){let b,n=null;try{b=await f.arrayBuffer();n=fontName(b)}catch(x){}
       if(!n){toast(`“${f.name}” is not a font file. Pick a .ttf or .otf file.`);continue}
       const all=n+' '+f.name; let k=Object.keys(ROLE).find(z=>ROLE[z].re.test(all)); if(!k)k=await askRole(n); if(!k)continue;
       try{await useFont(k,b.slice(0));have[k+'n']=n;set[k]='word';await dbDo('readwrite',s=>s.put({buf:b,name:n},k));ok.push(ROLE[k].l)}catch(x){toast(`“${f.name}” could not be added.`)}}
     if(ok.length){applySet();await settings();toast(ok.join(', ')+(ok.length>1?' fonts added':' font added'))}};
-  main.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{set[b.dataset.k]=b.dataset.v;applySet();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset.v==='word'&&!have[b.dataset.k])toast(ROLE[b.dataset.k].w+' is not on this device yet. Tap “Add my font files”.')});
+  main.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{set[b.dataset.k]=b.dataset.v;applySet();b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));if(b.dataset.v==='word'&&!have[b.dataset.k])toast(ROLE[b.dataset.k].w+' is not on this device, so the built-in font is used. To use it, tap “Add my font files”.')});
   $('#up').onclick=()=>A?A.checkUpdates():W?W.checkUpdates():toast('Updates work in the installed app.');
   $('#rl').onclick=()=>{if(!r.length)return toast('You have not reported any mistake yet.');sheet(`<h2>Mistakes you reported</h2>${r.map(x=>`<p><strong>${esc(x.k)}</strong> <span class="ps">${esc(x.src)}</span><br>${esc(x.t)}</p>`).join('')}<div class="acts"><button class="btn q" id="rx">Clear list</button><button class="btn" id="ry">Copy list</button></div>`);$('#ry').onclick=()=>copy(r.map(x=>`${x.k} (${x.src}): ${x.t}`).join('\n'),'List copied');$('#rx').onclick=()=>{store.set('rep',[]);closeSheet();settings()}};
   toTop();
