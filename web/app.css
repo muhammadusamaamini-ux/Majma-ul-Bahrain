@@ -1,14 +1,17 @@
-@font-face{font-family:Quran;src:url(fonts/scheherazade-new-arabic-400-normal.woff2);font-weight:400}
-@font-face{font-family:Quran;src:url(fonts/scheherazade-new-arabic-700-normal.woff2);font-weight:700}
+/* Built-in fonts (all OFL): Lateef for Quran, Gulzar for Urdu, Noto Sans Arabic for Pashto and other Arabic/Persian.
+   The reader's own Al Majeed, Jameel Noori and Calibri are used instead when found or added in Settings. */
+@font-face{font-family:Quran;src:url(fonts/lateef-arabic-400-normal.woff2);font-weight:400;size-adjust:118%}
+@font-face{font-family:Quran;src:url(fonts/lateef-arabic-700-normal.woff2);font-weight:700;size-adjust:118%}
 @font-face{font-family:Naskh;src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2);font-weight:400}
 @font-face{font-family:Naskh;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2);font-weight:700}
-@font-face{font-family:Nastaliq;src:url(fonts/noto-nastaliq-urdu-arabic-400-normal.woff2);font-weight:400}
-@font-face{font-family:Nastaliq;src:url(fonts/noto-nastaliq-urdu-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Sans;src:url(fonts/noto-sans-arabic-arabic-400-normal.woff2);font-weight:400}
+@font-face{font-family:Sans;src:url(fonts/noto-sans-arabic-arabic-700-normal.woff2);font-weight:700}
+@font-face{font-family:Nastaliq;src:url(fonts/gulzar-arabic-400-normal.woff2);font-weight:400 700;size-adjust:105%}
 /* Majma ul Bahrain = "where the two seas meet": the ayah sits in the deep sea, its translation in the light one. */
 :root{
   --page:#f1f6f5; --card:#fff; --ink:#12272d; --soft:#516a70; --line:#cfdddc;
   --deep:#0b3c4b; --deep-ink:#f3fbfa; --deep-soft:#a9ced2; --light:#cfe8e4; --light-ink:#0d3138;
-  --act:#0b6273; --mark:#f6cf63; --ar:#0a4f60; --fs:1; --ps:Naskh,Quran,"Segoe UI",sans-serif; --lh:2; --ur:Nastaliq,Naskh,sans-serif; --ulh:2.4; --arf:Quran,Naskh,serif; --pz:1; --uz:1; --az:1;
+  --act:#0b6273; --mark:#f6cf63; --ar:#0a4f60; --fs:1; --ps:Sans,Naskh,Quran,"Segoe UI",sans-serif; --lh:2; --ur:Nastaliq,Naskh,sans-serif; --ulh:2.4; --arf:Quran,Naskh,serif; --pz:1; --uz:1; --az:1;
 }
 html[data-theme=dark]{
   --page:#07191f; --card:#0c252d; --ink:#dfecec; --soft:#8fabb0; --line:#1d3e48;
