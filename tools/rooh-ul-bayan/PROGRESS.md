@@ -25,3 +25,46 @@ writes them into `002-urdu.json`, runs `build.py`, and adds a line below.
 | 2026-12-22 10:44 | 2:125 to 2:130 | 5,018 | 58,667 of 127,614 |
 | 2026-12-22 12:37 | 2:131 to 2:157 | 9,810 | 68,477 of 127,614 |
 | 2026-12-22 15:51 | 2:158 to 2:181 | 9,800 | 78,277 of 127,614 |
+| 2026-12-22 16:47 | 2:182 to 2:202 | 9,735 | 88,012 of 127,614 |
+| 2026-12-22 17:15 | 2:203 to 2:227 | 10,056 | 98,068 of 127,614 |
+| 2026-12-22 17:58 | 2:228 to 2:286 | 29,650 | Al-Baqarah complete (all 279 ayah parts) |
+
+# Al-Imran (surah 3)
+
+`003-arabic.json` made by `extract.py` from `roohalbayan_003_01.xml` and `roohalbayan_003_02.xml` (joined in that order).
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-22 18:26 (chat) | 3:1 to 3:200 | 54,007 | Al-Imran complete (all 189 ayah parts) |
+
+# An-Nisa (surah 4)
+
+`004-arabic.json` made by `extract.py` from `roohalbayan_004_01.xml` and `roohalbayan_004_02.xml` (joined in that order).
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-22 18:42 (chat) | 4:1 to 4:176 | 56,771 | An-Nisa complete (all 166 ayah parts) |
+
+# Al-Ma'idah (surah 5)
+
+`005-arabic.json` made by `extract.py` from `roohalbayan_005_01.xml` and `roohalbayan_005_02.xml` (joined in that order).
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-22 19:01 (chat) | 5:1 to 5:120 | 39,761 | Al-Ma'idah complete (all 113 ayah parts) |
+
+# Al-An'am (surah 6)
+
+`006-arabic.json` made by `extract.py` from `roohalbayan_006_01.xml` and `roohalbayan_006_02.xml` (joined in that order).
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-22 23:42 (chat) | 6:1 to 6:165 | 39,033 | Al-An'am complete (all 164 ayah parts) |
+
+# Al-A'raf (surah 7)
+
+`007-arabic.json` made by `extract.py` from `roohalbayan_007_01.xml` and `roohalbayan_007_02.xml` (joined in that order).
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-23 00:03 (chat) | 7:1 to 7:206 | 52,794 | Al-A'raf complete (all 186 ayah parts) |
