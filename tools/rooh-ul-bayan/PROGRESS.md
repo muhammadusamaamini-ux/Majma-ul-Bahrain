@@ -28,3 +28,11 @@ writes them into `002-urdu.json`, runs `build.py`, and adds a line below.
 | 2026-12-22 16:47 | 2:182 to 2:202 | 9,735 | 88,012 of 127,614 |
 | 2026-12-22 17:15 | 2:203 to 2:227 | 10,056 | 98,068 of 127,614 |
 | 2026-12-22 17:58 | 2:228 to 2:286 | 29,650 | Al-Baqarah complete (all 279 ayah parts) |
+
+# Al-Imran (surah 3)
+
+`003-arabic.json` made by `extract.py` from `roohalbayan_003_01.xml` and `roohalbayan_003_02.xml` (joined in that order).
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-22 18:26 (chat) | 3:1 to 3:200 | 54,007 | Al-Imran complete (all 189 ayah parts) |
