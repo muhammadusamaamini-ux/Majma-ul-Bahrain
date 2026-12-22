@@ -3,7 +3,7 @@
 Work happens on branch `rooh-ul-bayan-baqarah`. Pushes there do not build the app.
 When all of Al-Baqarah has Urdu, the user asks Claude to merge this branch into `main`: that makes one app update.
 
-Each scheduled run translates about 5,000 Arabic words of `002-arabic.json`, ending at the end of an ayah,
+Each scheduled run translates about 10,000 Arabic words of `002-arabic.json`, ending at the end of an ayah,
 writes them into `002-urdu.json`, runs `build.py`, and adds a line below.
 
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
