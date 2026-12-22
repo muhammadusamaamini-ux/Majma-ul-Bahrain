@@ -19,11 +19,11 @@ const para=(s,a)=>{let p=1;N.j.forEach((j,i)=>{if(s>j[0]||(s===j[0]&&a>=j[1]))p=
 /* ---------- settings ---------- */
 const set=Object.assign({theme:'auto',fs:1,fp:'word',fu:'word',fa:'word',rbv:'both'},store.get('set',{}));
 if(set.font){if(set.font==='nastaliq')set.fp='nastaliq';delete set.font}
-/* Fonts: Pashto, Urdu and Arabic each have their own. Calibri, Jameel Noori Nastaleeq and Al Majeed cannot be shipped with
+/* Fonts: Pashto (also used for Arabic and Persian that is not Quran), Urdu and Quran each have their own. Calibri, Jameel Noori Nastaleeq and Al Majeed cannot be shipped with
    the app (licences), so it uses the copy on this computer, or the font file the reader adds on this device. */
-const ROLE={fp:{l:'Pashto',w:'Calibri',loc:['Calibri'],re:/calibri/i,o:[['naskh','Naskh'],['nastaliq','Nastaliq']]},
+const ROLE={fp:{l:'Pashto & Arabic',w:'Calibri',loc:['Calibri'],re:/calibri/i,o:[['naskh','Naskh'],['nastaliq','Nastaliq']]},
   fu:{l:'Urdu',w:'Jameel Noori Nastaleeq',loc:['Jameel Noori Nastaleeq','Jameel Noori Nastaleeq Kasheeda'],re:/jameel|nastal|nastaʿl/i,o:[['nastaliq','Noto Nastaliq']]},
-  fa:{l:'Arabic',w:'Al Majeed Quranic Font',loc:['Al Majeed Quranic Font','Al Majeed Quranic Font Regular'],re:/majeed|majid|saleem|quran|qalam/i,o:[['naskh','Scheherazade']]}};
+  fa:{l:'Quran',w:'Al Majeed Quranic Font',loc:['Al Majeed Quranic Font','Al Majeed Quranic Font Regular'],re:/majeed|majid|saleem|quran|qalam/i,o:[['naskh','Scheherazade']]}};
 const FAM={naskh:'Naskh,Quran,"Segoe UI",sans-serif',nastaliq:'Nastaliq,Naskh,Quran,sans-serif'}, have={};
 const db=()=>new Promise((ok,no)=>{const q=indexedDB.open('majma',1);q.onupgradeneeded=()=>q.result.createObjectStore('fonts');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
 const dbDo=async(m,f)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('fonts',m),q=f(t.objectStore('fonts'));t.oncomplete=()=>{d.close();ok(q&&q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}})};

@@ -91,7 +91,8 @@ html[data-theme=dark] .src button[aria-selected=true]{color:#06262c}
 .body p.ps{text-align:start}
 .body h3,.body h4,.body h5{font-family:var(--ps);line-height:1.9;color:var(--act);margin:26px 0 8px}
 .body h3{font-size:1.3em}.body h4{font-size:1.18em}.body h5{font-size:1.06em}
-.body .a{font-family:var(--arf);font-size:calc(1.16em*var(--az));line-height:1.95;color:var(--ar)}
+/* Arabic and Persian that is not Quran use the Pashto font (Calibri); Quran inside ﴿ ﴾ stays in the Quran font (.qq) */
+.body .a{font-family:var(--ps);font-size:calc(1.16em*var(--pz));line-height:1.95;color:var(--ar)}
 .pair{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .pair>div{padding:8px 14px}
 .pair>div+div{border-top:1px solid var(--line)}
