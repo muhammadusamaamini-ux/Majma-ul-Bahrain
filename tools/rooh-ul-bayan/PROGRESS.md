@@ -68,3 +68,11 @@ writes them into `002-urdu.json`, runs `build.py`, and adds a line below.
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
 | 2026-12-23 00:03 (chat) | 7:1 to 7:206 | 52,794 | Al-A'raf complete (all 186 ayah parts) |
+
+# Al-Anfal (surah 8)
+
+`008-arabic.json` made by `extract.py` from `roohalbayan_008.xml`.
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-23 00:23 (chat) | 8:1 to 8:75 | 20,330 | Al-Anfal complete (all 67 ayah parts) |
