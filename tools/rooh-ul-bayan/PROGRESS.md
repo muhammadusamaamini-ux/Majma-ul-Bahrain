@@ -52,3 +52,11 @@ writes them into `002-urdu.json`, runs `build.py`, and adds a line below.
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
 | 2026-12-22 19:01 (chat) | 5:1 to 5:120 | 39,761 | Al-Ma'idah complete (all 113 ayah parts) |
+
+# Al-An'am (surah 6)
+
+`006-arabic.json` made by `extract.py` from `roohalbayan_006_01.xml` and `roohalbayan_006_02.xml` (joined in that order).
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-22 23:42 (chat) | 6:1 to 6:165 | 39,033 | Al-An'am complete (all 164 ayah parts) |
