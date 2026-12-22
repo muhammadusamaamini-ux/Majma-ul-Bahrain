@@ -273,7 +273,7 @@ async function settings(){
   <div class="set" style="display:block"><p class="ar" style="font-size:calc(1.6rem*var(--fs));line-height:2;margin:0">${esc(QR[0][1])}</p><p class="ps" style="font-size:calc(1.1rem*var(--fs));margin:0">${esc(trPlain(trOf(1,2,'جلد ۱')))}</p></div>
   <button class="set" id="up"><span>Check for updates<small>You have ${esc(v)}</small></span></button>
   <button class="set" id="rl"><span>Mistakes you reported (${r.length})<small>Copy the list to send it to Claude</small></span></button>
-  <p class="about">التفسیر السیفی الضیائی المسمیٰ مجمع البحرین. The text is copied exactly from the typed volumes. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi. Rooh ul Bayan (Arabic, Ismail Haqqi) is also added for ${rbCover()}, with Claude's Urdu translation, which no scholar has checked yet; the ayahs' Urdu translation is Kanzul Iman. Everything works without internet; only the update check needs it.</p>`;
+  <p class="about">التفسیر السیفی الضیائی المسمیٰ مجمع البحرین. The text is copied exactly from the typed volumes. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi. Rooh ul Bayan (Arabic, Ismail Haqqi) is also added for ${rbCover()}, with Claude's Urdu translation, which no scholar has checked yet. Everything works without internet; only the update check needs it.</p>`;
   wireSizer(main);
   const notes=()=>Object.keys(ROLE).forEach(k=>{$('#h-'+k).textContent=have[k]==='file'?'Added: '+(have[k+'n']||ROLE[k].w):have[k]==='pc'?'Found on this computer':'Using the built-in font. '+ROLE[k].w+' is not on this device'});notes();
   $('#af').onclick=()=>$('#ff2').click();

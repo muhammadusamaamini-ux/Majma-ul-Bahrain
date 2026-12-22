@@ -3,7 +3,7 @@
 Inputs in this folder, one pair per surah:
   NNN-arabic.json  made by extract.py from github.com/qortoba/tafsirs (MIT): [[ayah, "p"|"v", arabic], ...]
   NNN-urdu.json    Claude's Urdu translation: {"index": urdu} for every index of NNN-arabic.json
-  ayah-urdu.json   Urdu translation of the ayahs themselves (Kanzul Iman): {"S:A": text}
+  ayah-urdu.json   kept empty {}: the user wants no ayah translation (no Kanzul Iman or other) in this tab
 Never change the Arabic words. An ayah appears in the app only when all its paragraphs have Urdu.
 """
 import glob, json, os, sys
