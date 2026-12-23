@@ -49,6 +49,7 @@ for v in s.select('div.verse-tafsir'):
     src_words+=len(re.sub(r'[\ue000-\uf8ff]','',t.get_text()).replace('⟦H⟧',' ').split())
     for poem,txt in blocks(t):
         for line in txt.split('\n'):
+            line=line.replace('BR>','')  # broken <BR> tags in the source, not text
             line=re.sub(r'[\ue000-\uf8ff]','',line)  # icon-font ayah markers of the source site, not text
             line=re.sub(r'[\s\u00a0]+',' ',line).strip()
             if not line: continue

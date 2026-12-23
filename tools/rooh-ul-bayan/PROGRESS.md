@@ -94,7 +94,7 @@ Example: 9:112 stops at العابدون; the commentary from الراكعون t
 | Surah | Words extracted | Words skipped | Ayah parts affected |
 |---|---|---|---|
 | 1 | 6,475 | 3,360 | 4 of 7, **filled 2026-12-23** |
-| 2 | 127,726 | 78,093 | 154 of 279 |
+| 2 | 127,726 | 78,093 | 154 of 279, **filled 2026-12-23** |
 | 3 | 54,007 | 21,288 | 76 of 189, **filled 2026-12-23** |
 | 4 | 56,771 | 27,211 | 84 of 166, **filled 2026-12-23** |
 | 5 | 39,761 | 23,063 | 59 of 113, **filled 2026-12-23** |
