@@ -68,3 +68,41 @@ writes them into `002-urdu.json`, runs `build.py`, and adds a line below.
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
 | 2026-12-23 00:03 (chat) | 7:1 to 7:206 | 52,794 | Al-A'raf complete (all 186 ayah parts) |
+
+# Al-Anfal (surah 8)
+
+`008-arabic.json` made by `extract.py` from `roohalbayan_008.xml`.
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-23 00:23 (chat) | 8:1 to 8:75 | 20,330 | Al-Anfal complete (all 67 ayah parts) |
+
+# At-Tawbah (surah 9)
+
+`009-arabic.json` made by `extract.py` from `roohalbayan_009_01.xml` and `roohalbayan_009_02.xml` (joined in that order).
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-23 03:50 (chat) | 9:1 to 9:129 | 44,135 | All extracted paragraphs translated (all 120 ayah parts), but see the gap below |
+
+# Known gap: `extract.py` skips source text (found 2026-12-23; FIXED: all nine surahs are filled)
+
+The old `extract.py` read only text inside `<p>` tags. In the source, the prose after a line of poetry often stands outside `<p>`,
+so it was left out of `NNN-arabic.json`, and so it has no Urdu. "Complete" in the tables above means only the extracted paragraphs.
+Example: 9:112 stops at العابدون; the commentary from الراكعون to وبشر المؤمنين is in the XML but not in the JSON.
+
+| Surah | Words extracted | Words skipped | Ayah parts affected |
+|---|---|---|---|
+| 1 | 6,475 | 3,360 | 4 of 7, **filled 2026-12-23** |
+| 2 | 127,726 | 78,093 | 154 of 279, **filled 2026-12-23** |
+| 3 | 54,007 | 21,288 | 76 of 189, **filled 2026-12-23** |
+| 4 | 56,771 | 27,211 | 84 of 166, **filled 2026-12-23** |
+| 5 | 39,761 | 23,063 | 59 of 113, **filled 2026-12-23** |
+| 6 | 39,033 | 23,328 | 65 of 164, **filled 2026-12-23** |
+| 7 | 52,794 | 31,461 | 75 of 186, **filled 2026-12-23** |
+| 8 | 20,330 | 12,989 | 35 of 67, **filled 2026-12-23** |
+| 9 | 44,135 | 34,884 | 68 of 120, **filled 2026-12-23** |
+| Total | 441,032 | 255,677 (37% of the source) | |
+
+The fixed `extract.py` takes all text in order. Old paragraphs keep their Arabic and Urdu; only the new ones are translated. Surahs marked "filled" are now whole.
+`honorifics-wrong.json` lists honorifics that `hon()` guessed wrong in the new paragraphs: {surah: [[index, phrase, right one]]}. The Arabic is not changed; the Urdu is right.

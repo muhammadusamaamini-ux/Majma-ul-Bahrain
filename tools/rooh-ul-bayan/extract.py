@@ -1,7 +1,8 @@
 """Rooh ul Bayan (Ismail Haqqi Bursevi, d. 1725): Arabic text, one paragraph per entry [ayah, p|v, text].
 The source marks honorifics as empty images; hon() writes the formula (تعالى / ﷺ / عليه السلام / رضي الله عنه)
-from the words before it. Check each new surah's output for a wrong one."""
-from bs4 import BeautifulSoup
+from the words before it. Check each new surah's output for a wrong one.
+All text of div.tafsir is taken in document order: after a line of poetry the source often leaves the prose outside <p>."""
+from bs4 import BeautifulSoup, NavigableString
 import re,json,sys
 # usage: python3 extract.py <roohalbayan_NNN.xml from github.com/qortoba/tafsirs (MIT)> <NNN-arabic.json>
 SRC,OUT=sys.argv[1],sys.argv[2]
@@ -29,12 +30,26 @@ def chunks(t,mx=140):
         else: cur=(cur+' '+p).strip()
     if cur: out.append(cur)
     return out
-out=[]
+def blocks(t):
+    """(poem?, text) for every <p> and for every run of text outside <p>, in document order"""
+    out=[];loose=[]
+    def flush():
+        if ''.join(loose).strip(): out.append((False,''.join(loose)))
+        loose.clear()
+    def walk(n):
+        for c in n.children:
+            if isinstance(c,NavigableString): loose.append(str(c))
+            elif c.name=='p': flush(); out.append(('text-center' in (c.get('class') or []),c.get_text()))
+            else: walk(c)
+    walk(t); flush()
+    return out
+out=[];src_words=0
 for v in s.select('div.verse-tafsir'):
     k=v['data-verse']; t=v.select_one('div.tafsir')
-    for p in t.find_all('p'):
-        poem='text-center' in (p.get('class') or [])
-        for line in p.get_text().split('\n'):
+    src_words+=len(re.sub(r'[\ue000-\uf8ff]','',t.get_text()).replace('⟦H⟧',' ').split())
+    for poem,txt in blocks(t):
+        for line in txt.split('\n'):
+            line=line.replace('BR>','')  # broken <BR> tags in the source, not text
             line=re.sub(r'[\ue000-\uf8ff]','',line)  # icon-font ayah markers of the source site, not text
             line=re.sub(r'[\s\u00a0]+',' ',line).strip()
             if not line: continue
@@ -46,4 +61,4 @@ for v in s.select('div.verse-tafsir'):
             else:
                 for c in chunks(line): out.append([k,'p',c])
 json.dump(out,open(OUT,'w'),ensure_ascii=False,indent=0)
-print(len(out),'paragraphs',sum(len(x[2].split()) for x in out),'words')
+print(len(out),'paragraphs',sum(len(x[2].split()) for x in out),'words; source has',src_words,'(honorifics not counted)')
