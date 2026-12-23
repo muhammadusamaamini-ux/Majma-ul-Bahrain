@@ -105,4 +105,19 @@ Example: 9:112 stops at العابدون; the commentary from الراكعون t
 | Total | 441,032 | 255,677 (37% of the source) | |
 
 The fixed `extract.py` takes all text in order. Old paragraphs keep their Arabic and Urdu; only the new ones are translated. Surahs marked "filled" are now whole.
-`honorifics-wrong.json` lists honorifics that `hon()` guessed wrong in the new paragraphs: {surah: [[index, phrase, right one]]}. The Arabic is not changed; the Urdu is right.
+
+# Yunus (surah 10)
+
+`010-arabic.json` made by the fixed `extract.py` from `roohalbayan_010.xml`, then `fix_honorifics.py`.
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-24 00:51 (chat) | 10:1 to 10:109 | 40,048 | Complete, all 106 ayah parts |
+
+Misprinted Quran quotes kept as in the source: 10:51 (وقد منتم for وقد كنتم) and 10:75 (وما كانوا مجرمين for وكانوا قوما مجرمين).
+
+# Honorifics
+
+`extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
+54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.

@@ -2,9 +2,8 @@
 
 Work on branch `rooh-ul-bayan-baqarah`. Read `CLAUDE.md`, `PROGRESS.md`, `build.py` and `extract.py` first.
 
-State (2026-12-23): surahs 1 to 9 are translated on the branch, in full. The old `extract.py` skipped 37% of the text; it is fixed and the
-gaps are filled (see "Known gap" in `PROGRESS.md`). The app (release build-7) still has surahs 1 to 7 with the gaps, until the user says "update the app".
-Next surah: Yunus (10). `PROGRESS.md` has the details.
+State (2026-12-24): surahs 1 to 10 are translated on the branch, in full. The app (release build-8) has surahs 1 to 9.
+Next surah: Hud (11), 54,410 Arabic words. `PROGRESS.md` has the details.
 
 ## How to do a surah
 
@@ -21,7 +20,9 @@ Next surah: Yunus (10). `PROGRESS.md` has the details.
    - If a phrase is clearly repeated by a typing error, translate it once and add:
      (اس عبارت کا ایک حصہ عربی متن میں دو بار آیا ہے؛ ترجمہ ایک بار کیا گیا ہے۔)
    - If an honorific is wrong for its person (for example تعالى after a prophet, which `extract.py` often produces),
-     use the right one in the Urdu and list it. Never change the Arabic file.
+     use the right one in the Urdu and list it as [index, phrase as printed, phrase with the right honorific] in `honorifics-fix.json`,
+     then run `fix_honorifics.py NNN`. It corrects only these script-made honorifics (the user agreed to this on 2026-12-24).
+     Never change the book's own words in the Arabic file.
 4. Merge all parts into `NNN-urdu.json` (valid JSON, `ensure_ascii=False`, `indent=0`). Check that every index is present and every v-line has its prefix.
 5. Run `build.py` and confirm `next: none` for that surah. Open `web/index.html#/a/S/N` in a headless browser for a few ayahs and check the Urdu shows.
 6. Add a section for the surah to `PROGRESS.md`. Run `git add tools/rooh-ul-bayan web/data`, commit with a message ending in `[skip ci]`,
