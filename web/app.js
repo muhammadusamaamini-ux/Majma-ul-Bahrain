@@ -14,7 +14,9 @@ const load=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.s
 const doc=async id=>{if(!DOC[id])await load(id+'.js');return DOC[id]};
 let byKey={}, intro={};
 const sName=s=>N.s[s-1], valid=(s,a)=>s>=1&&s<=114&&a>=1&&a<=QR[s-1].length;
-const para=(s,a)=>{let p=1;N.j.forEach((j,i)=>{if(s>j[0]||(s===j[0]&&a>=j[1]))p=i+1});return p};
+// the last ayah of a para is the one before the next para starts; a para can hold parts of several surahs
+const paraEnd=p=>{if(p>=30)return[114,QR[113].length];const[s,a]=N.j[p];return a>1?[s,a-1]:[s-1,QR[s-2].length]};
+const paraSpan=p=>{const[s,a]=N.j[p-1],[t,b]=paraEnd(p);return s===t?`${sName(s)[1]} ${s}:${a} to ${b}`:`${sName(s)[1]} ${s}:${a} to ${sName(t)[1]} ${t}:${b}`};
 
 /* ---------- settings ---------- */
 const set=Object.assign({theme:'auto',fs:1,fp:'word',fu:'word',fa:'word',rbv:'both'},store.get('set',{}));
@@ -81,13 +83,13 @@ const scrolls={};let cur='';
 function route(){
   const h=location.hash||'#/', p=h.slice(2).split('?')[0].split('/').map(decodeURIComponent); closeSheet();
   if(cur)scrolls[cur]=scrollY; cur=h;
-  const f={'':home,s:surah,a:ayah,find:search,set:settings}[p[0]]||home;
+  const f={'':home,s:surah,p:paraPage,a:ayah,find:search,set:settings}[p[0]]||home;
   Promise.resolve(f(...p.slice(1))).catch(e=>{console.error(e);main.innerHTML='<p class="empty">This page could not be opened. Go back and try again.</p>'});
 }
 const head=(t,btns='',back=true,sub='')=>{bar.innerHTML=`<div>${back?ic('back','Back','b-back'):''}<h1>${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</h1>${btns}</div>`;const b=$('#b-back');if(b)b.onclick=()=>goBack();const z=$('#b-aa');if(z)z.onclick=sizeSheet};
 const toTop=()=>scrollTo(0,0);
 const rbCover=()=>{if(!RBD||!RBD.secs.length)return'';const by={};RBD.secs.forEach(x=>x.k.forEach(k=>{const[s,a]=k.split(':').map(Number);(by[s]=by[s]||[]).push(a)}));
-  return Object.keys(by).map(Number).sort((a,b)=>a-b).map(s=>{const a=by[s].sort((x,y)=>x-y);return sName(s)[1]+(a.length===QR[s-1].length?'':' 1 to '+a[a.length-1])}).join(' and ')};
+  return Object.keys(by).map(Number).sort((a,b)=>a-b).map(s=>{const a=by[s].sort((x,y)=>x-y);return sName(s)[1]+(a.length===QR[s-1].length?'':' 1 to '+a[a.length-1])}).join(', ').replace(/, ([^,]*)$/,' and $1')};
 
 /* ---------- text ---------- */
 // the small pause signs sit at other places in the Al Majeed font
@@ -128,24 +130,40 @@ function cover(s){ // "Tafsir for ayahs 1 to 154"
 function list(){
   const L=$('#list');
   if(homeTab==='s')L.innerHTML=N.s.map((x,i)=>{const c=cover(i+1);return `<button class="row" data-h="#/s/${i+1}"><span class="n">${i+1}</span><span class="m">${x[1]}<small>${QR[i].length} ayahs</small>${c?`<small class="has">${c}</small>`:''}</span><span class="ar">${x[0]}</span></button>`}).join('');
-  else if(homeTab==='j')L.innerHTML=N.j.map((x,i)=>`<button class="row" data-h="#/s/${x[0]}/${x[1]}"><span class="n">${i+1}</span><span class="m">Para ${i+1}<small>Starts at ${sName(x[0])[1]} ${x[0]}:${x[1]}</small></span><span class="ar">${x[2]}</span></button>`).join('');
+  else if(homeTab==='j')L.innerHTML=N.j.map((x,i)=>`<button class="row" data-h="#/p/${i+1}"><span class="n">${i+1}</span><span class="m">Para ${i+1}<small>${paraSpan(i+1)}</small></span><span class="ar">${x[2]}</span></button>`).join('');
   else{const b=store.get('marks',[]);L.innerHTML=b.length?b.map(([s,a])=>`<button class="row" data-h="#/a/${s}/${a}"><span class="n">${s}:${a}</span><span class="m">${sName(s)[1]}</span><span class="ar" style="max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(QR[s-1][a-1])}</span></button>`).join(''):'<p class="empty">Tap the bookmark sign on an ayah to keep it here.</p>'}
   L.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>go(b.dataset.h));
 }
 
-/* ---------- surah ---------- */
+/* ---------- surah and para ---------- */
+const introBtns=s=>(intro[s]||[]).map(x=>`<button class="set" data-i="${x.id}" data-su="${s}"><span class="ps">${esc(x.t)}</span><small>${esc(x.src)}</small></button>`).join('');
+const basmala=s=>s!==1&&s!==9?`<p class="ar" style="text-align:center;font-size:1.6rem;margin:14px 0 0">${esc(QR[0][0])}</p>`:'';
+const ayRow=(s,a)=>`<button class="ay" data-a="${a}" data-su="${s}" id="y${s}-${a}"><span class="k">${byKey[s+':'+a]?'Tafsir':''}</span><span class="ar">${ayText(s,a)}</span><span class="ps">${esc(trPlain(trOf(s,a)))}</span></button>`;
+const wireRows=()=>{main.querySelectorAll('.ay').forEach(b=>b.onclick=()=>go(`#/a/${b.dataset.su}/${b.dataset.a}`));main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go(`#/a/${b.dataset.su}/0/${b.dataset.i}`))};
+function paraPage(p){ // every ayah of the para, surah after surah
+  p=+p; if(!(p>=1&&p<=30&&N.j[p-1]))return home();
+  const [s0,a0]=N.j[p-1],[s1,a1]=paraEnd(p); let h='';
+  head(`Para ${p}`,aa+ic('find','Search','b-find'),true,paraSpan(p)); $('#b-find').onclick=()=>go('#/find');
+  for(let s=s0;s<=s1;s++){
+    const f=s===s0?a0:1,t=s===s1?a1:QR[s-1].length;
+    h+=`<h2 class="psu"><span>${s}. ${sName(s)[1]}<small>${f===1&&t===QR[s-1].length?`${t} ayahs, complete`:`Ayah ${f} to ${t}`}</small></span><span class="ar">${sName(s)[0]}</span></h2>`;
+    if(f===1)h+=introBtns(s)+basmala(s);
+    for(let a=f;a<=t;a++)h+=ayRow(s,a);
+  }
+  main.innerHTML=h+`<div class="nav"><button class="btn q" id="pv" ${p===1?'disabled':''}>Previous para</button><button class="btn" id="nx" ${p===30?'disabled':''}>Next para</button></div>`;
+  wireRows();
+  const to=q=>{delete scrolls[`#/p/${q}`];location.replace(`#/p/${q}`);depth--}; $('#pv').onclick=()=>to(p-1);$('#nx').onclick=()=>to(p+1);
+  scrollTo(0,scrolls[location.hash]||0);
+}
 function surah(s,at){
   s=+s; at=+at||0; if(!valid(s,1))return home();
   head(`${s}. ${sName(s)[1]}`,aa+ic('find','Search','b-find')); $('#b-find').onclick=()=>go('#/find');
   const n=QR[s-1].length;
   main.innerHTML=`<form class="jump" id="jf"><input class="box" id="jn" inputmode="numeric" aria-label="Ayah number" placeholder="Ayah 1 to ${n}"><button class="btn">Open ayah</button></form>
-   ${(intro[s]||[]).map(x=>`<button class="set" data-i="${x.id}"><span class="ps">${esc(x.t)}</span><small>${esc(x.src)}</small></button>`).join('')}
-   ${s!==1&&s!==9?`<p class="ar" style="text-align:center;font-size:1.6rem;margin:14px 0 0">${esc(QR[0][0])}</p>`:''}
-   ${QR[s-1].map((t,i)=>`<button class="ay" data-a="${i+1}" id="y${i+1}"><span class="k">${byKey[s+':'+(i+1)]?'Tafsir':''}</span><span class="ar">${ayText(s,i+1)}</span><span class="ps">${esc(trPlain(trOf(s,i+1)))}</span></button>`).join('')}`;
-  main.querySelectorAll('.ay').forEach(b=>b.onclick=()=>go(`#/a/${s}/${b.dataset.a}`));
-  main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go('#/a/'+s+'/0/'+b.dataset.i));
+   ${introBtns(s)}${basmala(s)}${QR[s-1].map((t,i)=>ayRow(s,i+1)).join('')}`;
+  wireRows();
   $('#jf').onsubmit=e=>{e.preventDefault();const a=num($('#jn').value);valid(s,a)?go(`#/a/${s}/${a}`):toast(`This surah has ayahs 1 to ${n}.`)};
-  const y=scrolls[location.hash]; if(y!=null)scrollTo(0,y); else if(at>1){const e=$('#y'+at);e.scrollIntoView({block:'start'});scrollBy(0,-64);requestAnimationFrame(()=>{e.scrollIntoView({block:'start'});scrollBy(0,-64)})} else toTop();
+  const y=scrolls[location.hash]; if(y!=null)scrollTo(0,y); else if(at>1){const e=$(`#y${s}-${at}`);e.scrollIntoView({block:'start'});scrollBy(0,-64);requestAnimationFrame(()=>{e.scrollIntoView({block:'start'});scrollBy(0,-64)})} else toTop();
 }
 const num=v=>parseInt(String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D+/g,''),10)||0;
 
@@ -208,7 +226,7 @@ const bare=t=>t.replace(/[\u064b-\u065f\u0670\u0640\s]/g,'').replace(/[أإآٱ]
 function ask(v){ // goes straight to an ayah, surah or para when that is what was typed
   v=v.trim(); if(!v)return; const d=v.replace(/[۰-۹]/g,c=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(c)).replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c));
   let m=d.match(/^(\d{1,3})\s*[:\/.,\- ]\s*(\d{1,3})$/); if(m){if(valid(+m[1],+m[2]))return go(`#/a/${+m[1]}/${+m[2]}`);return toast(+m[1]>=1&&+m[1]<=114?`${sName(+m[1])[1]} has ${QR[m[1]-1].length} ayahs.`:'Surah numbers go from 1 to 114.')}
-  m=d.match(/^(?:para|parah|juz|sipara|پاره|پارہ|سپاره|سپارہ|جزء)\s*(\d{1,2})$/i); if(m){const j=N.j[m[1]-1];return j?go(`#/s/${j[0]}/${j[1]}`):toast('Para numbers go from 1 to 30.')}
+  m=d.match(/^(?:para|parah|juz|sipara|پاره|پارہ|سپاره|سپارہ|جزء)\s*(\d{1,2})$/i); if(m){const j=N.j[m[1]-1];return j?go(`#/p/${+m[1]}`):toast('Para numbers go from 1 to 30.')}
   m=d.match(/^(?:(?:surah|surat|sura|سورة|سورۃ|سورت)\s+)?(.*?)\s*(?:ayah|ayat|آیت|آية|:)?\s*(\d{1,3})?$/i);
   if(m){const nm=m[1].trim(),a=+m[2]||0;
     if(!nm&&a){return a<=114?go(`#/s/${a}`):toast('Surah numbers go from 1 to 114.')}
