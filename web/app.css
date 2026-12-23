@@ -175,3 +175,4 @@ html[data-theme=dark] .rbv button[aria-pressed=true]{color:#06262c}
 .pair.verse .a,.pair.verse .ur{text-align:center}
 .rbv-ur .pair.rb .a,.rbv-ar .pair.rb .ur{display:none}
 .rbv-ur .pair.rb>div+div,.rbv-ar .pair.rb>div+div{border-top:0}
+.psu{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 6px;padding:10px 14px;border-radius:10px;background:var(--light);color:var(--light-ink);font-size:1.05rem}.psu:first-child{margin-top:8px}.psu small{display:block;font-weight:400;font-size:.82rem;opacity:.8}.psu .ar{font-size:1.4rem;line-height:1.6}
