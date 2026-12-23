@@ -85,7 +85,7 @@ writes them into `002-urdu.json`, runs `build.py`, and adds a line below.
 |---|---|---|---|
 | 2026-12-23 03:50 (chat) | 9:1 to 9:129 | 44,135 | All extracted paragraphs translated (all 120 ayah parts), but see the gap below |
 
-# Known gap: `extract.py` skips source text (found 2026-12-23; `extract.py` is fixed, surahs are being filled)
+# Known gap: `extract.py` skips source text (found 2026-12-23; FIXED: all nine surahs are filled)
 
 The old `extract.py` read only text inside `<p>` tags. In the source, the prose after a line of poetry often stands outside `<p>`,
 so it was left out of `NNN-arabic.json`, and so it has no Urdu. "Complete" in the tables above means only the extracted paragraphs.

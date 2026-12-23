@@ -2,13 +2,14 @@
 
 Work on branch `rooh-ul-bayan-baqarah`. Read `CLAUDE.md`, `PROGRESS.md`, `build.py` and `extract.py` first.
 
-State (2026-12-23): surahs 1 to 8 are translated on the branch. Surahs 1 to 7 are in the app (release build-7).
-Al-Anfal (8) is only on the branch. Next surah: At-Tawbah (9). `PROGRESS.md` has the details.
+State (2026-12-23): surahs 1 to 9 are translated on the branch, in full. The old `extract.py` skipped 37% of the text; it is fixed and the
+gaps are filled (see "Known gap" in `PROGRESS.md`). The app (release build-7) still has surahs 1 to 7 with the gaps, until the user says "update the app".
+Next surah: Yunus (10). `PROGRESS.md` has the details.
 
 ## How to do a surah
 
 1. Get the source from github.com/qortoba/tafsirs (`content/roohalbayan/roohalbayan_NNN*.xml`, sometimes in parts `_01`, `_02`).
-   Run `extract.py` on each part and join the parts in order into `NNN-arabic.json`. Start `NNN-urdu.json` as `{}`.
+   Run `extract.py` on each part (its last line shows the source word count: ours must not be lower) and join the parts in order into `NNN-arabic.json`. Start `NNN-urdu.json` as `{}`.
 2. Split the paragraphs into parts of about 8,000 Arabic words, ending at ayah boundaries (an ayah key like `3:31-32` is one unit).
    Translate the parts in parallel with subagents. Each one writes `{"index": "urdu"}` JSON files to a scratch folder and does not touch the repo.
 3. Translation rules (match the existing entries in `002-urdu.json`; read a few first):
