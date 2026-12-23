@@ -4,7 +4,7 @@ const $=(s,r=document)=>r.querySelector(s), main=$('#main'), bar=$('#bar');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('mb.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('mb.'+k,JSON.stringify(v))}catch(e){}}};
 const FA=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
-const I={back:'<path d="M15 5l-7 7 7 7"/>',find:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',gear:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',mark:'<path d="M6 4h12v16l-6-4.5L6 20z"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',flag:'<path d="M5 21V4h12l-2.5 4L17 12H5"/>'};
+const I={back:'<path d="M15 5l-7 7 7 7"/>',find:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',gear:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',mark:'<path d="M6 4h12v16l-6-4.5L6 20z"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',lines:'<path d="M12 4.5h8M4 10h16M8 15h12M13 20h7"/>',flag:'<path d="M5 21V4h12l-2.5 4L17 12H5"/>'};
 const ic=(n,l,id,on)=>`<button class="ic${on?' on':''}" id="${id}" aria-label="${l}" title="${l}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg></button>`;
 
 /* ---------- data (plain script files, so it works offline on the phone and the PC) ---------- */
@@ -19,7 +19,7 @@ const paraEnd=p=>{if(p>=30)return[114,QR[113].length];const[s,a]=N.j[p];return a
 const paraSpan=p=>{const[s,a]=N.j[p-1],[t,b]=paraEnd(p);return s===t?`${sName(s)[1]} ${s}:${a} to ${b}`:`${sName(s)[1]} ${s}:${a} to ${sName(t)[1]} ${t}:${b}`};
 
 /* ---------- settings ---------- */
-const set=Object.assign({theme:'auto',fs:1,fp:'word',fu:'word',fa:'word',rbv:'both'},store.get('set',{}));
+const set=Object.assign({theme:'auto',fs:1,fp:'word',fu:'word',fa:'word',rbv:'both',tr:'off'},store.get('set',{}));
 if(set.font){if(set.font==='nastaliq')set.fp='nastaliq';delete set.font}
 /* Fonts: Pashto (also used for Arabic and Persian that is not Quran), Urdu and Quran each have their own. Calibri, Jameel Noori Nastaleeq and Al Majeed cannot be shipped with
    the app (licences), so it uses the copy on this computer, or the font file the reader adds on this device. */
@@ -45,7 +45,7 @@ const mq=matchMedia('(prefers-color-scheme:dark)');
 function applySet(){const h=document.documentElement;h.dataset.theme=set.theme==='auto'?(mq.matches?'dark':'light'):set.theme;const on=k=>set[k]==='word'&&have[k];
   h.style.setProperty('--ps',(on('fp')?'"My-fp",':'')+FAM[set.fp==='word'?'sans':set.fp]);h.style.setProperty('--lh',set.fp==='nastaliq'?2.5:on('fp')?1.85:2);h.style.setProperty('--pz',on('fp')?1.1:1);
   h.style.setProperty('--ur',(on('fu')?'"My-fu",':'')+FAM.nastaliq);h.style.setProperty('--uz',on('fu')?1.22:1);h.style.setProperty('--ulh',on('fu')?1.95:2.4);
-  h.style.setProperty('--arf',(on('fa')?'"My-fa",':'')+'Quran,Naskh,serif');majeed=!!on('fa')&&/majeed|majid/i.test(have.fan||ROLE.fa.w);h.style.setProperty('--az',on('fa')?1.06:1);const u=uiScale();h.style.fontSize=16*u+'px';h.style.setProperty('--fs',set.fs/u);h.dataset.big=set.fs>=1.45;
+  h.style.setProperty('--arf',(on('fa')?'"My-fa",':'')+'Quran,Naskh,serif');majeed=!!on('fa')&&/majeed|majid/i.test(have.fan||ROLE.fa.w);h.style.setProperty('--az',on('fa')?1.06:1);const u=uiScale();h.style.fontSize=16*u+'px';h.style.setProperty('--fs',set.fs/u);h.dataset.big=set.fs>=1.45;h.dataset.tr=set.tr;
   if(A&&A.setDark)try{A.setDark(h.dataset.theme==='dark')}catch(e){} store.set('set',set)}
 mq.addEventListener&&mq.addEventListener('change',applySet);
 const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)};
@@ -79,10 +79,14 @@ const go=h=>{location.hash=h};
 let depth=0;
 window.goBack=()=>{if(!$('#sheet').hidden){closeSheet();return true}if(location.hash&&location.hash!=='#/'){if(depth>0){depth-=2;history.back()}else location.replace('#/');return true}return false};
 addEventListener('hashchange',()=>{depth++;route()});
-const scrolls={};let cur='';
+const scrolls={},spot={};let cur='';
+// long lists: remember the ayah at the top, because the height of ayahs not drawn yet is only a guess
+const topAy=()=>[...main.querySelectorAll('.ay')].find(x=>x.getBoundingClientRect().bottom>70);
+const pin=(e,y)=>{let n=14;const f=()=>{if(!e.isConnected)return;const d=e.getBoundingClientRect().top-y;if(Math.abs(d)>.5)scrollBy(0,d);if(--n>0)requestAnimationFrame(f)};addEventListener('touchstart',()=>n=0,{once:true,passive:true});f()};
+const toSpot=()=>{const p=spot[location.hash],e=p&&document.getElementById(p[0]);if(e)pin(e,p[1]);else scrollTo(0,scrolls[location.hash]||0)};
 function route(){
   const h=location.hash||'#/', p=h.slice(2).split('?')[0].split('/').map(decodeURIComponent); closeSheet();
-  if(cur)scrolls[cur]=scrollY; cur=h;
+  if(cur){scrolls[cur]=scrollY;const e=scrollY>150&&/^#\/[sp]\//.test(cur)&&topAy();if(e)spot[cur]=[e.id,e.getBoundingClientRect().top];else delete spot[cur]} cur=h;
   const f={'':home,s:surah,p:paraPage,a:ayah,find:search,set:settings}[p[0]]||home;
   Promise.resolve(f(...p.slice(1))).catch(e=>{console.error(e);main.innerHTML='<p class="empty">This page could not be opened. Go back and try again.</p>'});
 }
@@ -139,31 +143,41 @@ function list(){
 const introBtns=s=>(intro[s]||[]).map(x=>`<button class="set" data-i="${x.id}" data-su="${s}"><span class="ps">${esc(x.t)}</span><small>${esc(x.src)}</small></button>`).join('');
 const basmala=s=>s!==1&&s!==9?`<p class="ar" style="text-align:center;font-size:1.6rem;margin:14px 0 0">${esc(QR[0][0])}</p>`:'';
 const ayRow=(s,a)=>`<button class="ay" data-a="${a}" data-su="${s}" id="y${s}-${a}"><span class="k">${byKey[s+':'+a]?'Tafsir':''}</span><span class="ar">${ayText(s,a)}</span><span class="ps">${esc(trPlain(trOf(s,a)))}</span></button>`;
-const wireRows=()=>{main.querySelectorAll('.ay').forEach(b=>b.onclick=()=>go(`#/a/${b.dataset.su}/${b.dataset.a}`));main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go(`#/a/${b.dataset.su}/0/${b.dataset.i}`))};
+// the lists open with the ayahs only; the reader can show the translation under each ayah
+const trBtn=()=>ic('lines','Show or hide the translation','b-tr');
+const trBar=has=>`<div class="trbar"><span class="seg" role="group" aria-label="Translation">${[['off','Ayah only'],['on','With translation']].map(([k,l])=>`<button data-tr="${k}">${l}</button>`).join('')}</span>${has?'':'<small>The translation of these ayahs is not written yet.</small>'}</div>`;
+const trMark=()=>{main.querySelectorAll('[data-tr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tr===set.tr));const b=$('#b-tr');if(b)b.setAttribute('aria-pressed',set.tr==='on')};
+function showTr(v){ // keeps the same ayah in front of the reader
+  if(v===set.tr)return; const e=scrollY>150&&topAy(), y=e&&e.getBoundingClientRect().top;
+  set.tr=v;applySet();trMark();
+  if(e)pin(e,Math.max(y,64));
+}
+const wireTr=()=>{main.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>showTr(b.dataset.tr));$('#b-tr').onclick=()=>{const v=set.tr==='on'?'off':'on';showTr(v);toast(v==='off'?'Ayah only':$('.trbar small')?'The translation of these ayahs is not written yet.':'With translation')};trMark()};
+const wireRows=()=>{wireTr();main.querySelectorAll('.ay').forEach(b=>b.onclick=()=>go(`#/a/${b.dataset.su}/${b.dataset.a}`));main.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>go(`#/a/${b.dataset.su}/0/${b.dataset.i}`))};
 function paraPage(p){ // every ayah of the para, surah after surah
   p=+p; if(!(p>=1&&p<=30&&N.j[p-1]))return home();
-  const [s0,a0]=N.j[p-1],[s1,a1]=paraEnd(p); let h='';
-  head(`Para ${p}`,aa+ic('find','Search','b-find'),true,paraSpan(p)); $('#b-find').onclick=()=>go('#/find');
+  const [s0,a0]=N.j[p-1],[s1,a1]=paraEnd(p); let h='',has=false;
+  head(`Para ${p}`,trBtn()+aa+ic('find','Search','b-find'),true,paraSpan(p)); $('#b-find').onclick=()=>go('#/find');
   for(let s=s0;s<=s1;s++){
     const f=s===s0?a0:1,t=s===s1?a1:QR[s-1].length;
     h+=`<h2 class="psu"><span>${s}. ${sName(s)[1]}<small>${f===1&&t===QR[s-1].length?`${t} ayahs, complete`:`Ayah ${f} to ${t}`}</small></span><span class="ar">${sName(s)[0]}</span></h2>`;
     if(f===1)h+=introBtns(s)+basmala(s);
-    for(let a=f;a<=t;a++)h+=ayRow(s,a);
+    for(let a=f;a<=t;a++){h+=ayRow(s,a);has=has||!!trOf(s,a)}
   }
-  main.innerHTML=h+`<div class="nav"><button class="btn q" id="pv" ${p===1?'disabled':''}>Previous para</button><button class="btn" id="nx" ${p===30?'disabled':''}>Next para</button></div>`;
+  main.innerHTML=trBar(has)+h+`<div class="nav"><button class="btn q" id="pv" ${p===1?'disabled':''}>Previous para</button><button class="btn" id="nx" ${p===30?'disabled':''}>Next para</button></div>`;
   wireRows();
-  const to=q=>{delete scrolls[`#/p/${q}`];location.replace(`#/p/${q}`);depth--}; $('#pv').onclick=()=>to(p-1);$('#nx').onclick=()=>to(p+1);
-  scrollTo(0,scrolls[location.hash]||0);
+  const to=q=>{delete scrolls[`#/p/${q}`];delete spot[`#/p/${q}`];location.replace(`#/p/${q}`);depth--}; $('#pv').onclick=()=>to(p-1);$('#nx').onclick=()=>to(p+1);
+  toSpot();
 }
 function surah(s,at){
   s=+s; at=+at||0; if(!valid(s,1))return home();
-  head(`${s}. ${sName(s)[1]}`,aa+ic('find','Search','b-find')); $('#b-find').onclick=()=>go('#/find');
+  head(`${s}. ${sName(s)[1]}`,trBtn()+aa+ic('find','Search','b-find')); $('#b-find').onclick=()=>go('#/find');
   const n=QR[s-1].length;
-  main.innerHTML=`<form class="jump" id="jf"><input class="box" id="jn" inputmode="numeric" aria-label="Ayah number" placeholder="Ayah 1 to ${n}"><button class="btn">Open ayah</button></form>
+  main.innerHTML=`<form class="jump" id="jf"><input class="box" id="jn" inputmode="numeric" aria-label="Ayah number" placeholder="Ayah 1 to ${n}"><button class="btn">Open ayah</button></form>${trBar(QR[s-1].some((t,i)=>trOf(s,i+1)))}
    ${introBtns(s)}${basmala(s)}${QR[s-1].map((t,i)=>ayRow(s,i+1)).join('')}`;
   wireRows();
   $('#jf').onsubmit=e=>{e.preventDefault();const a=num($('#jn').value);valid(s,a)?go(`#/a/${s}/${a}`):toast(`This surah has ayahs 1 to ${n}.`)};
-  const y=scrolls[location.hash]; if(y!=null)scrollTo(0,y); else if(at>1){const e=$(`#y${s}-${at}`);e.scrollIntoView({block:'start'});scrollBy(0,-64);requestAnimationFrame(()=>{e.scrollIntoView({block:'start'});scrollBy(0,-64)})} else toTop();
+  const y=scrolls[location.hash]; if(y!=null)toSpot(); else if(at>1){const e=$(`#y${s}-${at}`);e.scrollIntoView({block:'start'});scrollBy(0,-64);requestAnimationFrame(()=>{e.scrollIntoView({block:'start'});scrollBy(0,-64)})} else toTop();
 }
 const num=v=>parseInt(String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D+/g,''),10)||0;
 
@@ -287,6 +301,7 @@ async function settings(){
   main.innerHTML=`<div class="set" style="display:block"><span>Text size</span>${sizer()}</div>
   ${Object.entries(ROLE).map(([k,x])=>`<div class="set fo"><span>${x.l} font<small id="h-${k}"></small></span>${seg(k,[['word',k==='fp'?'Calibri':k==='fu'?'Jameel Noori':'Al Majeed'],...x.o])}</div>`).join('')}
   <div class="set" style="display:block"><p class="ps ur" style="margin:0">یہ اردو عبارت کا نمونہ ہے</p><button class="btn q" id="af" style="margin:10px 0 2px">Add my font files</button><input type="file" id="ff2" multiple hidden accept=".ttf,.otf,font/ttf,font/otf,application/x-font-ttf,application/octet-stream,*/*"><small>Pick calibri.ttf, Jameel Noori Nastaleeq.ttf and Al Majeed Quranic Font.ttf. You can pick them all together. They stay on this device only.</small></div>
+  <div class="set fo"><span>Translation in the lists<small>Tapping an ayah opens its translation and tafsir</small></span>${seg('tr',[['off','Hide'],['on','Show']])}</div>
   <div class="set"><span>Colours</span>${seg('theme',[['auto','Auto'],['light','Light'],['dark','Dark']])}</div>
   <div class="set" style="display:block"><p class="ar" style="font-size:calc(1.6rem*var(--fs));line-height:2;margin:0">${esc(QR[0][1])}</p><p class="ps" style="font-size:calc(1.1rem*var(--fs));margin:0">${esc(trPlain(trOf(1,2,'جلد ۱')))}</p></div>
   <button class="set" id="up"><span>Check for updates<small>You have ${esc(v)}</small></span></button>
