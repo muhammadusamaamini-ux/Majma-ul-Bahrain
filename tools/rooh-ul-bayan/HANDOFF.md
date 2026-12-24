@@ -2,8 +2,8 @@
 
 Work on branch `rooh-ul-bayan-baqarah`. Read `CLAUDE.md`, `PROGRESS.md`, `build.py` and `extract.py` first.
 
-State (2026-12-24): surahs 1 to 10 are translated on the branch, in full. The app (release build-9) has them all.
-Next surah: Hud (11), 54,410 Arabic words. `PROGRESS.md` has the details.
+State (2026-12-25): surahs 1 to 11 are translated on the branch, in full. The app (release build-11) has surahs 1 to 10.
+Next surah: Yusuf (12), 57,923 Arabic words. `PROGRESS.md` has the details.
 
 ## How to do a surah
 

@@ -116,8 +116,19 @@ The fixed `extract.py` takes all text in order. Old paragraphs keep their Arabic
 
 Misprinted Quran quotes kept as in the source: 10:51 (وقد منتم for وقد كنتم) and 10:75 (وما كانوا مجرمين for وكانوا قوما مجرمين).
 
+# Hud (surah 11)
+
+`011-arabic.json` made by `extract.py` from `roohalbayan_011_01.xml` and `roohalbayan_011_02.xml`, then `fix_honorifics.py` (61 corrected).
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-25 04:21 (chat) | 11:1 to 11:123 | 54,410 | Complete, all 122 ayah parts |
+
+Source oddities, kept as printed: 11:121 lacks لا (للذين يؤمنون); hadith stand in Quran brackets at 11:31 and 11:115; the wine-price ruling at 11:60
+has words missing; a needed لا is missing at 11:32 (the Urdu says so). 11:42 holds the author's disputed view on the Prophet's parents, marked in the Urdu as his.
+
 # Honorifics
 
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
-54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.
