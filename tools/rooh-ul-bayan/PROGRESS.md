@@ -127,18 +127,19 @@ Misprinted Quran quotes kept as in the source: 10:51 (وقد منتم for وقد
 Source oddities, kept as printed: 11:121 lacks لا (للذين يؤمنون); hadith stand in Quran brackets at 11:31 and 11:115; the wine-price ruling at 11:60
 has words missing; a needed لا is missing at 11:32 (the Urdu says so). 11:42 holds the author's disputed view on the Prophet's parents, marked in the Urdu as his.
 
-# Yusuf (surah 12): half done
+# Yusuf (surah 12)
 
-`012-arabic.json` made by `extract.py` from `roohalbayan_012_01.xml` and `roohalbayan_012_02.xml`; `fix_honorifics.py` run for the first half (22 corrected).
+`012-arabic.json` made by `extract.py` from `roohalbayan_012_01.xml` and `roohalbayan_012_02.xml`; then `fix_honorifics.py` (51 corrected).
 
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
 | 2026-12-25 04:34 (chat) | 12:1 to 12:49 (index 0 to 717) | 28,898 | 28,898 of 57,936. Next: 12:50, index 718 |
+| 2026-12-26 10:32 (chat) | 12:50 to 12:111 | 29,038 | Complete, all 110 ayah parts |
 
-12:40 prints ﴿الا الله﴾ where the ayah has الا لله; kept as in the source.
+12:40 prints ﴿الا الله﴾ for الا لله, 12:51 ﴿حصص الحق﴾ for حصحص, 12:54 ﴿لدنيا﴾ for لدينا; kept as in the source. At 12:87 two hadith qudsi stand in Quran brackets.
 
 # Honorifics
 
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
-22 in surah 12 (first half), 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.
