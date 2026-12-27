@@ -140,17 +140,24 @@ has words missing; a needed لا is missing at 11:32 (the Urdu says so). 11:42 h
 
 # Ar-Rad (surah 13)
 
-`013-arabic.json` made by `extract.py` from `roohalbayan_013.xml` (26,600 words; source 26,176), then `fix_honorifics.py` (6 corrected so far).
+`013-arabic.json` made by `extract.py` from `roohalbayan_013.xml` (26,600 words; source 26,176), then `fix_honorifics.py` (8 corrected so far).
 
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
 | 2026-12-27 12:23 (scheduled) | 13:1 to 13:6 (index 0 to 104) | 4,966 | 4,966 of 26,600. Next: 13:7, index 105 |
 | 2026-12-27 15:43 (scheduled) | 13:7 to 13:14 (index 105 to 191) | 5,137 | 10,103 of 26,600. Next: 13:15, index 192 |
+| 2026-12-27 23:48 (scheduled) | 13:15 to 13:23 (index 192 to 314) | 5,148 | 15,251 of 26,600. Next: 13:24, index 315 |
 
 Source oddities, kept as printed: 13:4 drops ﴿صنوان﴾ before "نعت لنخيل" (index 60) and prints وزره for ﴿وزرع﴾ (index 73);
 13:6 prints "مضت رمن قبلهم المثلات}" for ﴿من قبلهم المثلات﴾ (index 86), فالرجل for فالرجاء (index 100), and "جواز العقوبة بدون التوبة"
 where the sense is forgiveness without repentance (index 94; the Urdu says so).
 13:13 index 177 runs two sentences together ("اعتى من ذلكفاذهب", a قال seems missing) and index 189 prints الماؤ for الماء.
+13:17 index 217 prints البقاء where البقاع (places) is meant, index 219 تاب (likely تذاب), and index 221 "فان ذلك الزبد ويتأخر وجوده الاستمرارى" seems to miss a word (the Urdu says so).
+13:18 index 226 prints لى for الى; index 234 puts the Prophet's words "انما ذلك العرض..." inside ﴿ ﴾ though they are hadith, not Quran (the Urdu gives them as hadith).
+13:20 index 264 prints "بمقدوره على انفسهم" (likely بما عقدوه). 13:21 index 281 prints مرفوض where مفروض is meant (the Urdu says so).
+13:22 index 286 starts "رى -" for "روى -"; index 291 has a muddled phrase "ما لا يستقبح اقل منه فى المبالغة" (the Urdu says so);
+index 300 prints والرحمان for والحرمان and index 303 "يتبعون الحسنة بالسيئة" in reversed order (both noted in the Urdu); index 313 ends with an unclear word بقى.
+Wrong honorifics fixed this run: index 213 "فقال تعالى ما اقضى" and index 240 "انه تعالى قال لجبريل" (both the Prophet, now ﷺ).
 
 # Honorifics
 
