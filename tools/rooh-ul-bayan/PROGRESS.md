@@ -140,18 +140,20 @@ has words missing; a needed لا is missing at 11:32 (the Urdu says so). 11:42 h
 
 # Ar-Rad (surah 13)
 
-`013-arabic.json` made by `extract.py` from `roohalbayan_013.xml` (26,600 words; source 26,176), then `fix_honorifics.py` (1 corrected so far).
+`013-arabic.json` made by `extract.py` from `roohalbayan_013.xml` (26,600 words; source 26,176), then `fix_honorifics.py` (6 corrected so far).
 
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
 | 2026-12-27 12:23 (scheduled) | 13:1 to 13:6 (index 0 to 104) | 4,966 | 4,966 of 26,600. Next: 13:7, index 105 |
+| 2026-12-27 15:43 (scheduled) | 13:7 to 13:14 (index 105 to 191) | 5,137 | 10,103 of 26,600. Next: 13:15, index 192 |
 
 Source oddities, kept as printed: 13:4 drops ﴿صنوان﴾ before "نعت لنخيل" (index 60) and prints وزره for ﴿وزرع﴾ (index 73);
 13:6 prints "مضت رمن قبلهم المثلات}" for ﴿من قبلهم المثلات﴾ (index 86), فالرجل for فالرجاء (index 100), and "جواز العقوبة بدون التوبة"
 where the sense is forgiveness without repentance (index 94; the Urdu says so).
+13:13 index 177 runs two sentences together ("اعتى من ذلكفاذهب", a قال seems missing) and index 189 prints الماؤ for الماء.
 
 # Honorifics
 
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
-1 in surah 13 (so far), 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+6 in surah 13 (so far), 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.
