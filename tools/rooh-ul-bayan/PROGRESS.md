@@ -148,6 +148,7 @@ has words missing; a needed لا is missing at 11:32 (the Urdu says so). 11:42 h
 | 2026-12-27 15:43 (scheduled) | 13:7 to 13:14 (index 105 to 191) | 5,137 | 10,103 of 26,600. Next: 13:15, index 192 |
 | 2026-12-27 23:48 (scheduled) | 13:15 to 13:23 (index 192 to 314) | 5,148 | 15,251 of 26,600. Next: 13:24, index 315 |
 | 2026-12-28 05:44 (scheduled) | 13:24 to 13:31 (index 315 to 395) | 4,908 | 20,159 of 26,600. Next: 13:32, index 396 |
+| 2026-12-28 10:45 (scheduled) | 13:32 to 13:41 (index 396 to 491) | 5,246 | 25,405 of 26,600. Next: 13:42, index 492 |
 
 Source oddities, kept as printed: 13:4 drops ﴿صنوان﴾ before "نعت لنخيل" (index 60) and prints وزره for ﴿وزرع﴾ (index 73);
 13:6 prints "مضت رمن قبلهم المثلات}" for ﴿من قبلهم المثلات﴾ (index 86), فالرجل for فالرجاء (index 100), and "جواز العقوبة بدون التوبة"
@@ -165,9 +166,15 @@ index 363 prints الجانى for الجامى and has an unclear "من نسبت
 13:31 index 385 drops ﴿سيرت به الجبال﴾ before "والمعنى بالفارسية" and prints ةجه for وجه; index 391 gives the sayings of Abu Bakr, Uthman and Ali but not Umar (both noted in the Urdu).
 Wrong honorifics fixed on 2026-12-28: index 316 "حضرت رسالت تعالى", 318 "فقال تعالى بلغ", 356 "فقال تعالى الا", 386 "قال تعالى والذى" (the Prophet, now ﷺ);
 355 "لخليله تعالى" and 385 "عليه تعالى هذه" (now عليه السلام); 356 "بذكره ﷺ" (Allah's remembering them, now تعالى).
+13:34 index 414 prints "تار القطيعة" for نار; 13:35 index 426 prints "الى هى" for التى. 13:37 index 444 runs three different verses together inside one ﴿ ﴾ (the Urdu says so).
+13:38 index 446 prints "فى النهار" where "فى النهاية" is meant and يزعجم for يزعجهم; index 452 prints the hadith as "اشبعت خلقى وخلقى" for اشبهت (both noted in the Urdu).
+13:39 index 458 prints القب for القلب; index 459 "باطن البد فو قول" for "باطن العبد وهو قول"; index 465 واثبا for واثباتا; index 466 has "حق تعالى وتعالىنظر" (the Urdu: حق سبحانہ و تعالیٰ).
+13:40 index 483 prints نبض for نقبض (noted in the Urdu); index 484 has an unclear "وعندنا" after ﴿نعدهم﴾.
+Wrong honorifics fixed on 2026-12-28 (second run): 438 "يدعونه تعالى", "خطاب له تعالى"; 448 "وطاف تعالى", "واوتى تعالى", "اعطى تعالى"; 449 "ازواجه تعالى";
+459 "خاص به تعالى"; 475 "وقوله تعالى فى الحديث"; 484 "كما كان تعالى يخبر", "وقال تعالى رأيت الجنة" (the Prophet, now ﷺ); 445 "لداود تعالى", 448 "وسليمان تعالى" (now عليه السلام).
 
 # Honorifics
 
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
-15 in surah 13 (so far), 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+27 in surah 13 (so far), 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.
