@@ -149,6 +149,7 @@ has words missing; a needed لا is missing at 11:32 (the Urdu says so). 11:42 h
 | 2026-12-27 23:48 (scheduled) | 13:15 to 13:23 (index 192 to 314) | 5,148 | 15,251 of 26,600. Next: 13:24, index 315 |
 | 2026-12-28 05:44 (scheduled) | 13:24 to 13:31 (index 315 to 395) | 4,908 | 20,159 of 26,600. Next: 13:32, index 396 |
 | 2026-12-28 10:45 (scheduled) | 13:32 to 13:41 (index 396 to 491) | 5,246 | 25,405 of 26,600. Next: 13:42, index 492 |
+| 2026-12-28 15:49 (scheduled) | 13:42 to 13:43 (index 492 to 522) | 1,198 | Complete, all 43 ayah parts (26,607 words after honorific fixes) |
 
 Source oddities, kept as printed: 13:4 drops ﴿صنوان﴾ before "نعت لنخيل" (index 60) and prints وزره for ﴿وزرع﴾ (index 73);
 13:6 prints "مضت رمن قبلهم المثلات}" for ﴿من قبلهم المثلات﴾ (index 86), فالرجل for فالرجاء (index 100), and "جواز العقوبة بدون التوبة"
@@ -172,9 +173,28 @@ Wrong honorifics fixed on 2026-12-28: index 316 "حضرت رسالت تعالى"
 13:40 index 483 prints نبض for نقبض (noted in the Urdu); index 484 has an unclear "وعندنا" after ﴿نعدهم﴾.
 Wrong honorifics fixed on 2026-12-28 (second run): 438 "يدعونه تعالى", "خطاب له تعالى"; 448 "وطاف تعالى", "واوتى تعالى", "اعطى تعالى"; 449 "ازواجه تعالى";
 459 "خاص به تعالى"; 475 "وقوله تعالى فى الحديث"; 484 "كما كان تعالى يخبر", "وقال تعالى رأيت الجنة" (the Prophet, now ﷺ); 445 "لداود تعالى", 448 "وسليمان تعالى" (now عليه السلام).
+13:42 index 494 prints المثتوى for المثنوى; index 501 للمك for للملك. 13:43 index 508 "نزلت فى فالمراد" misses a word after فى (the Urdu says so); index 521 المحودية for المحمودية.
+Wrong honorifics fixed on 2026-12-28 (third run): 492 "بابراهيم/بموسى/بعيسى/بصالح تعالى" (now عليه السلام); 502 "انه تعالى امر فى", "امر تعالى براحلته", "فقال تعالى ما انتم"; 504 "للرسول تعالى"; 508 "نعته تعالى" (the Prophet, now ﷺ).
+
+# Ibrahim (surah 14)
+
+`014-arabic.json` made by `extract.py` from `roohalbayan_014.xml` (459 paragraphs, 21,304 words; source 20,969), then `fix_honorifics.py` (6 corrected so far).
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-28 15:49 (scheduled) | 14:1 to 14:7 (index 0 to 85) | 3,974 | 3,974 of 21,304. Next: 14:8, index 86 |
+
+Source oddities, kept as printed: index 1 السللوك for السلوك; index 5 الحنجدى (index 16 has الخجندى) and المكتوبة where المكتومة (hidden) seems meant; index 7 جسم for چشم in the Persian;
+index 9 "لى نور" for "الى نور" and "اله تعالى" for "الله تعالى"; index 11 "فى تقتضى" where "فلا تقتضى" is meant (the Urdu says so);
+index 23 is only "}}" (the end of the quote ﴿دعوا هنالك ثبورا﴾ in index 22; the Urdu says there is nothing to translate); index 25 repeats "ان لا يرضى" and prints شهواتنا for شهواتها;
+index 32 باسنتهم for بألسنتهم and المتشبعة for المتشعبة; index 39 فضيحة for فصيحة; index 41 puts the commentary word بالخروج inside ﴿ويهدى من يشاء بالخروج﴾ (the Urdu says so);
+index 44 gives "الغزالى كرم الله وجهه" (kept); index 45 وحدث for وحدت; index 54 "اذا لم يجبه" for اذ and "او ان اجابه" for وان; index 56 "عند الكلام" where a dying person seems meant (the Urdu says so);
+index 57 تصفيان for نصفان; index 66 quotes ﴿ولنبلونكم بالشر والخير فتنة﴾ (the mushaf has ونبلوكم); index 73 repeats a clause of Sa'di al-Mufti (translated once) and prints لذك for ذلك;
+index 75 الأويلات for التأويلات; index 78 نشمين for نشيمن; index 80 "لك يحرم" for "لم يحرم".
+Wrong honorifics fixed on 2026-12-28: 31 "بلوط تعالى" (now عليه السلام); 32 "ولقد بعث تعالى"; 33 "انه تعالى انما بعث", "فهو تعالى مبعوث"; 54 "رسولنا تعالى مبعوثا", "دعوته تعالى فكان" (the Prophet, now ﷺ).
 
 # Honorifics
 
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
-27 in surah 13 (so far), 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+6 in surah 14 (so far), 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.
