@@ -178,11 +178,12 @@ Wrong honorifics fixed on 2026-12-28 (third run): 492 "بابراهيم/بموس
 
 # Ibrahim (surah 14)
 
-`014-arabic.json` made by `extract.py` from `roohalbayan_014.xml` (459 paragraphs, 21,304 words; source 20,969), then `fix_honorifics.py` (6 corrected so far).
+`014-arabic.json` made by `extract.py` from `roohalbayan_014.xml` (459 paragraphs, 21,304 words; source 20,969), then `fix_honorifics.py` (15 corrected so far).
 
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
 | 2026-12-28 15:49 (scheduled) | 14:1 to 14:7 (index 0 to 85) | 3,974 | 3,974 of 21,304. Next: 14:8, index 86 |
+| 2026-12-28 23:45 (scheduled) | 14:8 to 14:21 (index 86 to 189) | 5,213 | 9,187 of 21,304. Next: 14:22, index 190 |
 
 Source oddities, kept as printed: index 1 السللوك for السلوك; index 5 الحنجدى (index 16 has الخجندى) and المكتوبة where المكتومة (hidden) seems meant; index 7 جسم for چشم in the Persian;
 index 9 "لى نور" for "الى نور" and "اله تعالى" for "الله تعالى"; index 11 "فى تقتضى" where "فلا تقتضى" is meant (the Urdu says so);
@@ -191,10 +192,16 @@ index 32 باسنتهم for بألسنتهم and المتشبعة for المتش
 index 44 gives "الغزالى كرم الله وجهه" (kept); index 45 وحدث for وحدت; index 54 "اذا لم يجبه" for اذ and "او ان اجابه" for وان; index 56 "عند الكلام" where a dying person seems meant (the Urdu says so);
 index 57 تصفيان for نصفان; index 66 quotes ﴿ولنبلونكم بالشر والخير فتنة﴾ (the mushaf has ونبلوكم); index 73 repeats a clause of Sa'di al-Mufti (translated once) and prints لذك for ذلك;
 index 75 الأويلات for التأويلات; index 78 نشمين for نشيمن; index 80 "لك يحرم" for "لم يحرم".
+14:9 index 96 prints the hadith as "رفع الى الدنيا" for "رفع لى الدنيا" and العدنية for العدنانية; index 97 بالمعدزات for بالمعجزات, قبين for فبين; index 102 "علامة الشر والسعادة" seems to miss words (all noted in the Urdu).
+14:10 index 103 تعلا for تعالى. 14:13 nothing odd. 14:14 index 131 has a loose phrase "وحدثهم وسجدنا شكرا لله تعالى" (translated literally, noted). 14:12 index 118 لحلاج for الحلاج.
+14:15 index 138 prints the ayah as "رواستفتحوا ... }". 14:17 index 147 prints ﴿وما هو بميت﴾ as "وماهو ما بميت" and فيشير where فيسيغه seems meant; index 151 "عيون الانسان" for "انسان العيون".
+14:18 index 156 المبينة for المبنية; index 157 "مل عليه ثعبان" where حمل seems meant. 14:19 index 167 prints "صلى الله علسه وسلم", a stray يذهبكم, and repeats "فقامت لك" (translated once).
+14:20 index 170 بمعتذر for بمتعذر; index 174 يتصمن for يتضمن; index 176 بنطق for فنطق and "يا رسول رسول الله"; index 177 "ولم يأخذوهم بالصعود" for "ولم يأخذ وهم بالصعود". 14:21 index 180 "يكون الرجل" for "للرجل".
+Wrong honorifics fixed on 2026-12-28 (second run): 97 "جنابه تعالى"; 150 "ارضعته تعالى", "بولادته تعالى"; 153 "شفاعته تعالى", "خصائصه تعالى"; 157 "فقال تعالى كل قبر"; 161 "اتى تعالى بسبايا"; 162 "فقال تعالى ما بال"; 176 "فقال تعالى بلغ" (the Prophet, now ﷺ).
 Wrong honorifics fixed on 2026-12-28: 31 "بلوط تعالى" (now عليه السلام); 32 "ولقد بعث تعالى"; 33 "انه تعالى انما بعث", "فهو تعالى مبعوث"; 54 "رسولنا تعالى مبعوثا", "دعوته تعالى فكان" (the Prophet, now ﷺ).
 
 # Honorifics
 
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
-6 in surah 14 (so far), 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+15 in surah 14 (so far), 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.
