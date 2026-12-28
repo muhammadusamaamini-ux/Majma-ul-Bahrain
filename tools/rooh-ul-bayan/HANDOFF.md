@@ -2,8 +2,8 @@
 
 Work on branch `rooh-ul-bayan-baqarah`. Read `CLAUDE.md`, `PROGRESS.md`, `build.py` and `extract.py` first.
 
-State (2026-12-27): surahs 1 to 12 are translated on the branch, in full; Ar-Rad (13) up to 13:23. The app (release build-12) has them up to 12:49.
-Next: Ar-Rad 13:24 (index 315). `PROGRESS.md` has the details.
+State (2026-12-28): surahs 1 to 12 are translated on the branch, in full; Ar-Rad (13) up to 13:31. The app (release build-12) has them up to 12:49.
+Next: Ar-Rad 13:32 (index 396). `PROGRESS.md` has the details.
 
 ## How to do a surah
 

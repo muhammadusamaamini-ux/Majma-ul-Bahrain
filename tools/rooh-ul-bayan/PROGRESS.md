@@ -140,13 +140,14 @@ has words missing; a needed لا is missing at 11:32 (the Urdu says so). 11:42 h
 
 # Ar-Rad (surah 13)
 
-`013-arabic.json` made by `extract.py` from `roohalbayan_013.xml` (26,600 words; source 26,176), then `fix_honorifics.py` (8 corrected so far).
+`013-arabic.json` made by `extract.py` from `roohalbayan_013.xml` (26,600 words; source 26,176), then `fix_honorifics.py` (15 corrected so far).
 
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
 | 2026-12-27 12:23 (scheduled) | 13:1 to 13:6 (index 0 to 104) | 4,966 | 4,966 of 26,600. Next: 13:7, index 105 |
 | 2026-12-27 15:43 (scheduled) | 13:7 to 13:14 (index 105 to 191) | 5,137 | 10,103 of 26,600. Next: 13:15, index 192 |
 | 2026-12-27 23:48 (scheduled) | 13:15 to 13:23 (index 192 to 314) | 5,148 | 15,251 of 26,600. Next: 13:24, index 315 |
+| 2026-12-28 05:44 (scheduled) | 13:24 to 13:31 (index 315 to 395) | 4,908 | 20,159 of 26,600. Next: 13:32, index 396 |
 
 Source oddities, kept as printed: 13:4 drops ﴿صنوان﴾ before "نعت لنخيل" (index 60) and prints وزره for ﴿وزرع﴾ (index 73);
 13:6 prints "مضت رمن قبلهم المثلات}" for ﴿من قبلهم المثلات﴾ (index 86), فالرجل for فالرجاء (index 100), and "جواز العقوبة بدون التوبة"
@@ -158,9 +159,15 @@ where the sense is forgiveness without repentance (index 94; the Urdu says so).
 13:22 index 286 starts "رى -" for "روى -"; index 291 has a muddled phrase "ما لا يستقبح اقل منه فى المبالغة" (the Urdu says so);
 index 300 prints والرحمان for والحرمان and index 303 "يتبعون الحسنة بالسيئة" in reversed order (both noted in the Urdu); index 313 ends with an unclear word بقى.
 Wrong honorifics fixed this run: index 213 "فقال تعالى ما اقضى" and index 240 "انه تعالى قال لجبريل" (both the Prophet, now ﷺ).
+13:24 index 316 prints عليم for عليهم and 317 is a lone half-line of Persian verse; index 318 ياقون for ياقوت; index 320 الضم for الصنم.
+13:26 index 346 prints يسبط for ﴿يبسط﴾ and فارغقهم for فاغرقهم (the Urdu notes the first). 13:28 index 355 says "four hearts" but names three;
+index 363 prints الجانى for الجامى and has an unclear "من نسبته" (both noted in the Urdu). 13:29 index 376 "لم يكن مستحقا لان يعبد" only makes sense as a question (the Urdu says so).
+13:31 index 385 drops ﴿سيرت به الجبال﴾ before "والمعنى بالفارسية" and prints ةجه for وجه; index 391 gives the sayings of Abu Bakr, Uthman and Ali but not Umar (both noted in the Urdu).
+Wrong honorifics fixed on 2026-12-28: index 316 "حضرت رسالت تعالى", 318 "فقال تعالى بلغ", 356 "فقال تعالى الا", 386 "قال تعالى والذى" (the Prophet, now ﷺ);
+355 "لخليله تعالى" and 385 "عليه تعالى هذه" (now عليه السلام); 356 "بذكره ﷺ" (Allah's remembering them, now تعالى).
 
 # Honorifics
 
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
-6 in surah 13 (so far), 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+15 in surah 13 (so far), 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.
