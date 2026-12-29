@@ -217,20 +217,25 @@ Wrong honorifics fixed on 2026-12-28: 31 "بلوط تعالى" (now عليه ا�
 
 # Al-Hijr (surah 15)
 
-`015-arabic.json` made by `extract.py` from `roohalbayan_015.xml` (564 paragraphs, 25,443 words; source 25,022), then `fix_honorifics.py` (1 corrected so far).
+`015-arabic.json` made by `extract.py` from `roohalbayan_015.xml` (564 paragraphs, 25,443 words; source 25,022), then `fix_honorifics.py` (7 corrected so far).
 
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
 | 2026-12-29 15:49 (scheduled) | 15:1 to 15:13 (index 0 to 76) | 3,334 | 3,334 of 25,443. Next: 15:14, index 77 |
+| 2026-12-29 23:45 (scheduled) | 15:14 to 15:25 (index 77 to 179) | 5,268 | 8,602 of 25,443. Next: 15:26, index 180 |
 
 Source oddities, kept as printed: index 1 "وما ابا من المتكلفين" for "وما انا"; 5 to 7 split the ayah quotes with stray { and }}; 21 "لا تتضى" for "لا تقتضى"; 25 "جعل مقدر" where اجل seems meant;
 32 "شفتى" (lips) where the eyelids are meant; 36 اولالياء and "ائرة العشق" for دائرة; 42 "وهر مركبة" for "وهى"; 43 "بعد ذراريهم" for بعض; 45 "لانها بين اسمين" (a negation seems missing) and "الى انكروه" for الذى;
 57 "ابن داود" (usually ابو داود); 60 "ابى يوما تعالى": the source has an honorific mark here, which the script made تعالى; it reads as "come!" and was kept; 62 "سيف الذين" for الدين, "ونو عينى" for "ونور عينى", and the Sayf al-Din quote sits inside the Farazdaq story;
 74 "وزتفكر" for "ولا تفكر" (all noted in the Urdu where it matters).
+15:15 index 83 قمسين for قسمين. 15:18 index 98 "قطاع السموات" (قطان, dwellers, seems meant); 100 "مكان كذبا" for "كان كذبا"; 102 "تترا اى الناس فتتلون" for "تتراءى للناس فتتغول"; 103 "بعثة للنبى" and معنىى; 114 a garbled clause "الا ان ترتفع الحاجة والضرورة بانه اوقع المكالمة".
+15:19 index 116 "الله تعالى وتعالىقبل" (تعالى twice, as in 14:26 index 213). 15:21 nothing odd. 15:22 index 136 "حال مقدور" for "حال مقدرة"; 138 "لاعتبار اطلاقها" for "لا باعتبار". 15:23 index 142 "بمواقت طاعات" for بموافقت; 159 حدا for خدا (Persian). 15:24 index 164 "ام من تقدم" for "او من".
+15:25 index 166 "يتقدم ... ليراها" where "لئلا يراها" (so as not to see her) is meant; 168 الصحح for الصحيح; 169 "غلى المكاره" for على; 173 and 174 "الا بعد" for الابعد, "ولا حياء" for "ولاحياء"; 177 "وكان ذائقة من وجوده" where واثقا seems meant (all noted in the Urdu where it matters).
+Wrong honorifics fixed on 2026-12-29 (second run): 96 "فاذا كان قرينه تعالى"; 97 "انما يستعيذ تعالى", "من وسوسته تعالى", "من نوره تعالى", "انه تعالى لا يعمل"; 103 "وقد ابطله تعالى بقوله" (the hadith "لا غول") (the Prophet, now ﷺ).
 Wrong honorific fixed on 2026-12-29: 3 "حضرت رسول تعالى" (Persian; the Prophet, now ﷺ).
 
 # Honorifics
 
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
-1 in surah 15 (so far), 21 in surah 14, 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+7 in surah 15 (so far), 21 in surah 14, 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.
