@@ -8,8 +8,9 @@ Offline Quran + Pashto tafsir app (التفسیر السیفی الضیائی ا
 - Covered now: Al-Fatihah, Al-Baqarah 1-154, Ayat al-Kursi. When coverage grows, update the two sentences in `app.js` that name it.
 - Second tafsir, Rooh ul Bayan (Arabic, Ismail Haqqi), as the tab "روح البیان": `tools/rooh-ul-bayan/` (see `build.py`) makes `web/data/rb.js` and `rbS_A.js`.
   Arabic from github.com/qortoba/tafsirs (MIT), never change its words. The Urdu under each paragraph is Claude's translation
-  (`NNN-urdu.json`), shown with an "AI translation, not checked by a scholar" note. No ayah translation (Kanzul Iman or any other) is added: the user wants only Majma ul Bahrain and Rooh ul Bayan. `ayah-urdu.json` stays empty `{}`.
+  (`NNN-urdu.json`), shown with an "AI translation, not checked by a scholar" note. No ayah translation (Kanzul Iman or any other) is added: the user wants only Majma ul Bahrain, Rooh ul Bayan and Jalalayn. `ayah-urdu.json` stays empty `{}`.
   `build.py` shows an ayah only when all its paragraphs have Urdu, and prints where to continue. The app works out the coverage sentence itself (`rbCover`).
+- Third tafsir, al-Jalalayn (asked for by the user on 2026-12-29), as the tab "جلالین", made the same way: `tools/jalalayn/` (`HANDOFF.md`, `build.py`) makes `web/data/jl.js` and `jlS_A.js`.
 - "Report a mistake" saves a list on the device; the user sends that list to Claude to fix boundaries.
 - `app/` = Android shell, `pc/` = Windows shell. `app/majma.keystore` and the app ID `com.usama.majmaulbahrain` must never change.
 - Pushes to `main` build both apps and publish release `build-N`.

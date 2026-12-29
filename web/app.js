@@ -9,7 +9,7 @@ const ic=(n,l,id,on)=>`<button class="ic${on?' on':''}" id="${id}" aria-label="$
 
 /* ---------- data (plain script files, so it works offline on the phone and the PC) ---------- */
 let N,QR,IX; const DOC={};
-let RBD=null; window.NAMES=d=>N=d; window.QURAN=d=>QR=d; window.IDX=d=>IX=d; window.T=d=>DOC[d.id]=d; window.RB=d=>RBD=d;
+let RBD=null,JLD=null; window.NAMES=d=>N=d; window.QURAN=d=>QR=d; window.IDX=d=>IX=d; window.T=d=>DOC[d.id]=d; window.RB=d=>RBD=d; window.JL=d=>JLD=d;
 const load=f=>new Promise((ok,no)=>{const s=document.createElement('script');s.src='data/'+f;s.onload=()=>{s.remove();ok()};s.onerror=()=>no(new Error(f));document.head.append(s)});
 const doc=async id=>{if(!DOC[id])await load(id+'.js');return DOC[id]};
 let byKey={}, intro={};
@@ -92,7 +92,7 @@ function route(){
 }
 const head=(t,btns='',back=true,sub='')=>{bar.innerHTML=`<div>${back?ic('back','Back','b-back'):''}<h1>${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</h1>${btns}</div>`;const b=$('#b-back');if(b)b.onclick=()=>goBack();const z=$('#b-aa');if(z)z.onclick=sizeSheet};
 const toTop=()=>scrollTo(0,0);
-const rbCover=()=>{if(!RBD||!RBD.secs.length)return'';const by={};RBD.secs.forEach(x=>x.k.forEach(k=>{const[s,a]=k.split(':').map(Number);(by[s]=by[s]||[]).push(a)}));
+const rbCover=(D=RBD)=>{if(!D||!D.secs.length)return'';const by={};D.secs.forEach(x=>x.k.forEach(k=>{const[s,a]=k.split(':').map(Number);(by[s]=by[s]||[]).push(a)}));
   return Object.keys(by).map(Number).sort((a,b)=>a-b).map(s=>{const a=by[s].sort((x,y)=>x-y);return sName(s)[1]+(a.length===QR[s-1].length?'':' 1 to '+a[a.length-1])}).join(', ').replace(/, ([^,]*)$/,' and $1')};
 
 /* ---------- text ---------- */
@@ -201,9 +201,9 @@ async function ayah(s,a,sec,blk){
   if(d){
     const k=d.k.map(q=>+q.split(':')[1]);
     if(k.length>1&&!isIntro)h+=`<div class="grp">Ayahs ${k[0]} ${k.length>2?'to':'and'} ${k[k.length-1]} are explained together here. ${d.m&&d.m[s+':'+a]!=null?`<button id="mk">Go to ayah ${a}</button>`:''}</div>`;
-    if(d.ai)h+=`<p class="ai">The Arabic is the original text of Rooh ul Bayan. The Urdu under each paragraph is Claude's AI translation; no scholar has checked it yet.</p><div class="src rbv" role="group" aria-label="What to show">${[['both','عربی اور اردو'],['ur','صرف اردو'],['ar','صرف عربی']].map(([k,l])=>`<button data-v="${k}" aria-pressed="${set.rbv===k}">${l}</button>`).join('')}</div>`;
+    if(d.ai)h+=`<p class="ai">The Arabic is the original text of ${x.id.startsWith('jl')?'Tafsir al-Jalalayn':'Rooh ul Bayan'}. The Urdu under each paragraph is Claude's AI translation; no scholar has checked it yet.</p><div class="src rbv" role="group" aria-label="What to show">${[['both','عربی اور اردو'],['ur','صرف اردو'],['ar','صرف عربی']].map(([k,l])=>`<button data-v="${k}" aria-pressed="${set.rbv===k}">${l}</button>`).join('')}</div>`;
     h+=`<article class="body${d.ai?' rbv-'+set.rbv:''}" id="body" lang="${d.ai?'ur':'ps'}">${secs.length===1&&!isIntro?`<h3>${esc(d.src)}</h3>`:isIntro?`<h3>${esc(d.t)}</h3>`:''}${d.b.map((b,i)=>block(b,i,re,+blk===i)).join('')}${d.n?`<div class="notes">${d.n.map((n,i)=>`<p class="ps"><sup class="fn">${i+1}</sup> ${rich(n)}</p>`).join('')}</div>`:''}</article>`;
-  }else h+=`<p class="empty">The tafsir of this ayah is not written yet. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi (2:255). Rooh ul Bayan, with Urdu, covers ${rbCover()}.</p>`;
+  }else h+=`<p class="empty">The tafsir of this ayah is not written yet. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi (2:255). Rooh ul Bayan, with Urdu, covers ${rbCover()}.${rbCover(JLD)?` Jalalayn, with Urdu, covers ${rbCover(JLD)}.`:''}</p>`;
   if(!isIntro)h+=`<div class="nav"><button class="btn q" id="pv" ${a===1&&s===1?'disabled':''}>Previous ayah</button><button class="btn" id="nx" ${s===114&&a===6?'disabled':''}>Next ayah</button></div>${d?`<p style="text-align:center;margin-top:18px"><button class="btn q" id="flag">Report a mistake here</button></p>`:''}`;
   main.innerHTML=h;
   main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{store.set('src',secs.find(z=>z.id===b.dataset.s).src);location.replace(`#/a/${s}/${a}/${b.dataset.s}`);depth--});
@@ -306,7 +306,7 @@ async function settings(){
   <div class="set" style="display:block"><p class="ar" style="font-size:calc(1.6rem*var(--fs));line-height:2;margin:0">${esc(QR[0][1])}</p><p class="ps" style="font-size:calc(1.1rem*var(--fs));margin:0">${esc(trPlain(trOf(1,2,'جلد ۱')))}</p></div>
   <button class="set" id="up"><span>Check for updates<small>You have ${esc(v)}</small></span></button>
   <button class="set" id="rl"><span>Mistakes you reported (${r.length})<small>Copy the list to send it to Claude</small></span></button>
-  <p class="about">التفسیر السیفی الضیائی المسمیٰ مجمع البحرین. The text is copied exactly from the typed volumes. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi. Rooh ul Bayan (Arabic, Ismail Haqqi) is also added for ${rbCover()}, with Claude's Urdu translation, which no scholar has checked yet. Everything works without internet; only the update check needs it.</p>`;
+  <p class="about">التفسیر السیفی الضیائی المسمیٰ مجمع البحرین. The text is copied exactly from the typed volumes. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi. Rooh ul Bayan (Arabic, Ismail Haqqi) is also added for ${rbCover()}, with Claude's Urdu translation, which no scholar has checked yet.${rbCover(JLD)?` Tafsir al-Jalalayn is added in the same way for ${rbCover(JLD)}.`:''} Everything works without internet; only the update check needs it.</p>`;
   wireSizer(main);
   const notes=()=>Object.keys(ROLE).forEach(k=>{$('#h-'+k).textContent=have[k]==='file'?'Added: '+(have[k+'n']||ROLE[k].w):have[k]==='pc'?'Found on this computer':'Using the built-in font. '+ROLE[k].w+' is not on this device'});notes();
   $('#af').onclick=()=>$('#ff2').click();
@@ -322,8 +322,9 @@ async function settings(){
 }
 
 applySet();
-Promise.all([findFonts().catch(()=>{}),...['names.js','quran.js','index.js'].map(load),load('rb.js').catch(()=>{})]).then(()=>{
+Promise.all([findFonts().catch(()=>{}),...['names.js','quran.js','index.js'].map(load),load('rb.js').catch(()=>{}),load('jl.js').catch(()=>{})]).then(()=>{
   if(RBD){IX.secs.push(...RBD.secs);Object.entries(RBD.tr).forEach(([k,l])=>(IX.tr[k]=IX.tr[k]||[]).push(...l))}
+  if(JLD)IX.secs.push(...JLD.secs);
   IX.secs.forEach(s=>{if(s.k.length)s.k.forEach(k=>(byKey[k]=byKey[k]||[]).push(s));else(intro[s.su]=intro[s.su]||[]).push(s)});
   route();
 }).catch(e=>{main.innerHTML='<p class="empty">The tafsir files are missing. Install the app again.</p>'});
