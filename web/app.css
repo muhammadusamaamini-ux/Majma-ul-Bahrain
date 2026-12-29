@@ -181,3 +181,29 @@ html[data-tr=on] .trbar small{display:block}
 html[data-tr=off] .ay .ps{display:none}
 html[data-tr=off] .ay{contain-intrinsic-size:auto 80px}
 #b-tr[aria-pressed=true]{background:var(--light)}
+
+/* saved ayahs, saved parts of the tafsir, collections */
+mark.cl{background:color-mix(in srgb,var(--mark) 45%,transparent);border-radius:2px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#pick{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:2px solid var(--act);-webkit-user-select:none;user-select:none}
+.phint{margin:10px 0 0;text-align:center;color:var(--soft);font-size:.9rem}
+.ref{margin:0 0 6px;color:var(--soft)}.ref .ps{display:inline-block}
+.colr{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;border-bottom:1px solid var(--line);cursor:pointer;font-size:1.05rem}
+.colr span{flex:1;min-width:0;overflow-wrap:anywhere;font-family:system-ui,"Segoe UI",Roboto,Sans,sans-serif}
+.colr input{width:24px;height:24px;flex:none;accent-color:var(--act)}
+.tip2{color:var(--soft);margin:6px 0}
+.newc{display:flex;gap:8px;margin:14px 0 18px}
+#sheet .acts.sp{justify-content:space-between}
+.sh{font-size:1rem;margin:22px 4px 6px}
+.fold{width:34px;flex:none;display:grid;place-items:center;color:var(--act);font-size:1.6rem;line-height:1}
+.fold svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.newr{color:var(--act);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:0 0 12px;overflow:hidden}
+.card .tx{display:block;width:100%;padding:12px 14px 6px}
+.card b{display:block;color:var(--act);font-size:.9rem}.card b .ps{display:inline-block;color:var(--soft);font-weight:400}
+.card .ar{display:block;text-align:right;font-size:calc(1.5rem*var(--fs));line-height:2}
+.cx{display:block;max-height:13em;overflow:hidden;direction:rtl;font-size:calc(1.05rem*var(--fs))}.cx.open{max-height:none}
+.cx .ps{display:block;text-align:right;margin-top:4px}
+.ca{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px;padding:0 8px 4px}
+.ca button{min-height:44px;padding:0 10px;color:var(--act);font-weight:600}
+.tags{flex:1 1 120px;display:flex;flex-wrap:wrap;gap:6px;padding:4px 6px}
+.tags i{font-style:normal;font-size:.85rem;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--soft);overflow-wrap:anywhere}

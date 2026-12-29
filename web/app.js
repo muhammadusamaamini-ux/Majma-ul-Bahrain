@@ -85,9 +85,9 @@ const topAy=()=>[...main.querySelectorAll('.ay')].find(x=>x.getBoundingClientRec
 const pin=(e,y)=>{let n=14;const f=()=>{if(!e.isConnected)return;const d=e.getBoundingClientRect().top-y;if(Math.abs(d)>.5)scrollBy(0,d);if(--n>0)requestAnimationFrame(f)};addEventListener('touchstart',()=>n=0,{once:true,passive:true});f()};
 const toSpot=()=>{const p=spot[location.hash],e=p&&document.getElementById(p[0]);if(e)pin(e,p[1]);else scrollTo(0,scrolls[location.hash]||0)};
 function route(){
-  const h=location.hash||'#/', p=h.slice(2).split('?')[0].split('/').map(decodeURIComponent); closeSheet();
+  const h=location.hash||'#/', p=h.slice(2).split('?')[0].split('/').map(decodeURIComponent); closeSheet(); leavePage();
   if(cur){scrolls[cur]=scrollY;const e=scrollY>150&&/^#\/[sp]\//.test(cur)&&topAy();if(e)spot[cur]=[e.id,e.getBoundingClientRect().top];else delete spot[cur]} cur=h;
-  const f={'':home,s:surah,p:paraPage,a:ayah,find:search,set:settings}[p[0]]||home;
+  const f={'':home,s:surah,p:paraPage,a:ayah,find:search,set:settings,c:collection}[p[0]]||home;
   Promise.resolve(f(...p.slice(1))).catch(e=>{console.error(e);main.innerHTML='<p class="empty">This page could not be opened. Go back and try again.</p>'});
 }
 const head=(t,btns='',back=true,sub='')=>{bar.innerHTML=`<div>${back?ic('back','Back','b-back'):''}<h1>${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</h1>${btns}</div>`;const b=$('#b-back');if(b)b.onclick=()=>goBack();const z=$('#b-aa');if(z)z.onclick=sizeSheet};
@@ -110,6 +110,7 @@ function rich(t,re){ // ayah quotes in Quran script, note numbers, search marks
 const ayText=(s,a)=>esc(qs(QR[s-1][a-1]))+` <span class="num">﴿${FA(a)}﴾</span>`;
 const trOf=(s,a,src)=>{const l=IX.tr[s+':'+a];return l?(l.find(x=>x[0]===src)||l[0])[1]:null};
 const strip=t=>t.replace(/\[\[\d+\]\]/g,'');
+const trBy=(s,a,src)=>{const l=IX.tr[s+':'+a];return l&&!l.some(x=>x[0]===src)?l[0][0]:''};
 const trPlain=t=>t==null?'':strip(Array.isArray(t)?t.map(r=>r[1].replace(/۔$/,'')).join(' '):t);
 
 /* ---------- home ---------- */
@@ -120,7 +121,7 @@ function home(){
   main.innerHTML=`<div class="title"><b>مجمع البحرین</b><span>Tafsir Saifi Ziyai, Pashto</span></div>
   <div class="find"><form id="ff"><input id="fq" type="search" enterkeyhint="search" autocomplete="off" aria-label="Search" placeholder="2:120, para 2 or a word"><button class="btn">Search</button></form></div>
   ${last?`<button class="cont" id="cont"><span><strong>Continue reading</strong><small>${sName(last[0])[1]}, ayah ${last[1]}</small></span><span class="ar" style="font-size:1.4rem">${sName(last[0])[0]}</span></button>`:''}
-  <div class="tabs" role="tablist">${[['s','Surah'],['j','Para'],['b','Bookmarks']].map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${homeTab===k}">${l}</button>`).join('')}</div><div id="list"></div>`;
+  <div class="tabs" role="tablist">${[['s','Surah'],['j','Para'],['b','Saved']].map(([k,l])=>`<button role="tab" data-t="${k}" aria-selected="${homeTab===k}">${l}</button>`).join('')}</div><div id="list"></div>`;
   $('#ff').onsubmit=e=>{e.preventDefault();ask($('#fq').value)};
   if(last)$('#cont').onclick=()=>go(`#/a/${last[0]}/${last[1]}`);
   main.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{homeTab=b.dataset.t;store.set('tab',homeTab);main.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));list()});
@@ -135,7 +136,7 @@ function list(){
   const L=$('#list');
   if(homeTab==='s')L.innerHTML=N.s.map((x,i)=>{const c=cover(i+1);return `<button class="row" data-h="#/s/${i+1}"><span class="n">${i+1}</span><span class="m">${x[1]}<small>${QR[i].length} ayahs</small>${c?`<small class="has">${c}</small>`:''}</span><span class="ar">${x[0]}</span></button>`}).join('');
   else if(homeTab==='j')L.innerHTML=N.j.map((x,i)=>`<button class="row" data-h="#/p/${i+1}"><span class="n">${i+1}</span><span class="m">Para ${i+1}<small>${paraSpan(i+1)}</small></span><span class="ar">${x[2]}</span></button>`).join('');
-  else{const b=store.get('marks',[]);L.innerHTML=b.length?b.map(([s,a])=>`<button class="row" data-h="#/a/${s}/${a}"><span class="n">${s}:${a}</span><span class="m">${sName(s)[1]}</span><span class="ar" style="max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(QR[s-1][a-1])}</span></button>`).join(''):'<p class="empty">Tap the bookmark sign on an ayah to keep it here.</p>'}
+  else return savedList(L);
   L.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>go(b.dataset.h));
 }
 
@@ -189,19 +190,20 @@ async function ayah(s,a,sec,blk){
   let x=secs.find(z=>z.id===sec)||secs.find(z=>z.src===store.get('src'))||secs[0];
   const d=x?await doc(x.id):null; if(location.hash!==me)return;
   here=isIntro?null:[s,a]; if(!isIntro)store.set('last',[s,a]);
-  const marks=store.get('marks',[]), on=marks.some(m=>m[0]===s&&m[1]===a);
-  head(isIntro?`${sName(s)[1]}: introduction`:`${s}:${a}`,aa+(isIntro?ic('find','Search','b-find'):ic('copy','Copy ayah and translation','b-copy')+ic('mark',on?'Remove bookmark':'Bookmark','b-mark',on)+ic('find','Search','b-find')),true,isIntro?'':sName(s)[1]);
+  const clipId=blk&&blk[0]==='c'?blk.slice(1):null, on=isMarked(s,a); if(clipId)blk=null;
+  head(isIntro?`${sName(s)[1]}: introduction`:`${s}:${a}`,aa+(isIntro?ic('find','Search','b-find'):ic('copy','Copy ayah and translation','b-copy')+ic('mark','Save this ayah','b-mark',on)+ic('find','Search','b-find')),true,isIntro?'':sName(s)[1]);
   $('#b-find').onclick=()=>go('#/find');
   const re=blk!=null&&lastQ?lastQ.hl:null, t=isIntro?null:trOf(s,a,x&&x.src), rows=Array.isArray(t);
   let h='';
   if(!isIntro){
-    h=`<section class="deep"><p class="ar" lang="ar">${ayText(s,a)}</p></section><section class="light">${t?`<p class="${x&&x.ur?'ps ur':'ps'}" id="tr" lang="${x&&x.ur?'ur':'ps'}">${esc(trPlain(t))}</p>${x&&x.ur?'<p class="trby">ترجمہ: کنز الایمان</p>':''}${rows?`<table class="ph" id="ph" hidden>${t.map(r=>`<tr><td class="ar">${esc(qs(strip(r[0])))}</td><td class="ps">${esc(strip(r[1]))}</td></tr>`).join('')}</table><button class="more" id="ph-b">Show phrase by phrase</button>`:''}`:`<p class="none">${x?'The translation of this ayah is inside the tafsir below.':'No translation in this tafsir yet.'}</p>`}</section>`;
+    h=`<section class="deep"><p class="ar" lang="ar">${ayText(s,a)}</p></section><section class="light">${t?`<p class="${pc(trPlain(t))}" id="tr">${esc(trPlain(t))}</p>${x&&x.ur&&trBy(s,a,x.src)?`<p class="trby">پشتو ترجمہ: مجمع البحرین، ${esc(trBy(s,a,x.src))}</p>`:''}${rows?`<table class="ph" id="ph" hidden>${t.map(r=>`<tr><td class="ar">${esc(qs(strip(r[0])))}</td><td class="ps">${esc(strip(r[1]))}</td></tr>`).join('')}</table><button class="more" id="ph-b">Show phrase by phrase</button>`:''}`:`<p class="none">${x?'The translation of this ayah is inside the tafsir below.':'No translation in this tafsir yet.'}</p>`}</section>`;
   }
   if(secs.length>1)h+=`<div class="src" role="tablist" aria-label="Choose the tafsir">${secs.map(z=>`<button role="tab" data-s="${z.id}" aria-selected="${z===x}">${esc(z.src)}</button>`).join('')}</div>`;
   if(d){
     const k=d.k.map(q=>+q.split(':')[1]);
     if(k.length>1&&!isIntro)h+=`<div class="grp">Ayahs ${k[0]} ${k.length>2?'to':'and'} ${k[k.length-1]} are explained together here. ${d.m&&d.m[s+':'+a]!=null?`<button id="mk">Go to ayah ${a}</button>`:''}</div>`;
     if(d.ai)h+=`<p class="ai">The Arabic is the original text of ${x.id.startsWith('jl')?'Tafsir al-Jalalayn':'Rooh ul Bayan'}. The Urdu under each paragraph is Claude's AI translation; no scholar has checked it yet.</p><div class="src rbv" role="group" aria-label="What to show">${[['both','عربی اور اردو'],['ur','صرف اردو'],['ar','صرف عربی']].map(([k,l])=>`<button data-v="${k}" aria-pressed="${set.rbv===k}">${l}</button>`).join('')}</div>`;
+    if(!getClips().length)h+='<p class="phint" id="phint">To save a part of this tafsir, press and hold on the words.</p>';
     h+=`<article class="body${d.ai?' rbv-'+set.rbv:''}" id="body" lang="${d.ai?'ur':'ps'}">${secs.length===1&&!isIntro?`<h3>${esc(d.src)}</h3>`:isIntro?`<h3>${esc(d.t)}</h3>`:''}${d.b.map((b,i)=>block(b,i,re,+blk===i)).join('')}${d.n?`<div class="notes">${d.n.map((n,i)=>`<p class="ps"><sup class="fn">${i+1}</sup> ${rich(n)}</p>`).join('')}</div>`:''}</article>`;
   }else h+=`<p class="empty">The tafsir of this ayah is not written yet. It now covers Al-Fatihah, Al-Baqarah 1 to 154 and Ayat al-Kursi (2:255). Rooh ul Bayan, with Urdu, covers ${rbCover()}.${rbCover(JLD)?` Jalalayn, with Urdu, covers ${rbCover(JLD)}.`:''}</p>`;
   if(!isIntro)h+=`<div class="nav"><button class="btn q" id="pv" ${a===1&&s===1?'disabled':''}>Previous ayah</button><button class="btn" id="nx" ${s===114&&a===6?'disabled':''}>Next ayah</button></div>${d?`<p style="text-align:center;margin-top:18px"><button class="btn q" id="flag">Report a mistake here</button></p>`:''}`;
@@ -214,10 +216,11 @@ async function ayah(s,a,sec,blk){
   if(!isIntro){
     $('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);
     $('#b-copy').onclick=()=>copy(`${QR[s-1][a-1]}\n\n${trPlain(t)}\n\n(${sName(s)[1]} ${s}:${a})`,'Ayah copied');
-    $('#b-mark').onclick=()=>{let m=store.get('marks',[]);const i=m.findIndex(z=>z[0]===s&&z[1]===a);i<0?m.unshift([s,a]):m.splice(i,1);store.set('marks',m);toast(i<0?'Bookmarked':'Bookmark removed');const b=$('#b-mark');b.classList.toggle('on',i<0)};
+    $('#b-mark').onclick=()=>markAyah(s,a);
     if($('#flag'))$('#flag').onclick=()=>report(s,a,d);
   }
-  if(blk!=null)goB(blk); else scrollTo(0,scrolls[location.hash]||0);
+  const y=scrolls[location.hash]; if(d&&wireParts(s,a,x,secs,y==null?clipId:null))return;
+  if(blk!=null)goB(blk); else scrollTo(0,y||0);
 }
 function block(b,i,re,hit){
   const c=hit?' hit':'',r=hit?re:null;

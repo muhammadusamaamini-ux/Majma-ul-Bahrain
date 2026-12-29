@@ -18,4 +18,5 @@ Offline Quran + Pashto tafsir app (التفسیر السیفی الضیائی ا
 - Every version must keep "Check for updates" and the update notification with what's new.
 - Do not send the user download links for updates; they update from inside the app.
 - Bookmarks and settings live in localStorage (`mb.*`); updates must never erase them.
+- `web/saved.js`: saved ayahs, saved parts of a tafsir and collections (its first lines describe the stored lists; keep reading old data). A saved part is found again by its letters, so it survives small changes of the text.
 - Built-in fonts (all OFL): Lateef (Quran), Gulzar (Urdu), Noto Sans Arabic (Pashto and other Arabic/Persian), Noto Naskh Arabic (fallback). Do not ship Calibri, Al Majeed Quranic Font or Jameel Noori Nastaleeq (licences): the app uses the copy installed on the PC (`local()`), or the file the reader adds in Settings (IndexedDB `majma/fonts`). Pashto, Urdu and Quran each have their own font role (`ROLE` in app.js): Quran (ayahs and ﴿ ﴾ quotes) in Al Majeed, Urdu in Jameel Noori, Pashto and all other Arabic/Persian in Calibri.
