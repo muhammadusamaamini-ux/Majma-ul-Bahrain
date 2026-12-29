@@ -178,12 +178,13 @@ Wrong honorifics fixed on 2026-12-28 (third run): 492 "بابراهيم/بموس
 
 # Ibrahim (surah 14)
 
-`014-arabic.json` made by `extract.py` from `roohalbayan_014.xml` (459 paragraphs, 21,304 words; source 20,969), then `fix_honorifics.py` (15 corrected so far).
+`014-arabic.json` made by `extract.py` from `roohalbayan_014.xml` (459 paragraphs, 21,304 words; source 20,969), then `fix_honorifics.py` (20 corrected so far).
 
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
 | 2026-12-28 15:49 (scheduled) | 14:1 to 14:7 (index 0 to 85) | 3,974 | 3,974 of 21,304. Next: 14:8, index 86 |
 | 2026-12-28 23:45 (scheduled) | 14:8 to 14:21 (index 86 to 189) | 5,213 | 9,187 of 21,304. Next: 14:22, index 190 |
+| 2026-12-29 05:44 (scheduled) | 14:22 to 14:34 (index 190 to 289) | 5,644 | 14,831 of 21,304. Next: 14:35, index 290 |
 
 Source oddities, kept as printed: index 1 السللوك for السلوك; index 5 الحنجدى (index 16 has الخجندى) and المكتوبة where المكتومة (hidden) seems meant; index 7 جسم for چشم in the Persian;
 index 9 "لى نور" for "الى نور" and "اله تعالى" for "الله تعالى"; index 11 "فى تقتضى" where "فلا تقتضى" is meant (the Urdu says so);
@@ -198,10 +199,16 @@ index 75 الأويلات for التأويلات; index 78 نشمين for نشي
 14:18 index 156 المبينة for المبنية; index 157 "مل عليه ثعبان" where حمل seems meant. 14:19 index 167 prints "صلى الله علسه وسلم", a stray يذهبكم, and repeats "فقامت لك" (translated once).
 14:20 index 170 بمعتذر for بمتعذر; index 174 يتصمن for يتضمن; index 176 بنطق for فنطق and "يا رسول رسول الله"; index 177 "ولم يأخذوهم بالصعود" for "ولم يأخذ وهم بالصعود". 14:21 index 180 "يكون الرجل" for "للرجل".
 Wrong honorifics fixed on 2026-12-28 (second run): 97 "جنابه تعالى"; 150 "ارضعته تعالى", "بولادته تعالى"; 153 "شفاعته تعالى", "خصائصه تعالى"; 157 "فقال تعالى كل قبر"; 161 "اتى تعالى بسبايا"; 162 "فقال تعالى ما بال"; 176 "فقال تعالى بلغ" (the Prophet, now ﷺ).
+14:22 index 192 "لقوله الله" (no تعالى); index 193 مزاق for مذاق; index 194 بيزاز for بيزار; index 197 مبعود where the Mathnawi has مطرود. 14:23 index 201 بقومه for بقوله.
+14:25 index 205 "لا ثمارها" for لاثمارها. 14:26 index 207 الكسوب (الكشوث, dodder, seems meant); index 213 "حق تعالى وتعالىتشبيه".
+14:27 index 218 جوجيس for جرجيس; 219 "رياض الموصل جبار" and فشدر; 221 صلوا for ضلوا; 228 لكل for لكن; 230 فقبض for فقيض; 232 السوطى for السيوطى; 245 المتنقط for المتيقظ.
+14:28 index 246 فحفظا for فقحطوا; 247 drops "بنو المغيرة" from the list of the two clans (the Urdu adds it in brackets). 14:31 index 259 prints the ayah with الذى for الذين; 264 "ام من قبل" for "اى من قبل".
+14:32-34 index 271 "ثمر او كان" for "ثمرا وكان"; 276 مصلا for مصر; 285 "ايسرّك الله انك مجنون" (stray الله); 287 نعتش for نعمتش (all noted in the Urdu where it matters).
+Wrong honorifics fixed on 2026-12-29: 201 "فانه تعالى لما ام", "فما صلاه تعالى لنفسه"; 229 "وكان تعالى اذا فرغ"; 271 "وكان تعالى ياخذ"; 283 "بيعمبر ماست تعالى" (the Prophet, now ﷺ).
 Wrong honorifics fixed on 2026-12-28: 31 "بلوط تعالى" (now عليه السلام); 32 "ولقد بعث تعالى"; 33 "انه تعالى انما بعث", "فهو تعالى مبعوث"; 54 "رسولنا تعالى مبعوثا", "دعوته تعالى فكان" (the Prophet, now ﷺ).
 
 # Honorifics
 
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
-15 in surah 14 (so far), 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+20 in surah 14 (so far), 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.

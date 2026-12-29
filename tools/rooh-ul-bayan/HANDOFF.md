@@ -2,8 +2,8 @@
 
 Work on branch `rooh-ul-bayan-baqarah`. Read `CLAUDE.md`, `PROGRESS.md`, `build.py` and `extract.py` first.
 
-State (2026-12-28): surahs 1 to 13 are translated on the branch, in full; Ibrahim (14) up to 14:21. The app (release build-12) has them up to 12:49.
-Next: Ibrahim 14:22 (index 190). `PROGRESS.md` has the details.
+State (2026-12-29): surahs 1 to 13 are translated on the branch, in full; Ibrahim (14) up to 14:34. The app (release build-12) has them up to 12:49.
+Next: Ibrahim 14:35 (index 290). `PROGRESS.md` has the details.
 
 ## How to do a surah
 
