@@ -205,5 +205,7 @@ mark.cl{background:color-mix(in srgb,var(--mark) 45%,transparent);border-radius:
 .cx .ps{display:block;text-align:right;margin-top:4px}
 .ca{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px;padding:0 8px 4px}
 .ca button{min-height:44px;padding:0 10px;color:var(--act);font-weight:600}
-.tags{flex:1 1 120px;display:flex;flex-wrap:wrap;gap:6px;padding:4px 6px}
+.tags{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px;padding:4px 6px}
 .tags i{font-style:normal;font-size:.85rem;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--soft);overflow-wrap:anywhere}
+.ca .del{color:#b3261e}html[data-theme=dark] .ca .del{color:#ff9d94}
+#undo{margin:-11px -18px -11px 8px;min-height:46px;padding:0 18px;color:#f6cf63;font-weight:700}

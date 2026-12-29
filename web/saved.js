@@ -92,7 +92,7 @@ document.addEventListener('selectionchange',()=>{
   if(b&&page&&s.rangeCount&&!s.isCollapsed&&s.getRangeAt(0).intersectsNode(b)){clearTimeout(hideT);picked=s.getRangeAt(0).cloneRange();pickBar.hidden=false}
   else if(!pickBar.hidden){clearTimeout(hideT);hideT=setTimeout(hidePick,450)} // on the phone a tap on the button clears the choice first
 });
-const leavePage=()=>{hidePick();savedRefresh=null;page=null}; // called by route()
+const leavePage=()=>{hidePick();if($('#undo'))$('#toast').hidden=true;savedRefresh=null;page=null}; // called by route()
 function wireParts(s,a,x,secs,clipId){ // called when a tafsir is on the screen
   page={x,k:s+':'+a}; let gone=false;
   for(const c of getClips())if(clipIn(c,x,secs)&&!paint(c)&&c.id===clipId)gone=true;
@@ -111,13 +111,22 @@ const many=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 function itemsHtml(col){
   const ms=getMarks().filter(([s,a])=>!col||(getMc()[s+':'+a]||[]).includes(col)), cs=getClips().filter(c=>!col||c.c.includes(col));
   const tags=ids=>{const h=colNames(ids.filter(i=>i!==col));return h?`<span class="tags">${h}</span>`:''};
-  return (ms.length?`<h2 class="sh">Ayahs (${ms.length})</h2>`+ms.map(([s,a])=>`<div class="card"><button class="tx" data-h="#/a/${s}/${a}"><b>${sName(s)[1]} ${s}:${a}</b><span class="ar">${ayText(s,a)}</span></button><div class="ca">${tags(itemCols({s,a}))}<button data-e="${s}:${a}">Collections</button></div></div>`).join(''):'')+
-    (cs.length?`<h2 class="sh">Parts of the tafsir (${cs.length})</h2>`+cs.map(c=>`<div class="card"><button class="tx" data-h="#/a/${c.k.replace(':','/')}/${c.sec}/c${c.id}"><b>${refName(c.k)} <span class="ps">${esc(c.src)}</span></b><span class="cx">${c.x.split(/\n+/).map(t=>`<span class="${pc(t)}">${rich(qs(t))}</span>`).join('')}</span></button><div class="ca">${tags(c.c)}<button data-all hidden>Show all</button><button data-cp="${c.id}">Copy</button><button data-ec="${c.id}">Collections</button></div></div>`).join(''):'');
+  return (ms.length?`<h2 class="sh">Ayahs (${ms.length})</h2>`+ms.map(([s,a])=>`<div class="card"><button class="tx" data-h="#/a/${s}/${a}"><b>${sName(s)[1]} ${s}:${a}</b><span class="ar">${ayText(s,a)}</span></button><div class="ca">${tags(itemCols({s,a}))}<button data-e="${s}:${a}">Collections</button><button class="del" data-d="${s}:${a}">Delete</button></div></div>`).join(''):'')+
+    (cs.length?`<h2 class="sh">Parts of the tafsir (${cs.length})</h2>`+cs.map(c=>`<div class="card"><button class="tx" data-h="#/a/${c.k.replace(':','/')}/${c.sec}/c${c.id}"><b>${refName(c.k)} <span class="ps">${esc(c.src)}</span></b><span class="cx">${c.x.split(/\n+/).map(t=>`<span class="${pc(t)}">${rich(qs(t))}</span>`).join('')}</span></button><div class="ca">${tags(c.c)}<button data-all hidden>Show all</button><button data-cp="${c.id}">Copy</button><button data-ec="${c.id}">Collections</button><button class="del" data-dc="${c.id}">Delete</button></div></div>`).join(''):'');
+}
+function deleteItem(it){ // from the lists: deleted at once, and Undo puts it back in the same place with its collections
+  const key=it.clip?'clips':'marks',l=store.get(key,[]),i=l.findIndex(z=>it.clip?z.id===it.clip:z[0]===it.s&&z[1]===it.a); if(i<0)return;
+  const old=l[i],cols=itemCols(it); removeItem(it); if(savedRefresh)savedRefresh();
+  toast('Deleted'); const e=$('#toast'),b=document.createElement('button'); b.id='undo'; b.textContent='Undo'; e.append(b);
+  clearTimeout(toast.t); toast.t=setTimeout(()=>e.hidden=true,6000);
+  b.onclick=()=>{const n=store.get(key,[]);n.splice(i,0,old);store.set(key,n);if(!it.clip)setItemCols(it,cols);clearTimeout(toast.t);e.hidden=true;if(savedRefresh)savedRefresh()};
 }
 function wireItems(R){
   R.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{delete scrolls[b.dataset.h];go(b.dataset.h)});
   R.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{const[s,a]=b.dataset.e.split(':').map(Number);saveSheet({s,a})});
   R.querySelectorAll('[data-ec]').forEach(b=>b.onclick=()=>saveSheet({clip:b.dataset.ec}));
+  R.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const[s,a]=b.dataset.d.split(':').map(Number);deleteItem({s,a})});
+  R.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>deleteItem({clip:b.dataset.dc}));
   R.querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>{const c=getClips().find(z=>z.id===b.dataset.cp);copy(`${c.x}\n\n(${c.src}, ${refName(c.k)})`)});
   R.querySelectorAll('[data-all]').forEach(b=>{const t=b.closest('.card').querySelector('.cx');b.hidden=t.scrollHeight<=t.clientHeight+4;b.onclick=()=>{b.textContent=t.classList.toggle('open')?'Show less':'Show all'}});
 }
