@@ -186,6 +186,7 @@ Wrong honorifics fixed on 2026-12-28 (third run): 492 "بابراهيم/بموس
 | 2026-12-28 23:45 (scheduled) | 14:8 to 14:21 (index 86 to 189) | 5,213 | 9,187 of 21,304. Next: 14:22, index 190 |
 | 2026-12-29 05:44 (scheduled) | 14:22 to 14:34 (index 190 to 289) | 5,644 | 14,831 of 21,304. Next: 14:35, index 290 |
 | 2026-12-29 10:44 (scheduled) | 14:35 to 14:46 (index 290 to 423) | 4,845 | 19,676 of 21,304. Next: 14:47, index 424 |
+| 2026-12-29 15:49 (scheduled) | 14:47 to 14:52 (index 424 to 458) | 1,629 | Complete, all 50 ayah parts |
 
 Source oddities, kept as printed: index 1 السللوك for السلوك; index 5 الحنجدى (index 16 has الخجندى) and المكتوبة where المكتومة (hidden) seems meant; index 7 جسم for چشم in the Persian;
 index 9 "لى نور" for "الى نور" and "اله تعالى" for "الله تعالى"; index 11 "فى تقتضى" where "فلا تقتضى" is meant (the Urdu says so);
@@ -208,12 +209,28 @@ Wrong honorifics fixed on 2026-12-28 (second run): 97 "جنابه تعالى"; 1
 14:35 index 290 "لوقوع الامن الا من فيه" (garbled); 292 تياعد for تباعد and an unclear "لا هى"; 293 واجبنا for واجنبنا. 14:37 index 311 اليلقع for البلقع; 321 "لى عبادك" for "الى عبادك"; 326 opens a Persian "[" that never closes.
 14:40 index 336 معدّ لا for معدلا and "وهو يخالف قوله" where "does not contradict" is meant (noted in the Urdu). 14:41 index 337 وهاذ for وهذا; 338 quotes ﴿فلما تيبن﴾ for تبين and الحالة for الخالة; 342 يكرم for يكره; 346 "اسفلى" and "لكيلا يحجبونى وعن رؤيتك".
 14:42 index 351 ولا تخزن for ولا تحزن. 14:43 index 358 "احمد بن حضرويه" (usually خضرويه); 371 "قال السعدى فى سره" (unclear). 14:44 index 377 "او" for "اى" after the Persian. 14:46 index 422 وجاوزنا for وجاوزوا (all noted in the Urdu where it matters).
+14:47 index 426 (Persian) has "جها نيزه" for چهار نيزه, an unclear "روز ستبق", and a missing verb after "بهوا"; 431 the Mathnawi line "ذلت نفسه"; 436 "لا تبدلان مرتين" though the passage then describes two changes (noted in the Urdu); 440 "شددنه شاد" for "شددته شدا";
+442 فيرحق for فيحرق; 447 اوراح for ارواح; 449 quotes ﴿ولينذورا به﴾ for ﴿ولينذروا به﴾; 450 "ما كانوا يعملون" where يعلمون seems meant, and a Persian "[" closed by "}"; 453 همست بست for همت پست; 454 الملوى for المولى (all noted in the Urdu where it matters).
 Wrong honorific fixed on 2026-12-29 (second run): 337 "قبل تبين الامر له تعالى" (Ibrahim, now عليه السلام).
 Wrong honorifics fixed on 2026-12-29: 201 "فانه تعالى لما ام", "فما صلاه تعالى لنفسه"; 229 "وكان تعالى اذا فرغ"; 271 "وكان تعالى ياخذ"; 283 "بيعمبر ماست تعالى" (the Prophet, now ﷺ).
 Wrong honorifics fixed on 2026-12-28: 31 "بلوط تعالى" (now عليه السلام); 32 "ولقد بعث تعالى"; 33 "انه تعالى انما بعث", "فهو تعالى مبعوث"; 54 "رسولنا تعالى مبعوثا", "دعوته تعالى فكان" (the Prophet, now ﷺ).
 
+# Al-Hijr (surah 15)
+
+`015-arabic.json` made by `extract.py` from `roohalbayan_015.xml` (564 paragraphs, 25,443 words; source 25,022), then `fix_honorifics.py` (1 corrected so far).
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-29 15:49 (scheduled) | 15:1 to 15:13 (index 0 to 76) | 3,334 | 3,334 of 25,443. Next: 15:14, index 77 |
+
+Source oddities, kept as printed: index 1 "وما ابا من المتكلفين" for "وما انا"; 5 to 7 split the ayah quotes with stray { and }}; 21 "لا تتضى" for "لا تقتضى"; 25 "جعل مقدر" where اجل seems meant;
+32 "شفتى" (lips) where the eyelids are meant; 36 اولالياء and "ائرة العشق" for دائرة; 42 "وهر مركبة" for "وهى"; 43 "بعد ذراريهم" for بعض; 45 "لانها بين اسمين" (a negation seems missing) and "الى انكروه" for الذى;
+57 "ابن داود" (usually ابو داود); 60 "ابى يوما تعالى": the source has an honorific mark here, which the script made تعالى; it reads as "come!" and was kept; 62 "سيف الذين" for الدين, "ونو عينى" for "ونور عينى", and the Sayf al-Din quote sits inside the Farazdaq story;
+74 "وزتفكر" for "ولا تفكر" (all noted in the Urdu where it matters).
+Wrong honorific fixed on 2026-12-29: 3 "حضرت رسول تعالى" (Persian; the Prophet, now ﷺ).
+
 # Honorifics
 
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
-21 in surah 14 (so far), 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+1 in surah 15 (so far), 21 in surah 14, 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.
