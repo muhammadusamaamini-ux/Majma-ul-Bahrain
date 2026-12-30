@@ -2,8 +2,8 @@
 
 Work on branch `rooh-ul-bayan-baqarah`. Read `CLAUDE.md`, `PROGRESS.md`, `build.py` and `extract.py` first.
 
-State (2026-12-30): surahs 1 to 14 are translated on the branch, in full; Al-Hijr (15) up to 15:40. The app (newest release) has them up to 12:49.
-Next: Al-Hijr 15:41 (index 288). `PROGRESS.md` has the details.
+State (2026-12-30): surahs 1 to 14 are translated on the branch, in full; Al-Hijr (15) up to 15:74. The app (newest release) has them up to 12:49.
+Next: Al-Hijr 15:75 (index 422). `PROGRESS.md` has the details.
 
 ## How to do a surah
 
