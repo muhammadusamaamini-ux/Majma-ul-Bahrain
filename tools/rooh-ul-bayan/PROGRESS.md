@@ -251,8 +251,22 @@ Wrong honorifics fixed on 2026-12-30: 190 "والساجدين لآدم تعال�
 Wrong honorifics fixed on 2026-12-29 (second run): 96 "فاذا كان قرينه تعالى"; 97 "انما يستعيذ تعالى", "من وسوسته تعالى", "من نوره تعالى", "انه تعالى لا يعمل"; 103 "وقد ابطله تعالى بقوله" (the hadith "لا غول") (the Prophet, now ﷺ).
 Wrong honorific fixed on 2026-12-29: 3 "حضرت رسول تعالى" (Persian; the Prophet, now ﷺ).
 
+# An-Nahl (surah 16)
+
+`016-arabic.json` made by `extract.py` from `roohalbayan_016.xml` (772 paragraphs, 45,817 words; source 45,059), then `fix_honorifics.py` (14 corrected).
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2026-12-30 23:48 (scheduled) | 16:1 to 16:8 (index 0 to 69) | 4,963 | 4,963 of 45,817. Next: 16:9-11, index 70 |
+
+Source oddities, kept as printed: index 1 quotes ﴿فلا تسعجلوه﴾ for تستعجلوه, and stray { } [ ] around the ayah words; 8 "ويبر خفيات" (ويبصر seems meant); 11 "وهو بشيع" (شنيع); 12 "ابن ابى حيثمة" for خيثمة, "عنه قوله تعالى" for "عند"; 13 "خالج بن سنان" for خالد;
+14 quotes the ayah as ﴿على ما يشاء﴾ (the ayah has "من", as index 19 quotes it), "كن نيست" for "كه نيست", "سعدى المتفى" for المفتى; 17 "اقصى كمالات القوة العلمية" twice (the second seems meant as العملية), وكفاء الحوادي; 19 بتبجل for بتجلى;
+24 "لا بالباطل والبعث" for والعبث; 28 "شرعة نسيانهم" for سرعة; 29 "اى بن خلف" for ابى, and the Persian gloss sits inside ﴿ ﴾; 31 "يعد ان خلقوا" for بعد; 35 quotes ﴿فيها دف﴾ without the hamza; 50 "محمد بن الحسين بن على" for الباقر (he is محمد بن على بن الحسين);
+53 "اصلب ونقل" (واثقل?); 54 "الكسب ... بكسب الماء" for السكب; 55 الورود for الورد; 60 "ركبهم بنى" for نبى, النى for النبى; 63 الظم for الظلم (all noted in the Urdu where it matters).
+Wrong honorifics fixed on 2026-12-30: 1 and 8 the ayah word سبحانه (the blank stood for it; the script wrote تعالى); 11 "ونبوته تعالى", 33 "فضلاته تعالى", 34 "خصائصه تعالى", 50 "انه تعالى ملك", 51 "انه تعالى ضحى", 52 "له تعالى" (twice), 54 "له تعالى سبعة", 58 "له تعالى بغال", 59 "له تعالى من الحمر", 60 "وجده تعالى" (the Prophet, now ﷺ); 54 "عند قوله ﷺ" before a Quran verse (now تعالى).
+
 # Honorifics
 
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
-25 in surah 15, 21 in surah 14, 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+14 in surah 16 (so far), 25 in surah 15, 21 in surah 14, 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.
