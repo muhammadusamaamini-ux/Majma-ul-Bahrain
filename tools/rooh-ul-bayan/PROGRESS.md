@@ -266,6 +266,7 @@ Wrong honorific fixed on 2026-12-29: 3 "حضرت رسول تعالى" (Persian; 
 | 2026-12-31 15:44 (scheduled) | 16:81 to 16:96 (index 476 to 582) | 5,039 | 34,085 of 45,817. Next: 16:97, index 583 |
 | 2026-12-31 17:18 (scheduled, ~1,000-word batch) | 16:97 to 16:99 (index 583 to 590) | 830 | 34,915 of 45,817. Next: 16:100, index 591 |
 | 2026-12-31 18:18 (scheduled, ~1,000-word batch) | 16:100 to 16:101 (index 591 to 604) | 1,072 | 35,987 of 45,817. Next: 16:102, index 605 |
+| 2026-12-31 19:18 (scheduled, ~1,000-word batch) | 16:102 to 16:105 (index 605 to 624) | 1,155 | 37,142 of 45,817. Next: 16:106, index 625 |
 
 Source oddities, kept as printed: index 1 quotes ﴿فلا تسعجلوه﴾ for تستعجلوه, and stray { } [ ] around the ayah words; 8 "ويبر خفيات" (ويبصر seems meant); 11 "وهو بشيع" (شنيع); 12 "ابن ابى حيثمة" for خيثمة, "عنه قوله تعالى" for "عند"; 13 "خالج بن سنان" for خالد;
 14 quotes the ayah as ﴿على ما يشاء﴾ (the ayah has "من", as index 19 quotes it), "كن نيست" for "كه نيست", "سعدى المتفى" for المفتى; 17 "اقصى كمالات القوة العلمية" twice (the second seems meant as العملية), وكفاء الحوادي; 19 بتبجل for بتجلى;
@@ -292,6 +293,8 @@ Wrong honorifics fixed on 2026-12-31 15:44: 515 "ولوط تعالى" (now عل�
 16:62-63 index 328 "حقال", "لنيته" for لنفيه; 329 "افطرته" for افرطته, "خلقته" for خلفته, "نصر فنسه". 16:64-65 index 331 "يتصر", "مالك بم دينار". 16:66 index 343 "لو الدم", "الفرت", "ايى هسل"; 344 كشرها; 347 "اللذيثن", "الخبية".
 16:67 index 355 "{ان فى ذلك)" mixed brackets, التأمر for التأمل; 359 and 360 one sentence split ("انتهى / مافى التأويلات"). 16:68-69 index 367 "تبينه" for تبنيه; 377 المشاهبة, "لا ميره"; 379 "أترجع الى اهل" (garbled); 382 "وقوبهم" in the ayah quote for وقلوبهم, "فما فى الصدور" for لما;
 388 ends mid-sentence ("ومنهم من يجعل امره"); 390 الحيونات.
+16:102 index 609 دانشمدند for دانشمند. 16:105 index 620 "المنبئ عنه مما" (معا seems meant); 621 "قاللا" (قال لا run together); 624 "ان اقر بجنته" (بجنونه seems meant).
+Wrong honorific fixed on 2026-12-31 (19:18 run): 617 "بحضرت بيغمبر تعالى" in a Persian gloss (the Prophet, now ﷺ).
 Wrong honorifics fixed on 2026-12-31 (third run): 310 the ayah word سبحانه (the script wrote تعالى); 375 "وكان تعالى يحب الحلواء" (the Prophet, now ﷺ).
 Wrong honorifics fixed on 2026-12-31: 84 "زاده تعالى" (the Prophet's provision in Hira), 90 "اشار تعالى بقوله" before a hadith (the Prophet, now ﷺ); 125 "ادريس النبى ﷺ" (now عليه السلام).
 Wrong honorifics fixed on 2026-12-30: 1 and 8 the ayah word سبحانه (the blank stood for it; the script wrote تعالى); 11 "ونبوته تعالى", 33 "فضلاته تعالى", 34 "خصائصه تعالى", 50 "انه تعالى ملك", 51 "انه تعالى ضحى", 52 "له تعالى" (twice), 54 "له تعالى سبعة", 58 "له تعالى بغال", 59 "له تعالى من الحمر", 60 "وجده تعالى" (the Prophet, now ﷺ); 54 "عند قوله ﷺ" before a Quran verse (now تعالى).
@@ -299,5 +302,5 @@ Wrong honorifics fixed on 2026-12-30: 1 and 8 the ayah word سبحانه (the bl
 # Honorifics
 
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
-23 in surah 16 (so far), 25 in surah 15, 21 in surah 14, 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
+24 in surah 16 (so far), 25 in surah 15, 21 in surah 14, 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.
