@@ -325,3 +325,15 @@ Wrong honorifics fixed on 2026-12-30: 1 and 8 the ayah word سبحانه (the bl
 `extract.py` guesses the honorifics (the source has only blanks). `honorifics-fix.json` + `fix_honorifics.py` correct the wrong ones:
 24 in surah 16 (so far), 25 in surah 15, 21 in surah 14, 36 in surah 13, 51 in surah 12, 61 in surah 11, 54 in surah 10 and 327 in surahs 1 to 9 (the paragraphs filled on 2026-12-23).
 Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wrong (the Urdu has more ﷺ or علیہ السلام than the Arabic); each needs a look.
+
+# Al-Isra (surah 17)
+
+`017-arabic.json` made by `extract.py` from `roohalbayan_017_01.xml` (906 paragraphs, 49,147 words; source 48,294) and `roohalbayan_017_02.xml` (75 paragraphs, 2,935 words; source 2,877), joined in order: 981 paragraphs, 52,082 words, 108 ayah parts. Then `fix_honorifics.py`.
+17:1 alone is 13,563 words (index 0 to 229, the story of the Mi'raj). It is translated over several ~1,000-word runs, by paragraph; build.py shows it in the app only when all its paragraphs have Urdu.
+
+| Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2027-01-01 04:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 0 to 20) | 1,030 | 1,030 of 52,082. Next: 17:1 continued, index 21 |
+
+17:1 index 0 "فناب منابة" for منابه; 3 Persian "محما ست" for محمد است; 4 "نبوة والوهة" (بنوة, sonship, seems meant; the Urdu says so), "مناقصا" for مناقضا; 9 "صلىالله"; 11 "لا يكن الا ليلا" for يكون; 14 Persian "اشك بشنم" for شبنم; 19 "لا بدمن"; 20 "ورآه" for وراءه, "الا بعد" for الابعد.
+Wrong honorifics fixed on 2027-01-01 04:18: 2 "دون نزوله تعالى"; 3 Persian "كه محما ست تعالى"; 6 "ان معراجه تعالى" and "على انه تعالى عرج"; 11 "قالوا انه تعالى ولد" (the Prophet, now ﷺ).

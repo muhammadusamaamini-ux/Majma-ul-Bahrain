@@ -2,7 +2,7 @@
 
 Work on branch `rooh-ul-bayan-baqarah`. Read `CLAUDE.md`, `PROGRESS.md`, `build.py` and `extract.py` first.
 
-State (2027-01-01 03:18): surahs 1 to 16 are translated on the branch, in full; next is Al-Isra (17), not yet extracted.
+State (2027-01-01 04:18): surahs 1 to 16 are translated on the branch, in full; Al-Isra (17) is extracted and in progress (17:1, 13,563 words, is being done over several runs; next index 21).
 The app (newest release) has them up to 12:49. `PROGRESS.md` has the details.
 
 ## How to do a surah
