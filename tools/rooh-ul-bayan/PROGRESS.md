@@ -271,6 +271,7 @@ Wrong honorific fixed on 2026-12-29: 3 "حضرت رسول تعالى" (Persian; 
 | 2026-12-31 21:18 (scheduled, ~1,000-word batch) | 16:110 to 16:111 (index 641 to 657) | 1,093 | 39,084 of 45,817. Next: 16:112-113, index 658 |
 | 2026-12-31 22:18 (scheduled, ~1,000-word batch) | 16:112-113 to 16:114 (index 658 to 671) | 949 | 40,033 of 45,817. Next: 16:115, index 672 |
 | 2026-12-31 23:18 (scheduled, ~1,000-word batch) | 16:115 to 16:117 (index 672 to 692) | 920 | 40,953 of 45,817. Next: 16:118, index 693 |
+| 2027-01-01 00:18 (scheduled, ~1,000-word batch) | 16:118 to 16:121-122 (index 693 to 711) | 927 | 41,880 of 45,817. Next: 16:123, index 712 |
 
 Source oddities, kept as printed: index 1 quotes ﴿فلا تسعجلوه﴾ for تستعجلوه, and stray { } [ ] around the ayah words; 8 "ويبر خفيات" (ويبصر seems meant); 11 "وهو بشيع" (شنيع); 12 "ابن ابى حيثمة" for خيثمة, "عنه قوله تعالى" for "عند"; 13 "خالج بن سنان" for خالد;
 14 quotes the ayah as ﴿على ما يشاء﴾ (the ayah has "من", as index 19 quotes it), "كن نيست" for "كه نيست", "سعدى المتفى" for المفتى; 17 "اقصى كمالات القوة العلمية" twice (the second seems meant as العملية), وكفاء الحوادي; 19 بتبجل for بتجلى;
@@ -298,6 +299,8 @@ Wrong honorifics fixed on 2026-12-31 15:44: 515 "ولوط تعالى" (now عل�
 16:67 index 355 "{ان فى ذلك)" mixed brackets, التأمر for التأمل; 359 and 360 one sentence split ("انتهى / مافى التأويلات"). 16:68-69 index 367 "تبينه" for تبنيه; 377 المشاهبة, "لا ميره"; 379 "أترجع الى اهل" (garbled); 382 "وقوبهم" in the ayah quote for وقلوبهم, "فما فى الصدور" for لما;
 388 ends mid-sentence ("ومنهم من يجعل امره"); 390 الحيونات.
 16:102 index 609 دانشمدند for دانشمند. 16:105 index 620 "المنبئ عنه مما" (معا seems meant); 621 "قاللا" (قال لا run together); 624 "ان اقر بجنته" (بجنونه seems meant).
+16:118 index 693 "بهتو او لم يجرأوا" (بهتوا ولم). 16:119 index 696 "وان كان يعمل" (يعلم seems meant), "متعلقة بالخير" for بالخبر; 697 "يثبت على طاعته" (يثيب?; translated as printed); 701 Persian "بيخ عرمت" for عمرت; 703 "لا اله اله الله" for "الا الله". 16:120 index 707 "يقصودنه", "اذا السادات" for اذ. 16:121-122 index 711 the ayah words "وآتيناه فى الدنيا حسنة" stand without ﴿ ﴾, "غاية الكامل" for الكمال.
+Wrong honorifics fixed on 2027-01-01 00:18: 707 "وهو تعالى رئيس اهل التوحيد" (Ibrahim; now عليه السلام); 711 "حضرة الرسالة تعالى" (now ﷺ).
 16:106 index 625 "كابن حنطل" (ابن خطل is usual); 626 "المستنثى" for المستثنى; 627 "يسمح عينيه" for يمسح, "فعدلهم" for "فعد لهم", "عى جواز", "كا فعله". 16:107-108 index 628 mixed brackets "{دوست داشتند ...]", "اعظم من الغفلة" (a word like "اذ لا غفلة" seems missing). 16:109 index 629 "اذا ضيعوا" for اذ; 630 Persian "يمنو" for مينو; 636 "ولا حجاب" (لولا seems meant); 637 "آفنتست" for آفتست.
 16:115 index 674 "حباة" for حياة; 676 Persian "ر جهان" (the د of در is missing); 679 "لالله" for "لا لله", "واضطراه" for واضطره; 680 "الضوررة"; 681 "البرغير" run together; 682 "المراجعة الى المجالس" (unclear, kept); 683 Persian "دردخون" (درد خود seems meant); 687 "وجوبا آخر" for وجواب. 16:116 index 689 "حوشى" for حواشى, "لا حكم عليه عقد" (word order); 691 "الناقد بلغنا" for "انا قد". 16:117 index 692 "لا يكتنه كنههم" (كنهه seems meant).
 Wrong honorifics fixed on 2026-12-31 23:18: 672 twice "انه تعالى نهى" (the Prophet forbidding; now ﷺ).
