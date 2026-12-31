@@ -4,6 +4,7 @@
 |---|---|---|---|
 | 2026-12-29 (chat, setup) | 1:1 to 1:7 | 207 | 207 of 186,103. Next: 2:1 |
 | 2026-12-30 10:42 | 2:1 to 2:103 | 5,061 | 5,268 of 186,103. Next: 2:104 |
+| 2026-12-31 10:42 | 2:104 to 2:195 | 5,128 | 10,396 of 186,103. Next: 2:196 |
 
 ## Source oddities, kept as printed
 
@@ -16,3 +17,6 @@
 - 2:98 the words on the readings of `ميكال` are out of order (`بهمز وياء ميكائل وفي أخرى بلا ياء`); translated as printed.
 - References in square brackets are printed reversed, ayah then surah: 2:29 `[12: 41]` is 41:12, 2:37 `[23: 7]` is 7:23. Kept as printed.
 - Missing spaces: 2:26 `قالالله`, 2:34 `اسجدوالأدم`, 2:45 `الرياسةأمروا`, 2:70 `إليهافي`, 2:73 `اللهالموتىويريكم`, 2:102 `السحروقيل`.
+- 2:130 `الشئدرجات` for `الدرجات`; 2:158 the other reading is printed `من تطوع` for `يطوع`, and `عَلَيْهِ` (a word of the ayah) stands outside the quote; 2:173 `أَنَّ الله` for `إِنَّ الله`; 2:182 the other reading is printed `[موصّى]` for `[موصٍّ]`; 2:184 `مِسْكِنٍ` for `مِسْكِينٍ`; 2:187 `إلىليل` for `إلى اليل`. The Urdu follows the correct words.
+- 2:173 `كما في ﴿وَلَحْمَ الخنزير﴾`: the word `الأنعام` after `كما في` is missing; the Urdu has it in brackets.
+- Missing spaces: 2:106 `فلانَزِلَ`, 2:145 `لايتبعون`, and `ـ (` joined to the word before it in 2:121, 2:126, 2:135, 2:165, 2:180, 2:184.
