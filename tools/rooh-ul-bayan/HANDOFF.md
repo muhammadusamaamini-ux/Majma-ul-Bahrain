@@ -2,8 +2,8 @@
 
 Work on branch `rooh-ul-bayan-baqarah`. Read `CLAUDE.md`, `PROGRESS.md`, `build.py` and `extract.py` first.
 
-State (2026-12-31 22:18): surahs 1 to 15 are translated on the branch, in full; An-Nahl (16) is extracted and done to 16:114; next 16:115.
-The app (newest release) has them up to 12:49. Next: 16:110 (index 641). `PROGRESS.md` has the details.
+State (2026-12-31 23:18): surahs 1 to 15 are translated on the branch, in full; An-Nahl (16) is extracted and done to 16:117; next 16:118 (index 693).
+The app (newest release) has them up to 12:49. `PROGRESS.md` has the details.
 
 ## How to do a surah
 
