@@ -178,7 +178,7 @@ Wrong honorifics fixed on 2026-12-28 (third run): 492 "بابراهيم/بموس
 
 # Ibrahim (surah 14)
 
-`014-arabic.json` made by `extract.py` from `roohalbayan_014.xml` (459 paragraphs, 21,304 words; source 20,969), then `fix_honorifics.py` (23 corrected so far).
+`014-arabic.json` made by `extract.py` from `roohalbayan_014.xml` (459 paragraphs, 21,304 words; source 20,969), then `fix_honorifics.py` (29 corrected).
 
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
@@ -253,7 +253,7 @@ Wrong honorific fixed on 2026-12-29: 3 "حضرت رسول تعالى" (Persian; 
 
 # An-Nahl (surah 16)
 
-`016-arabic.json` made by `extract.py` from `roohalbayan_016.xml` (772 paragraphs, 45,817 words; source 45,059), then `fix_honorifics.py` (23 corrected so far).
+`016-arabic.json` made by `extract.py` from `roohalbayan_016.xml` (772 paragraphs, 45,817 words; source 45,059), then `fix_honorifics.py` (29 corrected).
 
 | Run (Pakistan time) | Ayahs done | Arabic words this run | Total done |
 |---|---|---|---|
@@ -274,6 +274,7 @@ Wrong honorific fixed on 2026-12-29: 3 "حضرت رسول تعالى" (Persian; 
 | 2027-01-01 00:18 (scheduled, ~1,000-word batch) | 16:118 to 16:121-122 (index 693 to 711) | 927 | 41,880 of 45,817. Next: 16:123, index 712 |
 | 2027-01-01 01:18 (scheduled, ~1,000-word batch) | 16:123 to 16:124 (index 712 to 728) | 1,078 | 42,958 of 45,817. Next: 16:125, index 729 |
 | 2027-01-01 02:18 (scheduled, ~1,000-word batch) | 16:125 (index 729 to 753) | 1,128 | 44,086 of 45,817. Next: 16:126-127, index 754 |
+| 2027-01-01 03:18 (scheduled, ~1,000-word batch) | 16:126-127 to 16:128 (index 754 to 771) | 1,220 | Complete, all 116 ayah parts (45,817 words). Next: Al-Isra (17), to be extracted |
 
 Source oddities, kept as printed: index 1 quotes ﴿فلا تسعجلوه﴾ for تستعجلوه, and stray { } [ ] around the ayah words; 8 "ويبر خفيات" (ويبصر seems meant); 11 "وهو بشيع" (شنيع); 12 "ابن ابى حيثمة" for خيثمة, "عنه قوله تعالى" for "عند"; 13 "خالج بن سنان" for خالد;
 14 quotes the ayah as ﴿على ما يشاء﴾ (the ayah has "من", as index 19 quotes it), "كن نيست" for "كه نيست", "سعدى المتفى" for المفتى; 17 "اقصى كمالات القوة العلمية" twice (the second seems meant as العملية), وكفاء الحوادي; 19 بتبجل for بتجلى;
@@ -284,6 +285,8 @@ Source oddities, kept as printed: index 1 quotes ﴿فلا تسعجلوه﴾ for
 16:16 index 124 "النعس" for النعش; 125 "ثم كفروا" for "ثم كفوا"; 133 and 134 the closing }} of a quote stands alone as index 134. 16:17 index 135 quotes ﴿ومنه من يمشى﴾ for ومنهم, "اللعقلاء", "يا هل مكة". 16:18 index 139 "القب" for القلب.
 16:20 index 150 "شنأهم" for شأنهم. 16:22 index 154 "وهم قول" for "وهم قوم". 16:23 index 156 "الجبال المتكبر" for الجبار. 16:24 index 164 "عن السعدى" (السدى is usual), "وباطيلهم" for واباطيلهم. 16:25 index 166 "على يوم القيامة" for الى; 171 "احدورر" for "احد وزر".
 16:48-49 index 282 الجسام for الاجسام; 284 الثابة, الملخوقات, الشمش; 285 "بقول الفقير" for يقول, "عظيما" for تعظيما. 16:50 index 293 "وفه" for وفيه. 16:53 index 298 تتضعرون for تتضرعون.
+Wrong honorifics fixed on 2027-01-01 03:18: 755 "ثم دعا تعالى ببردته", 757 "وقال له تعالى هل" and "انه تعالى كرهه", 758 "فكفر تعالى عن يمينه", 761 "ثم امر به تعالى صريحا" and "وصبره تعالى" (all the Prophet; now ﷺ).
+16:126-127 index 754 "معابة" for معاقبة; 755 "هذا الآية", "وقال المؤمنين" for المؤمنون; 759 "تحرير المثلة" for تحريم; 760 "ليؤديه" for ليؤدبه; 762 "يسجع عليه" for يشجع. 16:128 index 767 "مشاد الدينورى" for ممشاد; 769 "المركه" for المكره.
 Wrong honorific fixed on 2026-12-31 (second run): 192 "ان نوحا تعالى" (now عليه السلام).
 16:54-55 index 300 الآلة for الآلهة; 301 "يقاوت" for ياقوت; 306 "من الكفار" for الكفران. 16:56 index 307 ويعقتدون. 16:57-58 index 310 "الاولا" for الاولاد. 16:60 index 315 "غير المجالس" (المجانس seems meant); 318 "سعبة بن علمة". 16:61 index 324 "ويتناسوا" (ويتناسلوا?).
 16:70 index 398 "طور الفضولية" for الطفولية (and "seven stages" lists six); 399 الانحاط; 403 quotes ﴿لكيلا لا يعلم﴾ (extra لا). 16:71 index 411 "ممالكيهم" for مماليكهم; 413 "مذوما" for مذموما; 414 "يعطمنى" for يطعمنى; 415 "بيش وثن" (شمن is usual).
