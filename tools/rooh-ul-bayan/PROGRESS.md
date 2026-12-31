@@ -269,6 +269,7 @@ Wrong honorific fixed on 2026-12-29: 3 "حضرت رسول تعالى" (Persian; 
 | 2026-12-31 19:18 (scheduled, ~1,000-word batch) | 16:102 to 16:105 (index 605 to 624) | 1,155 | 37,142 of 45,817. Next: 16:106, index 625 |
 | 2026-12-31 20:18 (scheduled, ~1,000-word batch) | 16:106 to 16:109 (index 625 to 640) | 849 | 37,991 of 45,817. Next: 16:110, index 641 |
 | 2026-12-31 21:18 (scheduled, ~1,000-word batch) | 16:110 to 16:111 (index 641 to 657) | 1,093 | 39,084 of 45,817. Next: 16:112-113, index 658 |
+| 2026-12-31 22:18 (scheduled, ~1,000-word batch) | 16:112-113 to 16:114 (index 658 to 671) | 949 | 40,033 of 45,817. Next: 16:115, index 672 |
 
 Source oddities, kept as printed: index 1 quotes ﴿فلا تسعجلوه﴾ for تستعجلوه, and stray { } [ ] around the ayah words; 8 "ويبر خفيات" (ويبصر seems meant); 11 "وهو بشيع" (شنيع); 12 "ابن ابى حيثمة" for خيثمة, "عنه قوله تعالى" for "عند"; 13 "خالج بن سنان" for خالد;
 14 quotes the ayah as ﴿على ما يشاء﴾ (the ayah has "من", as index 19 quotes it), "كن نيست" for "كه نيست", "سعدى المتفى" for المفتى; 17 "اقصى كمالات القوة العلمية" twice (the second seems meant as العملية), وكفاء الحوادي; 19 بتبجل for بتجلى;
@@ -299,6 +300,7 @@ Wrong honorifics fixed on 2026-12-31 15:44: 515 "ولوط تعالى" (now عل�
 16:106 index 625 "كابن حنطل" (ابن خطل is usual); 626 "المستنثى" for المستثنى; 627 "يسمح عينيه" for يمسح, "فعدلهم" for "فعد لهم", "عى جواز", "كا فعله". 16:107-108 index 628 mixed brackets "{دوست داشتند ...]", "اعظم من الغفلة" (a word like "اذ لا غفلة" seems missing). 16:109 index 629 "اذا ضيعوا" for اذ; 630 Persian "يمنو" for مينو; 636 "ولا حجاب" (لولا seems meant); 637 "آفنتست" for آفتست.
 Wrong honorific fixed on 2026-12-31 (19:18 run): 617 "بحضرت بيغمبر تعالى" in a Persian gloss (the Prophet, now ﷺ).
 16:110 index 641 quotes 29:1-2 as ﴿ألم احسب الناس﴾ (الم and أحسب run together); 642 "الفغور" for الغفور; 645 "فابتعله" for فابتلعه; 650 "وعفور" for وغفور, "تويحد", "افاعلهم" for افعالهم. 16:111 index 653 Persian "يا شود" (يار شود seems meant).
+16:112-113 index 660 "بهانعمة" (بها نعمة run together); 665 "جلعوا" for جعلوا; 666 "ولقد جاءهم رسول الله ﷺ بقوله ... ما اصابهم" (a verb such as فاصابهم seems missing); 667 "جميع مصلحة" for جمع. 16:114 index 671 "والفناء فى المعنى داخلة" for والفاء (translated as the fa).
 Wrong honorific fixed on 2026-12-31 (21:18 run): 656 "الا محمدا تعالى" (the Prophet, now ﷺ).
 Wrong honorifics fixed on 2026-12-31 (third run): 310 the ayah word سبحانه (the script wrote تعالى); 375 "وكان تعالى يحب الحلواء" (the Prophet, now ﷺ).
 Wrong honorifics fixed on 2026-12-31: 84 "زاده تعالى" (the Prophet's provision in Hira), 90 "اشار تعالى بقوله" before a hadith (the Prophet, now ﷺ); 125 "ادريس النبى ﷺ" (now عليه السلام).
