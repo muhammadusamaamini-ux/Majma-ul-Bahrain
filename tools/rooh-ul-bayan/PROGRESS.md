@@ -263,6 +263,7 @@ Wrong honorific fixed on 2026-12-29: 3 "حضرت رسول تعالى" (Persian; 
 | 2026-12-31 02:55 (same request) | 16:41 to 16:53 (index 245 to 298) | 3,159 | 18,582 of 45,817. Next: 16:54-55, index 299 |
 | 2026-12-31 03:00 (same request) | 16:54-55 to 16:68-69 (index 299 to 390) | 5,478 | 24,060 of 45,817. Next: 16:70, index 391 |
 | 2026-12-31 05:44 (scheduled) | 16:70 to 16:80 (index 391 to 475) | 4,986 | 29,046 of 45,817. Next: 16:81, index 476 |
+| 2026-12-31 15:44 (scheduled) | 16:81 to 16:96 (index 476 to 582) | 5,039 | 34,085 of 45,817. Next: 16:97, index 583 |
 
 Source oddities, kept as printed: index 1 quotes ﴿فلا تسعجلوه﴾ for تستعجلوه, and stray { } [ ] around the ayah words; 8 "ويبر خفيات" (ويبصر seems meant); 11 "وهو بشيع" (شنيع); 12 "ابن ابى حيثمة" for خيثمة, "عنه قوله تعالى" for "عند"; 13 "خالج بن سنان" for خالد;
 14 quotes the ayah as ﴿على ما يشاء﴾ (the ayah has "من", as index 19 quotes it), "كن نيست" for "كه نيست", "سعدى المتفى" for المفتى; 17 "اقصى كمالات القوة العلمية" twice (the second seems meant as العملية), وكفاء الحوادي; 19 بتبجل for بتجلى;
@@ -280,6 +281,9 @@ Wrong honorific fixed on 2026-12-31 (second run): 192 "ان نوحا تعالى"
 16:78 index 448 and 449 "حسن" for حس; 456 "لعلكم تشركون" for تشكرون. 16:79 index 459 "الريوش"; 461 "فتعلوا" for فتعلقوا, "عيله"; 464 Persian "سوى سبا" for سما; 466 "وعودا", "الا هواء"; 467 "وعد الله وعقابه" for وعيد, "يجنب" for بجنب, "الحياة" for الحياء.
 16:80 index 471 "فلا جوز"; 473 says "ويجوز الانتفاع بشحوم الميتة" right before the hadith that forbids it (kept as printed).
 Wrong honorific fixed on 2026-12-31 05:44: 440 "قال تعالى ما اعددت لها" (the Prophet speaking; now ﷺ).
+16:82-83 the key 16:82 covers index 496 (the words of 16:83) and 16:83 starts at 498 with the Ta'wilat quote. 16:86 index 508 is only the closing "}" of a quote; 516 starts with "}}" and has "غير مبنية" for مبينة.
+16:88 index 506 "صاحبوا" for صاحوا; 513 "حميتها", "المهم" for ألمهم; 514 "خمسة انها رمن صفر" for "انهار من", "تطيهر". 16:90 index 533 "من الماء" (المال seems meant), "لجلاله"; 543 "آخر الخبطة" for الخطبة. 16:92 index 560 "تبشبيه"; 561 "الملكية" (المكية?), "تآمرهن"; 562 Persian "يكستن", "وسن" (رسن). 16:93 index 568 "لقضبة الحكمة" for لقضية, "الاختبار" (الاختيار?); 569 "والمرآة" for والرياء, "القطعية"; 570 "وشتغل". 16:95 index 575 "ضعفه المسلمين". 16:96 index 577 "احدها", "الكمالت".
+Wrong honorifics fixed on 2026-12-31 15:44: 515 "ولوط تعالى" (now عليه السلام); 523 four times تعالى for the Prophet (لمن سأله, رأى عمر, اخفض, ارفع; now ﷺ); 543 "وكان تعالى يقرأ ق" (now ﷺ); 548 Persian "حضرت رسالت تعالى" (now ﷺ); 548 and 562 "حق تعالى وتعالى" (now حق سبحانه وتعالى, as at index 8).
 16:62-63 index 328 "حقال", "لنيته" for لنفيه; 329 "افطرته" for افرطته, "خلقته" for خلفته, "نصر فنسه". 16:64-65 index 331 "يتصر", "مالك بم دينار". 16:66 index 343 "لو الدم", "الفرت", "ايى هسل"; 344 كشرها; 347 "اللذيثن", "الخبية".
 16:67 index 355 "{ان فى ذلك)" mixed brackets, التأمر for التأمل; 359 and 360 one sentence split ("انتهى / مافى التأويلات"). 16:68-69 index 367 "تبينه" for تبنيه; 377 المشاهبة, "لا ميره"; 379 "أترجع الى اهل" (garbled); 382 "وقوبهم" in the ayah quote for وقلوبهم, "فما فى الصدور" for لما;
 388 ends mid-sentence ("ومنهم من يجعل امره"); 390 الحيونات.
