@@ -2,7 +2,7 @@
 
 Work on branch `rooh-ul-bayan-baqarah`. Read `CLAUDE.md`, `PROGRESS.md`, `build.py` and `extract.py` first.
 
-State (2027-01-01 21:04): surahs 1 to 17 are translated on the branch, in full; Al-Kahf (18) is extracted and translated from 18:1 to 18:104 (index 0 to 865 of 940); next is 18:105 (index 866).
+State (2027-01-01 21:26): surahs 1 to 18 are translated on the branch, in full; Maryam (19) is extracted and translated from 19:1 to 19:64 (index 0 to 321 of 462); next is 19:65 (index 322).
 The app (newest release) has them up to 12:49. `PROGRESS.md` has the details.
 
 ## How to do a surah
