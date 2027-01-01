@@ -456,8 +456,10 @@ Wrong honorifics fixed (30,000-word batch, Ta-Ha, 15 in all): 10, 33 (×2), 171,
 |---|---|---|---|
 | 2027-01-02 00:00 (run 1) | index 0 to 5 (53:1, part of 53:2) | 1,073 | 1,073 of 24,748; next index 6 |
 | 2027-01-02 01:09 (run 2) | index 6 to 11 (rest of 53:2, 53:3) | 1,027 | 2,100 of 24,748; next index 12 |
+| 2027-01-02 02:12 (run 3) | index 12 to 19 (53:4, 53:5, part of 53:6; index 19 alone is 1,254 words, not split) | 1,682 | 3,782 of 24,748; next index 20 |
 
 53:1-2 index 0 "غرنيين", "او آئلها ولامجموعها"; 1 Persian garbled in places ("بردرو", "بكى", "اضهار", "بداننكه"), "ولايكاد السابع منها" without يرى, "القوة" for لقوة; 2 "غديه", "شكيه"; 3 "وهويه"; 4 "وتقول" for وتقوّل, "بتناول" for لتناوله; 5 "الا على" for الاعلى, "فهيم" for فيهم.
 53:2-3 index 6 Persian "اكرد" for كرد, "دبر" for دير; 9 "سماها" for سماه; 10 "يقل" for يقال, "وقد قال" for وقيل, "تبعدون" for تعبدون, one clause garbled ("لان فى استمرار النطق عنه").
-Wrong honorifics fixed (An-Najm): 0, 1, 4 (×4), 6, 8 (the Prophet, now ﷺ); 10 (Dawud, now عليه السلام).
+53:4-6 index 12 "ابو زيد" for ابو يزيد; 13-17 Persian verses in old spelling, 13 seems to lack a word ("ازجه محفوظست ازخطا"); 18 "الكلام" for الكلاب; 19 "ليؤكدان" for ليؤكد ان, "ماوفى" joined, "قدره" for قدرة, "بجرى" for بمجرى, "تتمثل" for تمثل, "ليقلتوه" for ليقتلوه, "مجيئة" for مجيئه, "اكشف" for اكثف, two clauses garbled ("بل هيى الروح تتشكل بذلك الشكل وعليه على يصير", "غاية مافى الباب ان العامل عن طريق اقدار الله به").
+Wrong honorifics fixed (An-Najm): 0, 1, 4 (×4), 6, 8, 19 (×4) (the Prophet, now ﷺ); 10, 19 (Dawud, now عليه السلام).
 
