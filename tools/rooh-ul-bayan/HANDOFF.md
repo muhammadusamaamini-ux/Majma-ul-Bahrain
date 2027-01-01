@@ -2,7 +2,7 @@
 
 Work on branch `rooh-ul-bayan-baqarah`. Read `CLAUDE.md`, `PROGRESS.md`, `build.py` and `extract.py` first.
 
-State (2027-01-01 21:26): surahs 1 to 18 are translated on the branch, in full; Maryam (19) is extracted and translated from 19:1 to 19:64 (index 0 to 321 of 462); next is 19:65 (index 322).
+State (2027-01-01 23:33): surahs 1 to 19 are translated on the branch, in full; Ta-Ha (20) is extracted and translated from 20:1 to 20:82 (index 0 to 489 of 916); next is 20:83 (index 490).
 The app (newest release) has them up to 12:49. `PROGRESS.md` has the details.
 
 ## How to do a surah
