@@ -338,6 +338,7 @@ Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wron
 | 2027-01-01 06:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 48 to 70) | 1,086 | 3,080 of 52,082. Next: 17:1 continued, index 71 |
 | 2027-01-01 07:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 71 to 101) | 1,002 | 4,082 of 52,082. Next: 17:1 continued, index 102 |
 | 2027-01-01 08:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 102 to 115) | 1,045 | 5,127 of 52,082. Next: 17:1 continued, index 116 |
+| 2027-01-01 09:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 116 to 123) | 967 | 6,094 of 52,082. Next: 17:1 continued, index 124 |
 
 17:1 index 0 "فناب منابة" for منابه; 3 Persian "محما ست" for محمد است; 4 "نبوة والوهة" (بنوة, sonship, seems meant; the Urdu says so), "مناقصا" for مناقضا; 9 "صلىالله"; 11 "لا يكن الا ليلا" for يكون; 14 Persian "اشك بشنم" for شبنم; 19 "لا بدمن"; 20 "ورآه" for وراءه, "الا بعد" for الابعد.
 Wrong honorifics fixed on 2027-01-01 04:18: 2 "دون نزوله تعالى"; 3 Persian "كه محما ست تعالى"; 6 "ان معراجه تعالى" and "على انه تعالى عرج"; 11 "قالوا انه تعالى ولد" (the Prophet, now ﷺ).
@@ -349,3 +350,5 @@ Wrong honorifics fixed on 2027-01-01 06:18: 48 "قلبه تعالى", 50 "كان
 Wrong honorifics fixed on 2027-01-01 07:18: 71 "ورآى تعالى", 74 and 81 "وكشف له تعالى", 79 "ورأى تعالى", 86 "فاتى تعالى", 99 "ومر تعالى" and "قال تعالى (من هذا)", 101 "ومر تعالى على موسى" and "انه تعالى نزل" (the Prophet, now ﷺ); 101 "موسى بن عمران تعالى" (now عليه السلام).
 17:1 index 102 "جبربيل", "لاسلام" for السلام; 103 "اغفلقت" for اغلقت, "التجارين" (النجارين, carpenters; translated so); 105 "ركعين" for ركعتين; 108 "فشرتبه" for فشربته; 109 "قبةالمعراج", "عن يقين الصخرة" (عن يمين, to the right of, seems meant; translated so).
 Wrong honorifics fixed on 2027-01-01 08:18: 102 "ومر تعالى على شجرة", "فنزل تعالى", "ومضى تعالى"; 103 "من قدره تعالى"; 105 "استوى تعالى", "فسلم تعالى", "فرددن تعالى", "دخل تعالى"; 109 "عرج به تعالى"; 112 "اسرى به تعالى"; 115 "فصعد تعالى" (the Prophet, now ﷺ).
+17:1 index 116 "والحمد الله" for لله; 117 "فانه ﷺ الفلك الاثيرى" (a verb such as خرق seems missing; translated "crossed" in brackets), "اوامر آخر" for "او امر آخر"; 117/118 one hadith sentence is split across the two paragraphs; 119 Persian "كبج" for گنج, "خداد داد" for خدا داد; 121 "لى مقارها" for الى; 123 "ذريتة", "رأيت رجال" for رجالا.
+Wrong honorifics fixed on 2027-01-01 09:18: 117 "فانه تعالى الفلك", 118 "ولادته تعالى", 121 "رؤيته تعالى لآدم", 122 "رأى تعالى من الانبياء" (the Prophet, now ﷺ).
