@@ -447,3 +447,15 @@ Wrong honorifics fixed (30,000-word batch, Maryam): 354 (×3, the Prophet, now �
 20:69-82 index 403 "الاجماعة", "وبالحسر"; 404 "يعقتد"; 406 "ويرفق"; 409 "بالجرس"; 410 "ومارون"; 411 "الافسود"; 412 "خطواط" and some unclear words (translated by the sense, with a note); 414 "السحره"; 417 "سور"; 418 "يتبعون", "بالحسرة", "التفيل"; 420 "السحر" for السحرة, "هذه الحد"; 424-427 Kashifi's Persian runs across the verses into 427; 430 "الاعلى" for الا على; 433 "بينهما", "فما", "وهونا ظر"; 440 "النقل والنقل"; 451 "والالم"; 454 "فاتخذوا عمل" garbled; 459 "الى" for اى, "ستمائه"; 460 "ما توا", "بالعذب"; 468 Persian "ننشيمنم"; 470 "الترنجيين"; 473 "وقلنالكم"; 474 "تتجاوزا"; 476 the opening ﴿ of the quote is missing; 483 Persian "هرمزده".
 Wrong honorifics fixed (30,000-word batch, Ta-Ha, 15 in all): 10, 33 (×2), 171, 337, 341 (the Prophet, now ﷺ); 87, 89, 96, 133, 225, 228, 418 Musa and 170 Sulayman (now عليه السلام); 337 "رضى الله عنه" after Ibn Abbas (now عنهما; the entry includes the next letters so a second run does not change it again).
 20:83-85 index 494 Persian bracket "[بسوى تو}"; 500 "ينبعى", "تلك" (ترك seems meant); 514 "اولان". Wrong honorific fixed: 514 "عند قدومه تعالى" (Musa, now عليه السلام).
+
+# An-Najm (surah 53), asked for out of order on 2027-01-02: 1,000 words an hour
+
+`053-arabic.json` made by `extract.py` from `roohalbayan_053.xml` (200 paragraphs, 24,748 words; source 24,243), 58 ayah parts. Then `fix_honorifics.py`. Ta-Ha stays at 20:86 until An-Najm is done.
+
+| Run (Pakistan time) | Paragraphs done | Arabic words this run | Total done |
+|---|---|---|---|
+| 2027-01-02 00:00 (run 1) | index 0 to 5 (53:1, part of 53:2) | 1,073 | 1,073 of 24,748; next index 6 |
+
+53:1-2 index 0 "غرنيين", "او آئلها ولامجموعها"; 1 Persian garbled in places ("بردرو", "بكى", "اضهار", "بداننكه"), "ولايكاد السابع منها" without يرى, "القوة" for لقوة; 2 "غديه", "شكيه"; 3 "وهويه"; 4 "وتقول" for وتقوّل, "بتناول" for لتناوله; 5 "الا على" for الاعلى, "فهيم" for فيهم.
+Wrong honorifics fixed (An-Najm): 0, 1, 4 (×4), 6, 8 (the Prophet, now ﷺ).
+
