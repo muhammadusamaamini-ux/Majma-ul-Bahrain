@@ -345,6 +345,7 @@ Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wron
 | 2027-01-01 13:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 171 to 179) | 1,023 | 9,978 of 52,082. Next: 17:1 continued, index 180 |
 | 2027-01-01 14:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 180 to 189) | 1,040 | 11,018 of 52,082. Next: 17:1 continued, index 190 |
 | 2027-01-01 15:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 190 to 200) | 1,008 | 12,026 of 52,082. Next: 17:1 continued, index 201 |
+| 2027-01-01 16:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 201 to 219) | 1,011 | 13,037 of 52,082. Next: 17:1 continued, index 220 |
 
 17:1 index 0 "فناب منابة" for منابه; 3 Persian "محما ست" for محمد است; 4 "نبوة والوهة" (بنوة, sonship, seems meant; the Urdu says so), "مناقصا" for مناقضا; 9 "صلىالله"; 11 "لا يكن الا ليلا" for يكون; 14 Persian "اشك بشنم" for شبنم; 19 "لا بدمن"; 20 "ورآه" for وراءه, "الا بعد" for الابعد.
 Wrong honorifics fixed on 2027-01-01 04:18: 2 "دون نزوله تعالى"; 3 Persian "كه محما ست تعالى"; 6 "ان معراجه تعالى" and "على انه تعالى عرج"; 11 "قالوا انه تعالى ولد" (the Prophet, now ﷺ).
@@ -370,3 +371,5 @@ Wrong honorifics fixed on 2027-01-01 13:18: 172 "فسمع تعالى كلام ا
 Wrong honorifics fixed on 2027-01-01 14:18: 180 "ولم يزل تعالى يسأل" and "اى لانه تعالى كان", 182 "بالسلام عليه تعالى", 185 "ونزل تعالى الى بيت", 189 "قد ذهب تعالى وجاء" (the Prophet, now ﷺ).
 17:1 index 190 Persian "بى نتوان بردكه جون" (پى نتوان برد كه چون); 192 "صهبه" for صهبة, "الظملة" for الظلمة; 193 "تعقيد الغصب" (العصب seems meant; translated so, marked as likely), "سنوءة" for شنوءة; 200 "مما يباح لكم مجتاز" for لكل مجتاز, "وسواداى" run together.
 Wrong honorifics fixed on 2027-01-01 15:18: 192 "حتى جلس اليه تعالى", 193 "ولم يدخل تعالى الحمام", "اظهار كذبه تعالى", "انه تعالى لم يره", "حتى رآه تعالى" (the Prophet, now ﷺ); 193 "لسليمان تعالى" (now عليه السلام).
+17:1 index 202 "اسماء بنت عميش" for عميس, "طعاتك" for طاعتك, "فقال له رسول الله" without ﷺ (the Urdu adds (ﷺ)); 206 "فطعلت" for فطلعت, "لم يتمالك محبة رؤيته" (محبه, his lover, seems meant; translated so); 211 "مستقبلا لصخرة الله" (translated as printed, "the rock of Allah"); 213 "النور التوفيق" for نور التوفيق, the quote of 37:105 "قد صدقت الرؤيا" has no ﴿ ﴾; 215 and 217 "رسول الله" without ﷺ (the Urdu adds (ﷺ)); 217 the quote of 4:101 opens with "{" and closes as "}}" at the start of 218.
+Wrong honorifics fixed on 2027-01-01 16:18: 201 "حبست له تعالى", 202 "وقع له تعالى فى خيبر" and "كان تعالى يوحى اليه", 211 "فصلاته تعالى بالناس" (the Prophet, now ﷺ); 214 "لداود تعالى" (now عليه السلام).
