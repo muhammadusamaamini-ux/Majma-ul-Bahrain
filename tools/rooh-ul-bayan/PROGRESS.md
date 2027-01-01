@@ -341,6 +341,7 @@ Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wron
 | 2027-01-01 09:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 116 to 123) | 967 | 6,094 of 52,082. Next: 17:1 continued, index 124 |
 | 2027-01-01 10:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 124 to 135) | 1,014 | 7,108 of 52,082. Next: 17:1 continued, index 136 |
 | 2027-01-01 11:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 136 to 158) | 958 | 8,066 of 52,082. Next: 17:1 continued, index 159 |
+| 2027-01-01 12:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 159 to 170) | 889 | 8,955 of 52,082. Next: 17:1 continued, index 171 |
 
 17:1 index 0 "فناب منابة" for منابه; 3 Persian "محما ست" for محمد است; 4 "نبوة والوهة" (بنوة, sonship, seems meant; the Urdu says so), "مناقصا" for مناقضا; 9 "صلىالله"; 11 "لا يكن الا ليلا" for يكون; 14 Persian "اشك بشنم" for شبنم; 19 "لا بدمن"; 20 "ورآه" for وراءه, "الا بعد" for الابعد.
 Wrong honorifics fixed on 2027-01-01 04:18: 2 "دون نزوله تعالى"; 3 Persian "كه محما ست تعالى"; 6 "ان معراجه تعالى" and "على انه تعالى عرج"; 11 "قالوا انه تعالى ولد" (the Prophet, now ﷺ).
@@ -358,3 +359,5 @@ Wrong honorifics fixed on 2027-01-01 09:18: 117 "فانه تعالى الفلك"
 Wrong honorifics fixed on 2027-01-01 10:18: 124 "رؤيته تعالى لهم", "انه تعالى رأى"; 129 "فيه تعالى الى الاحتضار", "ارشاده تعالى"; 131 "لغيره تعالى"; 133 "شأنه تعالى"; 134 "لقاؤه تعالى"; 135 "عقله تعالى" (the Prophet, now ﷺ); 129 "بيوسف تعالى", 131 "ليوسف تعالى" and "بادريس تعالى", 133 "لادريس تعالى" and "بهارون تعالى" (now عليه السلام).
 17:1 index 136 "اقناء الفضائل" for اقتناء; 146 "واذ ابراهيم" for واذا; 148 "رسول الله قال" without ﷺ (the Urdu adds (ﷺ)), "قاله له" for قال له; 150 "والحمدلله"; 155 Persian (Jami) "بسمله" where the hadith has سبحان الله (سبحله seems meant; translated as printed), "اشجاران" for اشجار آن; 156 "نيزا ازان".
 Wrong honorifics fixed on 2027-01-01 11:18: 136 "ذلك تعالى", "تدبيره تعالى"; 144 "مر تعالى عليه" (the Prophet, now ﷺ); 136 "بموسى تعالى", 145 "لموسى تعالى" and "بابراهيم تعالى" (now عليه السلام).
+17:1 index 159 "والآخره" for والآخرة; 160 "جميع الفيل" for جمع الفيل, "ولا فنانها حنين" for ولافنانها, "وام فيها رسول الله" without ﷺ (the Urdu adds (ﷺ)); 161 "ومر الفرات" (مدّ, flooded, seems meant; translated so); 162 "ترا بها" for ترابها; 164 to 168 Persian (Sa'di) "درتيه", "مجالم تماند" for نماند, "بما ندم", "بوزد برم" for بسوزد پرم; 170 "وعلى عبد الله الصالحين" for عباد الله.
+Wrong honorifics fixed on 2027-01-01 12:18: 159 "ورأى تعالى فى السماء", 162 "ودخل تعالى الجنة" and "ورأى تعالى جبرائيل", 169 "انه تعالى عرج", 170 "فبدأ تعالى بالثناء" and "فعمم تعالى" (the Prophet, now ﷺ); 170 "فقال ﷺ \"السلام عليك ايها النبى\"" (Allah's reply in the tashahhud story, now تعالى).
