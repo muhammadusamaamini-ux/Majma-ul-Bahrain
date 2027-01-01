@@ -455,7 +455,9 @@ Wrong honorifics fixed (30,000-word batch, Ta-Ha, 15 in all): 10, 33 (×2), 171,
 | Run (Pakistan time) | Paragraphs done | Arabic words this run | Total done |
 |---|---|---|---|
 | 2027-01-02 00:00 (run 1) | index 0 to 5 (53:1, part of 53:2) | 1,073 | 1,073 of 24,748; next index 6 |
+| 2027-01-02 01:09 (run 2) | index 6 to 11 (rest of 53:2, 53:3) | 1,027 | 2,100 of 24,748; next index 12 |
 
 53:1-2 index 0 "غرنيين", "او آئلها ولامجموعها"; 1 Persian garbled in places ("بردرو", "بكى", "اضهار", "بداننكه"), "ولايكاد السابع منها" without يرى, "القوة" for لقوة; 2 "غديه", "شكيه"; 3 "وهويه"; 4 "وتقول" for وتقوّل, "بتناول" for لتناوله; 5 "الا على" for الاعلى, "فهيم" for فيهم.
-Wrong honorifics fixed (An-Najm): 0, 1, 4 (×4), 6, 8 (the Prophet, now ﷺ).
+53:2-3 index 6 Persian "اكرد" for كرد, "دبر" for دير; 9 "سماها" for سماه; 10 "يقل" for يقال, "وقد قال" for وقيل, "تبعدون" for تعبدون, one clause garbled ("لان فى استمرار النطق عنه").
+Wrong honorifics fixed (An-Najm): 0, 1, 4 (×4), 6, 8 (the Prophet, now ﷺ); 10 (Dawud, now عليه السلام).
 
