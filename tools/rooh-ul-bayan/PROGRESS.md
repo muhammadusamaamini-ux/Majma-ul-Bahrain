@@ -343,6 +343,7 @@ Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wron
 | 2027-01-01 11:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 136 to 158) | 958 | 8,066 of 52,082. Next: 17:1 continued, index 159 |
 | 2027-01-01 12:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 159 to 170) | 889 | 8,955 of 52,082. Next: 17:1 continued, index 171 |
 | 2027-01-01 13:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 171 to 179) | 1,023 | 9,978 of 52,082. Next: 17:1 continued, index 180 |
+| 2027-01-01 14:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 180 to 189) | 1,040 | 11,018 of 52,082. Next: 17:1 continued, index 190 |
 
 17:1 index 0 "فناب منابة" for منابه; 3 Persian "محما ست" for محمد است; 4 "نبوة والوهة" (بنوة, sonship, seems meant; the Urdu says so), "مناقصا" for مناقضا; 9 "صلىالله"; 11 "لا يكن الا ليلا" for يكون; 14 Persian "اشك بشنم" for شبنم; 19 "لا بدمن"; 20 "ورآه" for وراءه, "الا بعد" for الابعد.
 Wrong honorifics fixed on 2027-01-01 04:18: 2 "دون نزوله تعالى"; 3 Persian "كه محما ست تعالى"; 6 "ان معراجه تعالى" and "على انه تعالى عرج"; 11 "قالوا انه تعالى ولد" (the Prophet, now ﷺ).
@@ -364,3 +365,5 @@ Wrong honorifics fixed on 2027-01-01 11:18: 136 "ذلك تعالى", "تدبير
 Wrong honorifics fixed on 2027-01-01 12:18: 159 "ورأى تعالى فى السماء", 162 "ودخل تعالى الجنة" and "ورأى تعالى جبرائيل", 169 "انه تعالى عرج", 170 "فبدأ تعالى بالثناء" and "فعمم تعالى" (the Prophet, now ﷺ); 170 "فقال ﷺ \"السلام عليك ايها النبى\"" (Allah's reply in the tashahhud story, now تعالى).
 17:1 index 171 "لا عيان الارواح" for لأعيان, "الا حمى" for الأحمى; 174 Persian "زحدديندن" for زحد ديدن, "مبرس" for مپرس; 175 "كل جزء منه سمعا" (بصرا may be meant; translated as printed), "فانه جملة ما ينفصل" (unclear; translated literally); 176 "فافهم يرونه" for فانهم يرونه; 179 "لا حياء العلم" for لإحياء, "بحسنه" for بحسنة.
 Wrong honorifics fixed on 2027-01-01 13:18: 172 "فسمع تعالى كلام الحق", 176 "لنبيّنا تعالى", 179 "انه تعالى كان يصلى" and "عنه تعالى يعنى" (the Prophet, now ﷺ).
+17:1 index 182 the quote of 15:43 is printed "اجميعن" for اجمعين (no ﴿ ﴾), "بتخلف" for يتخلف, "فاذ على بابها" for فاذا, "مع عدا خلاقه" for مع عدّ اخلاقه; the words "فى الارض السابعة" stand without a clear link to what follows (translated as printed); 188 "اى عظمة" for عظمه.
+Wrong honorifics fixed on 2027-01-01 14:18: 180 "ولم يزل تعالى يسأل" and "اى لانه تعالى كان", 182 "بالسلام عليه تعالى", 185 "ونزل تعالى الى بيت", 189 "قد ذهب تعالى وجاء" (the Prophet, now ﷺ).
