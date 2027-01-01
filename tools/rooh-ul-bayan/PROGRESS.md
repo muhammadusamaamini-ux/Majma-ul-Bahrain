@@ -337,6 +337,7 @@ Not done yet: the older paragraphs of surahs 1 to 9. About 590 of them look wron
 | 2027-01-01 05:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 21 to 47) | 964 | 1,994 of 52,082. Next: 17:1 continued, index 48 |
 | 2027-01-01 06:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 48 to 70) | 1,086 | 3,080 of 52,082. Next: 17:1 continued, index 71 |
 | 2027-01-01 07:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 71 to 101) | 1,002 | 4,082 of 52,082. Next: 17:1 continued, index 102 |
+| 2027-01-01 08:18 (scheduled, ~1,000-word batch) | part of 17:1 (index 102 to 115) | 1,045 | 5,127 of 52,082. Next: 17:1 continued, index 116 |
 
 17:1 index 0 "فناب منابة" for منابه; 3 Persian "محما ست" for محمد است; 4 "نبوة والوهة" (بنوة, sonship, seems meant; the Urdu says so), "مناقصا" for مناقضا; 9 "صلىالله"; 11 "لا يكن الا ليلا" for يكون; 14 Persian "اشك بشنم" for شبنم; 19 "لا بدمن"; 20 "ورآه" for وراءه, "الا بعد" for الابعد.
 Wrong honorifics fixed on 2027-01-01 04:18: 2 "دون نزوله تعالى"; 3 Persian "كه محما ست تعالى"; 6 "ان معراجه تعالى" and "على انه تعالى عرج"; 11 "قالوا انه تعالى ولد" (the Prophet, now ﷺ).
@@ -346,3 +347,5 @@ Wrong honorifics fixed on 2027-01-01 05:18: 27 "أرى خليله تعالى" (I
 Wrong honorifics fixed on 2027-01-01 06:18: 48 "قلبه تعالى", 50 "كان تعالى يحتجم", 61 "قبله تعالى", 66 "قال تعالى (فركبتها)", 70 "لانه تعالى مخصوص", "بينا هو تعالى", "فقال تعالى (بلى)", "فقال تعالى (ذلك)" (the Prophet, now ﷺ).
 17:1 index 82 "اتى اتقوا" for اى اتقوا; 83 "هؤلا"; 84 "﴾ويأكلون" (no space); 86 the quote of 7:86 opens with "{" and closes as "}}" at the start of 87; 87 "والائمة والمضلة" (extra و; translated as one phrase); 93 "حجر" (جحر, a hole, is usual in this hadith; translated as printed, a stone); 95 "وفى المثوى" for المثنوى; 100 Persian "عقال" for عاقل; 101 "قال له يعاتب ربه" (له seems extra).
 Wrong honorifics fixed on 2027-01-01 07:18: 71 "ورآى تعالى", 74 and 81 "وكشف له تعالى", 79 "ورأى تعالى", 86 "فاتى تعالى", 99 "ومر تعالى" and "قال تعالى (من هذا)", 101 "ومر تعالى على موسى" and "انه تعالى نزل" (the Prophet, now ﷺ); 101 "موسى بن عمران تعالى" (now عليه السلام).
+17:1 index 102 "جبربيل", "لاسلام" for السلام; 103 "اغفلقت" for اغلقت, "التجارين" (النجارين, carpenters; translated so); 105 "ركعين" for ركعتين; 108 "فشرتبه" for فشربته; 109 "قبةالمعراج", "عن يقين الصخرة" (عن يمين, to the right of, seems meant; translated so).
+Wrong honorifics fixed on 2027-01-01 08:18: 102 "ومر تعالى على شجرة", "فنزل تعالى", "ومضى تعالى"; 103 "من قدره تعالى"; 105 "استوى تعالى", "فسلم تعالى", "فرددن تعالى", "دخل تعالى"; 109 "عرج به تعالى"; 112 "اسرى به تعالى"; 115 "فصعد تعالى" (the Prophet, now ﷺ).
