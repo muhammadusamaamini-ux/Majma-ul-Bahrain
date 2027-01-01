@@ -2,9 +2,8 @@
 
 Work on branch `rooh-ul-bayan-baqarah`. Read `CLAUDE.md`, `PROGRESS.md`, `build.py` and `extract.py` first.
 
-State (2026-12-25): surahs 1 to 11 are translated on the branch in full, and Yusuf (12) up to 12:49. The app (release build-11) has surahs 1 to 10.
-Continue: Yusuf from 12:50 (index 718 of `012-arabic.json`, which is already made; do not run `extract.py` for it again). 29,038 Arabic words are left.
-Then Ar-Rad (13). `PROGRESS.md` has the details.
+State (2027-01-01 23:33): surahs 1 to 19 are translated on the branch, in full; Ta-Ha (20) is extracted and translated from 20:1 to 20:85 (index 0 to 515 of 916); next is 20:86 (index 516).
+The app (newest release) has them up to 12:49. `PROGRESS.md` has the details.
 
 ## How to do a surah
 
