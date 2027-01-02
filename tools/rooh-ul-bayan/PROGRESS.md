@@ -463,6 +463,7 @@ Wrong honorifics fixed (30,000-word batch, Ta-Ha, 15 in all): 10, 33 (×2), 171,
 | 2027-01-02 06:12 (run 7) | index 51 to 58 (rest of 53:12, 53:13, 53:14-15; index 58 alone is 593 words, not split) | 1,393 | 8,586 of 24,748; next index 59 |
 | 2027-01-02 07:10 (run 8) | index 59 to 72 (53:16, 53:17, part of 53:18) | 1,061 | 9,647 of 24,748; next index 73 |
 | 2027-01-02 08:12 (run 9) | index 73 to 79 (more of 53:18) | 1,265 | 10,912 of 24,748; next index 80 |
+| 2027-01-02 09:10 (run 10) | index 80 to 85 (rest of 53:18, 53:19-20, 53:21-22, part of 53:23) | 1,028 | 11,940 of 24,748; next index 86 |
 
 53:1-2 index 0 "غرنيين", "او آئلها ولامجموعها"; 1 Persian garbled in places ("بردرو", "بكى", "اضهار", "بداننكه"), "ولايكاد السابع منها" without يرى, "القوة" for لقوة; 2 "غديه", "شكيه"; 3 "وهويه"; 4 "وتقول" for وتقوّل, "بتناول" for لتناوله; 5 "الا على" for الاعلى, "فهيم" for فيهم.
 53:2-3 index 6 Persian "اكرد" for كرد, "دبر" for دير; 9 "سماها" for سماه; 10 "يقل" for يقال, "وقد قال" for وقيل, "تبعدون" for تعبدون, one clause garbled ("لان فى استمرار النطق عنه").
@@ -473,5 +474,6 @@ Wrong honorifics fixed (30,000-word batch, Ta-Ha, 15 in all): 10, 33 (×2), 171,
 53:12-15 index 52 "شهود والوحدة" for شهود الوحدة; 54 "ا سم" split; 55 "مننزه" for منزه; 58 "استضلال" for استظلال, "اذا لقدم" for اذ القدم, "الى انزل" for التى انزل, "يسجن" probably for يسكن, two clauses garbled ("والرب فى المكان", "وهو فى الامكان").
 53:16-18 index 60 "الملاكئة" for الملائكة, "فانه" for فانهم; 61 "مصاردها" for مصادرها; 66 "قيامة" for قيامه, Persian "جواجب" for جواب, "دون" for جون; 68 Persian "تالا جرم" joined; 69 Persian "توينم" for بينم; 71 Persian "باز كشف" for باز كشت (first time), "ناديست" probably for نكريست, "نوارنس" for نور انس, "تكوين" for تلوين; 72 "العشررين" for العشرين; 66-67 and 72-73 a quote runs on into the next paragraph.
 53:18 index 75 Persian "سفيها نراست" for سفيهانراست; 76 "علهيم" for عليهم, "لهما" for لهم, "سماء" for سماه, "ابن ابى الاصفر" for بنى الاصفر, "هرقل المقوقس" without و, "مسند اظهره" for مسندا ظهره, "عنداهل" joined, one phrase garbled ("كسبحل وزبرج"); 79 "جمسانيه" for جسمانيه, "المكوتية" for الملكوتية, "يديى" for ثديي.
+53:18-23 index 80 "الذات الصفات" for الذات والصفات; 81 "رسول الله عليه وسلم" without صلى الله, "وفى المتأخرة" for وهى المتأخرة, "يسمعوا" for يسموا (first time), "قليبة" for قلبية, "هيا كل" split; 82 "انكار الهم" for انكارا لهم, "ظلو ميتكم" split; 84 Persian "آياتها" for آيا, "مادة" for ماده, "ضيزى" for ضوزى (the original form), "بضيزه" for يضيزه, "الظمانية" for الظلمانية, "الظاهر" for المظاهر; 85 "ماهو الاسم" for ما هو الا اسم. No wrong honorifics in 80-85.
 Wrong honorifics fixed (An-Najm): 0, 1, 4 (×4), 6, 8, 19 (×4), 26, 40, 41, 43, 45, 46, 50, 54, 55 (×2), 57, 58 (×2), 59, 60, 62, 66, 71, 72 (×4), 74 (×2), 76 (×2) (the Prophet, now ﷺ); 10, 19 (Dawud), 74 (Nuh), 76 (Yusuf, Idris, Musa, Ibrahim) (now عليه السلام).
 
