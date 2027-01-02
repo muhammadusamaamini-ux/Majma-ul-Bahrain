@@ -460,6 +460,7 @@ Wrong honorifics fixed (30,000-word batch, Ta-Ha, 15 in all): 10, 33 (×2), 171,
 | 2027-01-02 03:10 (run 4) | index 20 to 28 (rest of 53:6, 53:7 to 53:11, part of 53:12) | 1,229 | 5,011 of 24,748; next index 29 |
 | 2027-01-02 04:12 (run 5) | index 29 to 42 (more of 53:12) | 1,157 | 6,168 of 24,748; next index 43 |
 | 2027-01-02 05:11 (run 6) | index 43 to 50 (more of 53:12) | 1,025 | 7,193 of 24,748; next index 51 |
+| 2027-01-02 06:12 (run 7) | index 51 to 58 (rest of 53:12, 53:13, 53:14-15; index 58 alone is 593 words, not split) | 1,393 | 8,586 of 24,748; next index 59 |
 
 53:1-2 index 0 "غرنيين", "او آئلها ولامجموعها"; 1 Persian garbled in places ("بردرو", "بكى", "اضهار", "بداننكه"), "ولايكاد السابع منها" without يرى, "القوة" for لقوة; 2 "غديه", "شكيه"; 3 "وهويه"; 4 "وتقول" for وتقوّل, "بتناول" for لتناوله; 5 "الا على" for الاعلى, "فهيم" for فيهم.
 53:2-3 index 6 Persian "اكرد" for كرد, "دبر" for دير; 9 "سماها" for سماه; 10 "يقل" for يقال, "وقد قال" for وقيل, "تبعدون" for تعبدون, one clause garbled ("لان فى استمرار النطق عنه").
@@ -467,5 +468,6 @@ Wrong honorifics fixed (30,000-word batch, Ta-Ha, 15 in all): 10, 33 (×2), 171,
 53:6-12 index 20 one clause garbled ("فصار ماحصر الكل من دونه"); 21 Persian "نزيدك" for نزديك; 22 "لتدلى" for والتدلى, Persian at the end cut short ("وبالفارسية اونك"); 23 "لا لتبس" for لالتبس, "الا فادة" for الافادة; 24 "حنيئذ" for حينئذ; 26 "لتدور" for لتدر; 28 Persian "احديث" for احديت, "وظفيه" for وظيفه, "نزهست" for نيزهست, "بغض" for نقض, "انظمام" for انضمام, "نكنجند" for نكنجد, "رضا وسخط يكى عين" printed twice, "وتعالىبمثابه" joined.
 53:12 index 32 "صورة" for سورة; 33 "الشيوخ" for الشيخ, "الاخيروهو" joined; 40 Persian "على" for طى, one clause garbled ("ودامانت بسيار واقع شده"); 39-40 one Persian verse split across two paragraphs; 41 "والثاينة" for والثانية, "الىغيرهم" joined; 42 "استحبيتم" for استحييتم.
 53:12 index 43 "تحل" for تجلّ, "يحسب" for بحسب; 46 "فالنا فى" split, "نورانى" joined for نور انى; 49 "بعضن" for بعض, "والافهم" joined; 50 "ظاهر" for ظاهرا, Persian "أيا" for آيا.
-Wrong honorifics fixed (An-Najm): 0, 1, 4 (×4), 6, 8, 19 (×4), 26, 40, 41, 43, 45, 46, 50 (the Prophet, now ﷺ); 10, 19 (Dawud, now عليه السلام).
+53:12-15 index 52 "شهود والوحدة" for شهود الوحدة; 54 "ا سم" split; 55 "مننزه" for منزه; 58 "استضلال" for استظلال, "اذا لقدم" for اذ القدم, "الى انزل" for التى انزل, "يسجن" probably for يسكن, two clauses garbled ("والرب فى المكان", "وهو فى الامكان").
+Wrong honorifics fixed (An-Najm): 0, 1, 4 (×4), 6, 8, 19 (×4), 26, 40, 41, 43, 45, 46, 50, 54, 55 (×2), 57, 58 (×2) (the Prophet, now ﷺ); 10, 19 (Dawud, now عليه السلام).
 
