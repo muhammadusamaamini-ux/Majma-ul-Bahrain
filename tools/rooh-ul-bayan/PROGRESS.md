@@ -465,6 +465,7 @@ Wrong honorifics fixed (30,000-word batch, Ta-Ha, 15 in all): 10, 33 (×2), 171,
 | 2027-01-02 08:12 (run 9) | index 73 to 79 (more of 53:18) | 1,265 | 10,912 of 24,748; next index 80 |
 | 2027-01-02 09:10 (run 10) | index 80 to 85 (rest of 53:18, 53:19-20, 53:21-22, part of 53:23) | 1,028 | 11,940 of 24,748; next index 86 |
 | 2027-01-02 10:10 (run 11) | index 86 to 96 (rest of 53:23, part of 53:24) | 1,001 | 12,941 of 24,748; next index 97 |
+| 2027-01-02 11:11 (run 12) | index 97 to 104 (rest of 53:24, 53:25 to 53:29) | 1,137 | 14,078 of 24,748; next index 105 |
 
 53:1-2 index 0 "غرنيين", "او آئلها ولامجموعها"; 1 Persian garbled in places ("بردرو", "بكى", "اضهار", "بداننكه"), "ولايكاد السابع منها" without يرى, "القوة" for لقوة; 2 "غديه", "شكيه"; 3 "وهويه"; 4 "وتقول" for وتقوّل, "بتناول" for لتناوله; 5 "الا على" for الاعلى, "فهيم" for فيهم.
 53:2-3 index 6 Persian "اكرد" for كرد, "دبر" for دير; 9 "سماها" for سماه; 10 "يقل" for يقال, "وقد قال" for وقيل, "تبعدون" for تعبدون, one clause garbled ("لان فى استمرار النطق عنه").
@@ -477,5 +478,6 @@ Wrong honorifics fixed (30,000-word batch, Ta-Ha, 15 in all): 10, 33 (×2), 171,
 53:18 index 75 Persian "سفيها نراست" for سفيهانراست; 76 "علهيم" for عليهم, "لهما" for لهم, "سماء" for سماه, "ابن ابى الاصفر" for بنى الاصفر, "هرقل المقوقس" without و, "مسند اظهره" for مسندا ظهره, "عنداهل" joined, one phrase garbled ("كسبحل وزبرج"); 79 "جمسانيه" for جسمانيه, "المكوتية" for الملكوتية, "يديى" for ثديي.
 53:18-23 index 80 "الذات الصفات" for الذات والصفات; 81 "رسول الله عليه وسلم" without صلى الله, "وفى المتأخرة" for وهى المتأخرة, "يسمعوا" for يسموا (first time), "قليبة" for قلبية, "هيا كل" split; 82 "انكار الهم" for انكارا لهم, "ظلو ميتكم" split; 84 Persian "آياتها" for آيا, "مادة" for ماده, "بضيزه" for يضيزه, "الظمانية" for الظلمانية, "الظاهر" for المظاهر; 85 "ماهو الاسم" for ما هو الا اسم. No wrong honorifics in 80-85.
 53:23-24 index 89 "سيمتموها" for سميتموها (in the Quran quote), "التسمة" for التسمية, "الى فى الاعراف" for الا فى الاعراف, "الا مارة" split; 90 "ابو زيد" for ابو يزيد; 91 "يقينة" for يقينه; 95 "اسعتداد" for استعداد. No wrong honorifics in 86-96.
-Wrong honorifics fixed (An-Najm): 0, 1, 4 (×4), 6, 8, 19 (×4), 26, 40, 41, 43, 45, 46, 50, 54, 55 (×2), 57, 58 (×2), 59, 60, 62, 66, 71, 72 (×4), 74 (×2), 76 (×2) (the Prophet, now ﷺ); 10, 19 (Dawud), 74 (Nuh), 76 (Yusuf, Idris, Musa, Ibrahim) (now عليه السلام).
+53:24-29 index 98 "لانتقاء" for لانتفاء; 99 "كا قال" for كما قال, "يشفعون" for يشفعوا; 100 "اى كل يسمون" with an extra كل, "على وجه الذى" for على الوجه الذى; 101 one phrase garbled ("ويقال ذلك فرج بعضهم"); 102 "شأ" for شأن, "الىعين" joined, "الحقيقة" for الحقيقية, "ونفسه" for فى نفسه (first time), "سرفة" for سرقة, an extra quote mark after the hadith; 104 "نهى الآية" for نسخ الآية, "شرط الجواز" for شرط جواز, "فيكف" for فكيف.
+Wrong honorifics fixed (An-Najm): 0, 1, 4 (×4), 6, 8, 19 (×4), 26, 40, 41, 43, 45, 46, 50, 54, 55 (×2), 57, 58 (×2), 59, 60, 62, 66, 71, 72 (×4), 74 (×2), 76 (×2), 102 (the Prophet, now ﷺ); 10, 19 (Dawud), 74 (Nuh), 76 (Yusuf, Idris, Musa, Ibrahim) (now عليه السلام).
 
